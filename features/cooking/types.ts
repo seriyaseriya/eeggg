@@ -1,41 +1,147 @@
-import type { FoodId, FoodRank, FoodSystem, ModifierId } from "@/features/food/types";
-import type { MoveId } from "@/features/battle/types";
+import type { FoodId, FoodLayer, FoodRank, FoodSystem } from "@/features/food/types";
+import type {
+  EvolutionRuleId,
+  GoldenCookingRuleId,
+  NormalCookingRuleId,
+  RecipeId,
+  SpecialCookingRuleId,
+} from "@/features/game/types/ids";
 
-export type CookingRecipeId = string;
-export type EvolutionRecipeId = string;
+export type {
+  EvolutionRuleId,
+  GoldenCookingRuleId,
+  NormalCookingRuleId,
+  RecipeId,
+  SpecialCookingRuleId,
+} from "@/features/game/types/ids";
 
-export type CookingMethod = "レベル進化" | "ミラクル調理" | "特殊配合";
+export type CookingRuleId =
+  | EvolutionRuleId
+  | NormalCookingRuleId
+  | SpecialCookingRuleId
+  | GoldenCookingRuleId;
 
-export type RecipeIngredient = {
-  foodId: FoodId;
-  count: number;
-  acceptsSameSystem?: boolean;
+export type EvolutionRule = {
+  id: EvolutionRuleId;
+  fromFoodId: FoodId;
+  toFoodId: FoodId;
+  requiredLevel: number;
+  canCancel: boolean;
 };
 
-export type CookingRecipe = {
-  id: CookingRecipeId;
-  name: string;
-  method: CookingMethod;
-  ingredients: RecipeIngredient[];
+export type FoodIngredientFilter = {
+  foodId?: FoodId;
+  system?: FoodSystem;
+  rank?: FoodRank;
+  layer?: FoodLayer;
+  requiresHero?: boolean;
+};
+
+export type CookingIngredientRequirement =
+  | {
+      kind: "filter";
+      filter: FoodIngredientFilter;
+    }
+  | {
+      kind: "anyOf";
+      options: FoodIngredientFilter[];
+    };
+
+export type NormalCookingRule = {
+  id: NormalCookingRuleId;
+  parentA: {
+    system: FoodSystem;
+  };
+  parentB: {
+    system: FoodSystem;
+  };
+  currentRank: FoodRank;
+  currentLayer: FoodLayer;
+  nextLayer: FoodLayer;
+  candidateSource: "eachParentSystem";
+  maxCandidateCount: 6;
+  rankIncreases: false;
+  excludedAcquisitionMethods: readonly ["levelEvolution", "specialCooking", "goldenCooking", "heroOnly"];
+};
+
+export type SpecialCookingRule = {
+  id: SpecialCookingRuleId;
   resultFoodId: FoodId;
-  requiredRank?: FoodRank;
-  isLooseMatchAllowed: boolean;
-  specialConditionText?: string;
-  inheritableMoveIds: MoveId[];
+  ingredients: [CookingIngredientRequirement, CookingIngredientRequirement];
+  orderMatters: false;
+  requiresRecipe: false;
+  feCost: number;
 };
 
-export type EvolutionRequirement = {
-  minLevel?: number;
-  requiredSystem?: FoodSystem;
-  requiredModifierIds?: ModifierId[];
-  consumedFoodIds?: FoodId[];
+export type GoldenCookingRule =
+  | {
+      id: GoldenCookingRuleId;
+      resultFoodId: FoodId;
+      category: "goldenLower";
+      ingredients: [
+        CookingIngredientRequirement,
+        CookingIngredientRequirement,
+        CookingIngredientRequirement,
+      ];
+      orderMatters: false;
+      allowDuplicateFoods: boolean;
+      feCost: number;
+    }
+  | {
+      id: GoldenCookingRuleId;
+      resultFoodId: FoodId;
+      category: "goldenEgg";
+      ingredients: [
+        CookingIngredientRequirement,
+        CookingIngredientRequirement,
+        CookingIngredientRequirement,
+      ];
+      orderMatters: false;
+      requiresHeroInstance: true;
+      allowDuplicateFoods: boolean;
+      feCost: number;
+    }
+  | {
+      id: GoldenCookingRuleId;
+      resultFoodId: FoodId;
+      category: "kingOfFood";
+      ingredients: [
+        CookingIngredientRequirement,
+        CookingIngredientRequirement,
+        CookingIngredientRequirement,
+      ];
+      orderMatters: false;
+      allowDuplicateFoods: boolean;
+      feCost: number;
+    }
+  | {
+      id: GoldenCookingRuleId;
+      resultFoodId: FoodId;
+      category: "human";
+      ingredients: [CookingIngredientRequirement, CookingIngredientRequirement];
+      orderMatters: false;
+      allowDuplicateFoods: boolean;
+      feCost: number;
+    };
+
+export type RecipeCookingCostTable = {
+  basic: number;
+  popular: number;
+  premium: number;
+  golden: number;
 };
 
-export type EvolutionRecipe = {
-  id: EvolutionRecipeId;
-  name: string;
-  baseFoodId: FoodId;
+export type RecipeDefinition = {
+  id: RecipeId;
   resultFoodId: FoodId;
-  requirements: EvolutionRequirement;
-  keepsMoves: true;
+  feCostOverride?: number;
 };
+
+export type SpecialCookingRecipeId = SpecialCookingRuleId;
+export type GoldenCookingRecipeId = GoldenCookingRuleId;
+export type CookingRecipeId = RecipeId;
+export type EvolutionRecipeId = EvolutionRuleId;
+export type CookingRecipe = RecipeDefinition;
+export type EvolutionRecipe = EvolutionRule;
+export type SpecialCookingRecipe = SpecialCookingRule;
+export type GoldenCookingRecipe = GoldenCookingRule;

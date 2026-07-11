@@ -1,54 +1,201 @@
-import type { MoveId } from "@/features/battle/types";
-import type { CookingRecipeId, EvolutionRecipeId } from "@/features/cooking/types";
+import type { LearnableMove } from "@/features/battle/types";
+import type {
+  EvolutionRuleId,
+  ExperienceTableId,
+  FoodId,
+  FoodInstanceId,
+  GrowthCurveId,
+  ModifierId,
+  MoveId,
+  RecipeId,
+} from "@/features/game/types/ids";
 
-export type FoodId = string;
-export type ModifierId = string;
-
-export type FoodRank = "基本" | "人気" | "高級" | "黄金";
+export type {
+  ExperienceTableId,
+  FoodId,
+  FoodInstanceId,
+  GrowthCurveId,
+  ModifierId,
+} from "@/features/game/types/ids";
 
 export type FoodSystem =
-  | "パン"
-  | "ご飯"
-  | "麺"
-  | "肉"
-  | "魚介"
-  | "野菜"
-  | "チーズ"
-  | "タマゴ"
-  | "スイーツ";
+  | "bread"
+  | "rice"
+  | "noodle"
+  | "meat"
+  | "seafood"
+  | "vegetable"
+  | "dairy"
+  | "egg"
+  | "sweet"
+  | "none";
+
+export type FoodRank = "basic" | "popular" | "premium" | "golden";
+
+export type FoodLayer =
+  | "basicLower"
+  | "basicMiddle"
+  | "basicUpper"
+  | "popularLowest"
+  | "popularLower"
+  | "popularMiddle"
+  | "popularUpper"
+  | "premiumLower"
+  | "premiumUpper"
+  | "goldenLower"
+  | "goldenUpper";
+
+export type FoodAttribute = "heat" | "cold" | "grass";
 
 export type FoodStats = {
   hp: number;
   attack: number;
   defense: number;
-  speed: number;
+  sp: number;
 };
 
-export type ModifierEffect = {
-  target: "foodStats" | "miracleCooking" | "movePower";
-  stat?: keyof FoodStats;
-  amount: number;
+export type FoodMaxStats = FoodStats;
+
+export type FoodAcquisitionMethod =
+  | "levelEvolution"
+  | "normalCooking"
+  | "specialCooking"
+  | "goldenCooking"
+  | "heroOnly";
+
+export type ExperienceTableDefinition = {
+  id: ExperienceTableId;
+  name: string;
+  /** Cumulative experience for levels 1 through 30. */
+  cumulativeExperienceByLevel: readonly number[];
 };
 
-export type Modifier = {
+export type GrowthCurveDefinition = {
+  id: GrowthCurveId;
+  name: string;
+  growthByLevel: {
+    hp: readonly number[];
+    attack: readonly number[];
+    defense: readonly number[];
+    sp: readonly number[];
+  };
+};
+
+export type FoodRankLayer =
+  | {
+      rank: "basic";
+      layer: "basicLower" | "basicMiddle" | "basicUpper";
+    }
+  | {
+      rank: "popular";
+      layer: "popularLowest" | "popularLower" | "popularMiddle" | "popularUpper";
+    }
+  | {
+      rank: "premium";
+      layer: "premiumLower" | "premiumUpper";
+    }
+  | {
+      rank: "golden";
+      layer: "goldenLower" | "goldenUpper";
+    };
+
+export type FoodDefinitionBase = {
+  id: FoodId;
+  /** 1 or greater. This number is fixed once assigned. */
+  encyclopediaNo: number;
+  name: string;
+  system: FoodSystem;
+  /** Empty array means no food attribute. */
+  attributes: FoodAttribute[];
+  /** Normal level 1 stats. */
+  baseStats: FoodStats;
+  /** Absolute cap for an individual, including inheritance and cooking bonuses. */
+  maxStats: FoodMaxStats;
+  experienceTableId: ExperienceTableId;
+  growthCurveId: GrowthCurveId;
+  learnableMoves: LearnableMove[];
+  /** Number of exclusive moves among the seven level learn moves. Move ownership itself has no cap. */
+  exclusiveMoveCount: 1 | 2;
+  evolutionRuleIds: EvolutionRuleId[];
+  acquisitionMethods: FoodAcquisitionMethod[];
+  recipeId?: RecipeId;
+  encyclopediaText: string;
+  spritePath: string;
+};
+
+export type FoodDefinition = FoodDefinitionBase & FoodRankLayer;
+
+export type HeroIdentity = {
+  isHero: true;
+  heroName: string;
+  heroBonus: {
+    multiplier?: Partial<Record<keyof FoodStats, number>>;
+    flatBonus?: Partial<FoodStats>;
+  };
+};
+
+export type NonHeroIdentity = {
+  isHero?: false;
+  heroName?: never;
+  heroBonus?: never;
+};
+
+export type FoodInstance = {
+  instanceId: FoodInstanceId;
+  foodId: FoodId;
+  /** 1 to 30. */
+  level: number;
+  experience: number;
+  stats: FoodStats;
+  knownMoveIds: MoveId[];
+  modifierIds: ModifierId[];
+  miracleCookingCount: number;
+  parentInstanceIds: FoodInstanceId[];
+  createdAt: string;
+} & (HeroIdentity | NonHeroIdentity);
+
+export type ModifierRarity = "common" | "rare" | "epic" | "legendary";
+
+export type ModifierEffect =
+  | {
+      kind: "flatStatBonus";
+      stat: keyof FoodStats;
+      amount: number;
+    }
+  | {
+      kind: "statMultiplier";
+      stat: keyof FoodStats | "all";
+      multiplier: number;
+    }
+  | {
+      kind: "turnRecovery";
+      stat: "hp" | "sp";
+      valueType: "flat" | "maxStatRatio";
+      amount: number;
+    }
+  | {
+      kind:
+        | "experienceMultiplier"
+        | "feMultiplier"
+        | "bossDamageMultiplier"
+        | "statusChanceMultiplier";
+      multiplier: number;
+    }
+  | {
+      kind: "addAttribute";
+      attribute: FoodAttribute;
+    };
+
+export type ModifierDefinition = {
   id: ModifierId;
   name: string;
   description: string;
+  rarity: ModifierRarity;
+  /** Relative weight used after the game has decided that a modifier is granted. */
+  selectionWeight: number;
   placement: "prefix" | "suffix";
   effects: ModifierEffect[];
 };
 
-export type Food = {
-  id: FoodId;
-  name: string;
-  rank: FoodRank;
-  primarySystem: FoodSystem;
-  secondarySystems: FoodSystem[];
-  baseStats: FoodStats;
-  defaultMoveIds: MoveId[];
-  modifierSlots: number;
-  evolutionRecipeIds: EvolutionRecipeId[];
-  cookingRecipeIds: CookingRecipeId[];
-  encyclopediaText: string;
-  isGoldenArmyMember: boolean;
-};
+export type Food = FoodDefinition;
+export type Modifier = ModifierDefinition;

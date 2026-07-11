@@ -1,4 +1,4 @@
-import type { SaveId } from "@/features/save/types";
+import type { SaveId } from "@/features/game/types/ids";
 
 export type GamePhase = "title" | "playing";
 

@@ -1,107 +1,180 @@
-import type { CookingRecipe, EvolutionRecipe } from "@/features/cooking/types";
+import type {
+  EvolutionRule,
+  GoldenCookingRule,
+  NormalCookingRule,
+  RecipeCookingCostTable,
+  RecipeDefinition,
+  SpecialCookingRule,
+} from "@/features/cooking/types";
+import {
+  evolutionRuleId,
+  foodId,
+  goldenCookingRuleId,
+  normalCookingRuleId,
+  recipeId,
+  specialCookingRuleId,
+} from "@/features/game/types/ids";
 
-export const sampleCookingRecipes: CookingRecipe[] = [
+export const sampleRecipeCookingCostTable = {
+  basic: 10,
+  popular: 35,
+  premium: 120,
+  golden: 300,
+} satisfies RecipeCookingCostTable;
+
+export const sampleEvolutionRules = [
   {
-    id: "recipe_egg_sandwich",
-    name: "たまごサンド",
-    method: "ミラクル調理",
+    id: evolutionRuleId("evolution_bread_to_shokupan"),
+    fromFoodId: foodId("food_bread"),
+    toFoodId: foodId("food_shokupan"),
+    requiredLevel: 5,
+    canCancel: true,
+  },
+  {
+    id: evolutionRuleId("evolution_shokupan_to_toast"),
+    fromFoodId: foodId("food_shokupan"),
+    toFoodId: foodId("food_toast"),
+    requiredLevel: 10,
+    canCancel: true,
+  },
+  {
+    id: evolutionRuleId("evolution_egg_to_fried_egg"),
+    fromFoodId: foodId("food_egg"),
+    toFoodId: foodId("food_fried_egg"),
+    requiredLevel: 5,
+    canCancel: true,
+  },
+  {
+    id: evolutionRuleId("evolution_fried_egg_to_boiled_egg"),
+    fromFoodId: foodId("food_fried_egg"),
+    toFoodId: foodId("food_boiled_egg"),
+    requiredLevel: 10,
+    canCancel: true,
+  },
+] satisfies EvolutionRule[];
+
+export const sampleNormalCookingRules = [
+  {
+    id: normalCookingRuleId("normal_basic_lower_to_middle_bread_egg"),
+    parentA: { system: "bread" },
+    parentB: { system: "egg" },
+    currentRank: "basic",
+    currentLayer: "basicLower",
+    nextLayer: "basicMiddle",
+    candidateSource: "eachParentSystem",
+    maxCandidateCount: 6,
+    rankIncreases: false,
+    excludedAcquisitionMethods: ["levelEvolution", "specialCooking", "goldenCooking", "heroOnly"],
+  },
+] satisfies NormalCookingRule[];
+
+export const sampleSpecialCookingRules = [
+  {
+    id: specialCookingRuleId("special_egg_sandwich"),
+    resultFoodId: foodId("food_egg_sandwich"),
     ingredients: [
+      { kind: "filter", filter: { foodId: foodId("food_bread") } },
+      { kind: "filter", filter: { foodId: foodId("food_egg") } },
+    ],
+    orderMatters: false,
+    requiresRecipe: false,
+    feCost: 30,
+  },
+  {
+    id: specialCookingRuleId("special_seafood_with_shokupan_example"),
+    resultFoodId: foodId("food_egg_sandwich"),
+    ingredients: [
+      { kind: "filter", filter: { system: "seafood" } },
+      { kind: "filter", filter: { foodId: foodId("food_shokupan") } },
+    ],
+    orderMatters: false,
+    requiresRecipe: false,
+    feCost: 30,
+  },
+] satisfies SpecialCookingRule[];
+
+export const sampleGoldenCookingRules = [
+  {
+    id: goldenCookingRuleId("golden_golden_egg"),
+    resultFoodId: foodId("food_golden_egg"),
+    category: "goldenEgg",
+    ingredients: [
+      { kind: "filter", filter: { requiresHero: true } },
+      { kind: "filter", filter: { foodId: foodId("food_egg_royale") } },
+      { kind: "filter", filter: { rank: "golden", layer: "goldenLower" } },
+    ],
+    orderMatters: false,
+    requiresHeroInstance: true,
+    allowDuplicateFoods: false,
+    feCost: 500,
+  },
+  {
+    id: goldenCookingRuleId("golden_king_of_food"),
+    resultFoodId: foodId("food_king_of_food"),
+    category: "kingOfFood",
+    ingredients: [
+      { kind: "filter", filter: { rank: "golden", layer: "goldenLower" } },
+      { kind: "filter", filter: { rank: "golden", layer: "goldenLower" } },
+      { kind: "filter", filter: { rank: "golden", layer: "goldenLower" } },
+    ],
+    orderMatters: false,
+    allowDuplicateFoods: true,
+    feCost: 1000,
+  },
+  {
+    id: goldenCookingRuleId("golden_human"),
+    resultFoodId: foodId("food_human"),
+    category: "human",
+    ingredients: [
+      { kind: "filter", filter: { foodId: foodId("food_king_of_food") } },
+      { kind: "filter", filter: { foodId: foodId("food_king_of_food") } },
+    ],
+    orderMatters: false,
+    allowDuplicateFoods: true,
+    feCost: 2000,
+  },
+  {
+    id: goldenCookingRuleId("golden_fixed_two_plus_choice_example"),
+    resultFoodId: foodId("food_egg_royale"),
+    category: "goldenLower",
+    ingredients: [
+      { kind: "filter", filter: { foodId: foodId("food_egg_sandwich") } },
+      { kind: "filter", filter: { foodId: foodId("food_boiled_egg") } },
       {
-        foodId: "food_bread",
-        count: 1,
-        acceptsSameSystem: true,
-      },
-      {
-        foodId: "food_fried_egg",
-        count: 1,
-        acceptsSameSystem: true,
+        kind: "anyOf",
+        options: [
+          { foodId: foodId("food_toast") },
+          { foodId: foodId("food_fried_egg") },
+        ],
       },
     ],
-    resultFoodId: "food_egg_sandwich",
-    requiredRank: "基本",
-    isLooseMatchAllowed: true,
-    specialConditionText: "食パンとタマゴ系なら多少ガバガバでも成立する。",
-    inheritableMoveIds: ["move_bread_punch", "move_egg_magic", "move_sunny_flash"],
+    orderMatters: false,
+    allowDuplicateFoods: false,
+    feCost: 300,
   },
-  {
-    id: "recipe_beef_bowl",
-    name: "牛丼",
-    method: "ミラクル調理",
-    ingredients: [
-      {
-        foodId: "food_white_rice",
-        count: 1,
-        acceptsSameSystem: true,
-      },
-      {
-        foodId: "food_beef",
-        count: 1,
-        acceptsSameSystem: true,
-      },
-    ],
-    resultFoodId: "food_beef_bowl",
-    requiredRank: "基本",
-    isLooseMatchAllowed: true,
-    specialConditionText: "ご飯系と肉系の組み合わせなら牛丼方面に寄せられる。",
-    inheritableMoveIds: ["move_rice_tackle", "move_meat_smash"],
-  },
-];
+] satisfies GoldenCookingRule[];
 
-export const sampleEvolutionRecipes: EvolutionRecipe[] = [
+export const sampleRecipeDefinitions = [
   {
-    id: "evolution_fried_egg",
-    name: "タマゴから目玉焼き",
-    baseFoodId: "food_raw_egg",
-    resultFoodId: "food_fried_egg",
-    requirements: {
-      minLevel: 3,
-      requiredSystem: "タマゴ",
-    },
-    keepsMoves: true,
+    id: recipeId("recipe_food_bread"),
+    resultFoodId: foodId("food_bread"),
   },
   {
-    id: "evolution_omelet",
-    name: "目玉焼きからオムレツ",
-    baseFoodId: "food_fried_egg",
-    resultFoodId: "food_omelet",
-    requirements: {
-      minLevel: 8,
-      requiredSystem: "タマゴ",
-    },
-    keepsMoves: true,
+    id: recipeId("recipe_food_egg"),
+    resultFoodId: foodId("food_egg"),
   },
   {
-    id: "evolution_golden_omelet",
-    name: "オムレツから黄金オムレツ",
-    baseFoodId: "food_omelet",
-    resultFoodId: "food_golden_omelet",
-    requirements: {
-      minLevel: 30,
-      requiredSystem: "タマゴ",
-      requiredModifierIds: ["modifier_with_seasonal_sauce"],
-    },
-    keepsMoves: true,
+    id: recipeId("recipe_food_egg_sandwich"),
+    resultFoodId: foodId("food_egg_sandwich"),
   },
   {
-    id: "evolution_onigiri",
-    name: "白ご飯からおにぎり",
-    baseFoodId: "food_white_rice",
-    resultFoodId: "food_onigiri",
-    requirements: {
-      minLevel: 5,
-      requiredSystem: "ご飯",
-    },
-    keepsMoves: true,
+    id: recipeId("recipe_food_egg_royale"),
+    resultFoodId: foodId("food_egg_royale"),
+    feCostOverride: 500,
   },
-  {
-    id: "evolution_toast",
-    name: "食パンからトースト",
-    baseFoodId: "food_bread",
-    resultFoodId: "food_toast",
-    requirements: {
-      minLevel: 5,
-      requiredSystem: "パン",
-    },
-    keepsMoves: true,
-  },
-];
+] satisfies RecipeDefinition[];
+
+export const sampleEvolutionRecipes = sampleEvolutionRules;
+export const sampleSpecialCookingRecipes = sampleSpecialCookingRules;
+export const sampleGoldenCookingRecipes = sampleGoldenCookingRules;
+export const sampleCookingRecipes = sampleRecipeDefinitions;

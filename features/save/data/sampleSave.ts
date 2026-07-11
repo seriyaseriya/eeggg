@@ -1,38 +1,78 @@
 import type { PlayerSaveData } from "@/features/save/types";
+import {
+  foodId,
+  foodInstanceId,
+  modifierId,
+  moveId,
+  recipeId,
+  saveId,
+} from "@/features/game/types/ids";
 
-export const samplePlayerSaveData: PlayerSaveData = {
-  id: "save_sample",
-  playerName: "プレイヤー",
-  heroName: "タマゴゥ！",
+export const samplePlayerSaveData = {
+  id: saveId("save_sample"),
+  saveVersion: 1,
+  heroInstanceId: foodInstanceId("food_instance_hero_001"),
+  fe: 120,
+  partyInstanceIds: [foodInstanceId("food_instance_hero_001")],
   ownedFoods: [
     {
-      instanceId: "owned_food_001",
-      foodId: "food_raw_egg",
-      nickname: "タマゴゥ！",
+      instanceId: foodInstanceId("food_instance_hero_001"),
+      foodId: foodId("food_egg"),
       level: 3,
-      experience: 120,
-      currentHp: 18,
+      experience: 80,
+      stats: {
+        hp: 20,
+        attack: 8,
+        defense: 9,
+        sp: 16,
+      },
+      knownMoveIds: [moveId("move_egg_magic")],
       modifierIds: [],
-      moveIds: ["move_egg_magic"],
+      miracleCookingCount: 0,
       parentInstanceIds: [],
+      createdAt: "2026-07-10T00:00:00.000Z",
+      isHero: true,
+      heroName: "タマゴゥ！",
+      heroBonus: {
+        multiplier: {
+          hp: 1.1,
+          sp: 1.1,
+        },
+        flatBonus: {
+          attack: 1,
+          defense: 1,
+        },
+      },
+    },
+    {
+      instanceId: foodInstanceId("food_instance_bread_001"),
+      foodId: foodId("food_bread"),
+      level: 2,
+      experience: 30,
+      stats: {
+        hp: 20,
+        attack: 9,
+        defense: 7,
+        sp: 8,
+      },
+      knownMoveIds: [moveId("move_crust_guard")],
+      modifierIds: [modifierId("modifier_love_filled")],
+      miracleCookingCount: 0,
+      parentInstanceIds: [],
+      createdAt: "2026-07-10T00:00:00.000Z",
+      isHero: false,
     },
   ],
-  inventory: [
-    {
-      foodId: "food_white_rice",
-      count: 2,
+  discoveredFoodIds: [foodId("food_bread"), foodId("food_egg")],
+  learnedRecipeIds: [recipeId("recipe_food_egg_sandwich")],
+  defeatedBossIds: [],
+  storyProgress: {
+    currentChapter: "opening",
+    unlockedAreas: ["starting_town"],
+    flags: {
+      met_first_food: true,
     },
-    {
-      foodId: "food_bread",
-      count: 1,
-    },
-  ],
-  discoveredFoodIds: ["food_raw_egg", "food_white_rice", "food_bread"],
-  encyclopediaFoodIds: ["food_raw_egg", "food_white_rice", "food_bread"],
-  knownCookingRecipeIds: ["recipe_egg_sandwich"],
-  knownEvolutionRecipeIds: ["evolution_fried_egg"],
-  unlockedModifierIds: ["modifier_spicy"],
-  defeatedGoldenFoodIds: [],
+  },
   createdAt: "2026-07-10T00:00:00.000Z",
   updatedAt: "2026-07-10T00:00:00.000Z",
-};
+} satisfies PlayerSaveData;
