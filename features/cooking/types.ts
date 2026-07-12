@@ -47,22 +47,43 @@ export type CookingIngredientRequirement =
       options: FoodIngredientFilter[];
     };
 
-export type NormalCookingRule = {
-  id: NormalCookingRuleId;
-  parentA: {
-    system: FoodSystem;
-  };
-  parentB: {
-    system: FoodSystem;
-  };
-  currentRank: FoodRank;
-  currentLayer: FoodLayer;
-  nextLayer: FoodLayer;
-  candidateSource: "eachParentSystem";
-  maxCandidateCount: 6;
-  rankIncreases: false;
-  excludedAcquisitionMethods: readonly ["levelEvolution", "specialCooking", "goldenCooking", "heroOnly"];
-};
+export type NormalCookingRule =
+  | {
+      id: NormalCookingRuleId;
+      parentA: {
+        system?: FoodSystem;
+        anySystem?: true;
+      };
+      parentB: {
+        system?: FoodSystem;
+        anySystem?: true;
+      };
+      currentRank: FoodRank;
+      currentLayer: FoodLayer;
+      nextLayer: FoodLayer;
+      candidateSource: "eachParentSystem";
+      maxCandidateCount: 6;
+      rankIncreases: false;
+      excludedAcquisitionMethods: readonly [
+        "levelEvolution",
+        "specialCooking",
+        "goldenCooking",
+        "heroOnly",
+      ];
+    }
+  | {
+      id: NormalCookingRuleId;
+      resultFoodId: FoodId;
+      ingredients: [CookingIngredientRequirement, CookingIngredientRequirement];
+      candidateSource: "fixedResult";
+      rankIncreases: false;
+      excludedAcquisitionMethods: readonly [
+        "levelEvolution",
+        "specialCooking",
+        "goldenCooking",
+        "heroOnly",
+      ];
+    };
 
 export type SpecialCookingRule = {
   id: SpecialCookingRuleId;
@@ -70,6 +91,7 @@ export type SpecialCookingRule = {
   ingredients: [CookingIngredientRequirement, CookingIngredientRequirement];
   orderMatters: false;
   requiresRecipe: false;
+  allowDuplicateFoods?: boolean;
   feCost: number;
 };
 

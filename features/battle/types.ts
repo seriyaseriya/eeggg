@@ -93,14 +93,6 @@ export type MoveDefinition =
   | DebuffMoveDefinition
   | SupportMoveDefinition;
 
-export type LearnableMoveLevel = 1 | 5 | 10 | 15 | 20 | 25 | 30;
-
-export type LearnableMove = {
-  level: LearnableMoveLevel;
-  moveId: MoveId;
-  isExclusive: boolean;
-};
-
 export type BattleParticipant = {
   foodInstanceId: FoodInstanceId;
   currentHp: number;

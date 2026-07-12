@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate:foods": "node scripts/validate-food-master.mjs",
+    "validate:cooking": "node scripts/validate-cooking-master.mjs",
+    "validate:moves": "node scripts/validate-move-master.mjs",
+    "validate:growth": "node scripts/validate-growth-master.mjs",
+    "validate:save": "node scripts/validate-save-master.mjs"
   },
   "dependencies": {
     "next": "16.2.10",

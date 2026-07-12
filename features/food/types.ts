@@ -1,4 +1,3 @@
-import type { LearnableMove } from "@/features/battle/types";
 import type {
   EvolutionRuleId,
   ExperienceTableId,
@@ -56,6 +55,22 @@ export type FoodStats = {
 
 export type FoodMaxStats = FoodStats;
 
+export type FoodLevelRewardLevel = 1 | 5 | 10 | 15 | 20 | 25 | 30;
+
+export type FoodLevelReward =
+  | {
+      level: FoodLevelRewardLevel;
+      kind: "move";
+      moveId: MoveId;
+      isExclusive: boolean;
+    }
+  | {
+      level: FoodLevelRewardLevel;
+      kind: "statBonus";
+      /** Permanent stat bonus gained from level progression. */
+      bonuses: Partial<FoodStats>;
+    };
+
 export type FoodAcquisitionMethod =
   | "levelEvolution"
   | "normalCooking"
@@ -73,12 +88,11 @@ export type ExperienceTableDefinition = {
 export type GrowthCurveDefinition = {
   id: GrowthCurveId;
   name: string;
-  growthByLevel: {
-    hp: readonly number[];
-    attack: readonly number[];
-    defense: readonly number[];
-    sp: readonly number[];
-  };
+  /**
+   * Cumulative normal-growth ratio from Lv1 through Lv30.
+   * Lv1 should be 0 and Lv30 should be 1.
+   */
+  cumulativeRateByLevel: readonly number[];
 };
 
 export type FoodRankLayer =
@@ -113,8 +127,8 @@ export type FoodDefinitionBase = {
   maxStats: FoodMaxStats;
   experienceTableId: ExperienceTableId;
   growthCurveId: GrowthCurveId;
-  learnableMoves: LearnableMove[];
-  /** Number of exclusive moves among the seven level learn moves. Move ownership itself has no cap. */
+  levelRewards: FoodLevelReward[];
+  /** Number of exclusive move rewards among the seven level rewards. Move ownership itself has no cap. */
   exclusiveMoveCount: 1 | 2;
   evolutionRuleIds: EvolutionRuleId[];
   acquisitionMethods: FoodAcquisitionMethod[];
@@ -124,6 +138,24 @@ export type FoodDefinitionBase = {
 };
 
 export type FoodDefinition = FoodDefinitionBase & FoodRankLayer;
+
+export type FoodMasterSkeleton = {
+  id: FoodId;
+  encyclopediaNo: number;
+  name: string;
+  system: FoodSystem;
+  rank: FoodRank;
+  layer: FoodLayer;
+  baseStats: FoodStats;
+  maxStats: FoodMaxStats;
+  experienceTableId: ExperienceTableId;
+  growthCurveId: GrowthCurveId;
+  levelRewards: FoodLevelReward[];
+  exclusiveMoveCount: 1 | 2;
+  acquisitionMethods: FoodAcquisitionMethod[];
+  recipeId?: RecipeId;
+  spritePath: string;
+};
 
 export type HeroIdentity = {
   isHero: true;
@@ -147,6 +179,10 @@ export type FoodInstance = {
   level: number;
   experience: number;
   stats: FoodStats;
+  /** Permanent bonuses earned by this individual through level rewards. */
+  progressionStatBonuses: FoodStats;
+  /** Permanent bonuses inherited from parents through miracle cooking. */
+  inheritedStatBonuses: FoodStats;
   knownMoveIds: MoveId[];
   modifierIds: ModifierId[];
   miracleCookingCount: number;
