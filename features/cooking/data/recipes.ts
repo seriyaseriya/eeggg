@@ -8,6 +8,7 @@ import type {
   RecipeDefinition,
   SpecialCookingRule,
 } from "@/features/cooking/types";
+import { foodCatalog } from "@/features/food/data/foods";
 import {
   evolutionRuleId,
   foodId,
@@ -577,10 +578,26 @@ export const sampleGoldenCookingRules = [
   },
 ] satisfies GoldenCookingRule[];
 
-export const sampleRecipeDefinitions = recipeFoodIds.map((value) => ({
-  id: recipeId(toRecipeIdValue(value)),
-  resultFoodId: foodId(value),
-})) satisfies RecipeDefinition[];
+const getRecipeFoodDefinition = (resultFoodId: ReturnType<typeof foodId>) => {
+  const foodDefinition = foodCatalog.find((food) => food.id === resultFoodId);
+  if (!foodDefinition) {
+    throw new RangeError(`Recipe result FoodDefinition not found: ${resultFoodId}.`);
+  }
+
+  return foodDefinition;
+};
+
+export const sampleRecipeDefinitions = recipeFoodIds.map((value) => {
+  const resultFoodId = foodId(value);
+  const foodDefinition = getRecipeFoodDefinition(resultFoodId);
+
+  return {
+    id: recipeId(toRecipeIdValue(value)),
+    name: `${foodDefinition.name}のレシピ`,
+    resultFoodId,
+    feCost: sampleRecipeCookingCostTable[foodDefinition.rank],
+  };
+}) satisfies RecipeDefinition[];
 
 export const sampleEvolutionRecipes = sampleEvolutionRules;
 export const sampleSpecialCookingRecipes = sampleSpecialCookingRules;

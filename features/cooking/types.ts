@@ -21,6 +21,19 @@ export type CookingRuleId =
   | SpecialCookingRuleId
   | GoldenCookingRuleId;
 
+export type MiracleCookingKind =
+  | "normal"
+  | "special"
+  | "golden-lower"
+  | "golden-egg"
+  | "king-of-food"
+  | "human";
+
+export type MiracleCookingRecipeId =
+  | NormalCookingRuleId
+  | SpecialCookingRuleId
+  | GoldenCookingRuleId;
+
 export type EvolutionRule = {
   id: EvolutionRuleId;
   fromFoodId: FoodId;
@@ -155,7 +168,9 @@ export type RecipeCookingCostTable = {
 
 export type RecipeDefinition = {
   id: RecipeId;
+  name: string;
   resultFoodId: FoodId;
+  feCost: number;
   feCostOverride?: number;
 };
 

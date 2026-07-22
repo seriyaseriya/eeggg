@@ -4,6 +4,7 @@ import { foodId } from "@/features/game/types/ids";
 import type { FoodInstanceId, SaveId } from "@/features/game/types/ids";
 import type { PlayerSaveData } from "@/features/save/types";
 import { SUPPORTED_PLAYER_SAVE_VERSION } from "@/features/save/logic/playerSaveSerialization";
+import { createInitialRecipeMapProgress } from "@/features/save/logic/recipeMapProgress";
 
 export const INITIAL_HERO_FOOD_ID = foodId("food_egg");
 export const INITIAL_HERO_LEVEL = 1;
@@ -116,6 +117,12 @@ export const createInitialPlayerSaveData = ({
       unlockedAreas: [],
       flags: {},
     },
+    recipeMapProgress: createInitialRecipeMapProgress(),
+    currentWorldLocation: {
+      destination: "food-town",
+      position: { x: 0, y: 0, z: 4.8 },
+    },
+    stageExplorationStates: [],
     createdAt,
     updatedAt: createdAt,
   };

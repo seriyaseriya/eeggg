@@ -761,7 +761,7 @@ const exclusiveMoveDefinitions = foodCatalog.flatMap((food) => {
 
   return Array.from({ length: exclusiveMoveCount }, (_, index): MoveDefinition => ({
     id: moveId(`move_exclusive_${food.id}_${String(index + 1).padStart(2, "0")}`),
-    name: `????${food.name}?${exclusiveMoveCount > 1 ? index + 1 : ""}`,
+    name: `${food.name}のとくい技${exclusiveMoveCount > 1 ? index + 1 : ""}`,
     system: food.system,
     attribute: "none",
     target: "singleEnemy",
@@ -771,7 +771,7 @@ const exclusiveMoveDefinitions = foodCatalog.flatMap((food) => {
     damageMultiplier: 1.4 + index * 0.25,
     effects: [],
     isExclusive: true,
-    description: `????: ${food.name}??????????????????`,
+    description: `専用技: ${food.name}の力をいかした攻撃。`,
   }));
 });
 

@@ -1,0 +1,1 @@
+export const BATTLE_REST_DURATION_TURNS = 6;

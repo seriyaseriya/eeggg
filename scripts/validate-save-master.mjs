@@ -8,9 +8,14 @@ const root = process.cwd();
 const idPrelude = `
 const foodId = (value) => value;
 const experienceTableId = (value) => value;
+const evolutionRuleId = (value) => value;
+const goldenCookingRuleId = (value) => value;
 const growthCurveId = (value) => value;
 const moveId = (value) => value;
+const normalCookingRuleId = (value) => value;
 const recipeId = (value) => value;
+const specialCookingRuleId = (value) => value;
+const modifierId = (value) => value;
 `;
 
 const loadTypeScriptModule = (relativePath, prelude = "", contextValues = {}) => {
@@ -32,6 +37,8 @@ const loadTypeScriptModule = (relativePath, prelude = "", contextValues = {}) =>
     Error,
     exports: commonJsModule.exports,
     JSON,
+    Math,
+    Map,
     module: commonJsModule,
     Number,
     Object,
@@ -46,19 +53,88 @@ const loadTypeScriptModule = (relativePath, prelude = "", contextValues = {}) =>
 };
 
 const foodsModule = loadTypeScriptModule("features/food/data/foods.ts", idPrelude);
+const modifiersModule = loadTypeScriptModule("features/food/data/modifiers.ts", idPrelude);
+const movesModule = loadTypeScriptModule("features/battle/data/moves.ts", idPrelude, {
+  foodCatalog: foodsModule.foodCatalog,
+});
+const recipesModule = loadTypeScriptModule("features/cooking/data/recipes.ts", idPrelude, {
+  foodCatalog: foodsModule.foodCatalog,
+});
+const miracleInheritanceLogicModule = loadTypeScriptModule("features/cooking/logic/createMiracleCookingInheritanceResult.ts");
+const experienceTablesModule = loadTypeScriptModule("features/food/data/experienceTables.ts", idPrelude);
+const experienceLogicModule = loadTypeScriptModule("features/food/logic/experience.ts");
 const levelRewardsLogicModule = loadTypeScriptModule("features/food/logic/levelRewards.ts");
+const experienceGainLogicModule = loadTypeScriptModule("features/food/logic/experienceGain.ts", "", {
+  addPartialFoodStats: levelRewardsLogicModule.addPartialFoodStats,
+  getLevelFromExperience: experienceLogicModule.getLevelFromExperience,
+  getNewlyEarnedLevelRewards: levelRewardsLogicModule.getNewlyEarnedLevelRewards,
+  zeroFoodStats: levelRewardsLogicModule.zeroFoodStats,
+});
+const evolutionLogicModule = loadTypeScriptModule("features/food/logic/evolution.ts");
+const battleRewardLogicModule = loadTypeScriptModule("features/food/logic/battleReward.ts", "", {
+  calculateExperienceGain: experienceGainLogicModule.calculateExperienceGain,
+  getNewlyUnlockedEvolutionCandidates: evolutionLogicModule.getNewlyUnlockedEvolutionCandidates,
+});
 const applyBattleRewardLogicModule = loadTypeScriptModule("features/food/logic/applyBattleReward.ts", "", {
   addFoodStats: levelRewardsLogicModule.addFoodStats,
+});
+const recipeMapProgressLogicModule = loadTypeScriptModule("features/save/logic/recipeMapProgress.ts");
+const partyFormationLogicModule = loadTypeScriptModule("features/save/logic/applyPartyFormationToSave.ts");
+const recipeRewardsLogicModule = loadTypeScriptModule("features/save/logic/applyRecipeRewardsToSave.ts");
+const createLevelOneFoodInstanceLogicModule = loadTypeScriptModule("features/save/logic/createLevelOneFoodInstance.ts");
+const cookRecipeLogicModule = loadTypeScriptModule("features/save/logic/cookRecipe.ts", "", {
+  createLevelOneFoodInstance: createLevelOneFoodInstanceLogicModule.createLevelOneFoodInstance,
+});
+const miracleCandidatesLogicModule = loadTypeScriptModule("features/cooking/logic/createMiracleCookingCandidates.ts");
+const applyMiracleCookingResultLogicModule = loadTypeScriptModule("features/save/logic/applyMiracleCookingResult.ts");
+const miracleHeroInheritanceLogicModule = loadTypeScriptModule("features/save/logic/createMiracleCookingHeroInheritanceResult.ts");
+const miracleInheritanceSystemLogicModule = loadTypeScriptModule("features/save/logic/createMiracleCookingInheritance.ts", "", {
+  createMiracleCookingHeroInheritanceResult: miracleHeroInheritanceLogicModule.createMiracleCookingHeroInheritanceResult,
+});
+const miracleModifierGrantLogicModule = loadTypeScriptModule("features/save/logic/createMiracleCookingModifierGrant.ts");
+const createMiracleCookedFoodInstanceLogicModule = loadTypeScriptModule(
+  "features/save/logic/createMiracleCookedFoodInstance.ts",
+  "",
+  {
+    applyMiracleCookingInheritance: miracleInheritanceSystemLogicModule.applyMiracleCookingInheritance,
+    applyMiracleCookingModifierGrant: miracleModifierGrantLogicModule.applyMiracleCookingModifierGrant,
+    createLevelOneFoodInstance: createLevelOneFoodInstanceLogicModule.createLevelOneFoodInstance,
+  },
+);
+const cookMiracleFoodLogicModule = loadTypeScriptModule("features/save/logic/cookMiracleFood.ts", "", {
+  applyMiracleCookingResult: applyMiracleCookingResultLogicModule.applyMiracleCookingResult,
+  createMiracleCookedFoodInstance: createMiracleCookedFoodInstanceLogicModule.createMiracleCookedFoodInstance,
+  createMiracleCookingInheritance: miracleInheritanceSystemLogicModule.createMiracleCookingInheritance,
+});
+const executeMiracleCookingLogicModule = loadTypeScriptModule("features/save/logic/executeMiracleCooking.ts", "", {
+  addMiracleCookingChild: applyMiracleCookingResultLogicModule.addMiracleCookingChild,
+  applyMiracleCookingDiscovery: applyMiracleCookingResultLogicModule.applyMiracleCookingDiscovery,
+  createMiracleCookedFoodInstance: createMiracleCookedFoodInstanceLogicModule.createMiracleCookedFoodInstance,
+  createMiracleCookingCandidates: miracleCandidatesLogicModule.createMiracleCookingCandidates,
+  createMiracleCookingInheritance: miracleInheritanceSystemLogicModule.createMiracleCookingInheritance,
+  createMiracleCookingInheritanceResult: miracleInheritanceLogicModule.createMiracleCookingInheritanceResult,
+  createMiracleCookingModifierGrant: miracleModifierGrantLogicModule.createMiracleCookingModifierGrant,
+  removeParentFoodInstances: applyMiracleCookingResultLogicModule.removeParentFoodInstances,
+  updatePartyAfterMiracleCooking: applyMiracleCookingResultLogicModule.updatePartyAfterMiracleCooking,
 });
 const saveApplyLogicModule = loadTypeScriptModule("features/save/logic/applyBattleRewardToSave.ts", "", {
   applyBattleRewardsToFoodInstances: applyBattleRewardLogicModule.applyBattleRewardsToFoodInstances,
 });
+const saveApplySummaryLogicModule = loadTypeScriptModule("features/save/logic/applyBattleRewardSummaryToSave.ts", "", {
+  applyBattleRewardToPlayerSaveData: saveApplyLogicModule.applyBattleRewardToPlayerSaveData,
+  calculateBattleRewardResult: battleRewardLogicModule.calculateBattleRewardResult,
+});
+const saveApplyDefeatPenaltyLogicModule = loadTypeScriptModule("features/save/logic/applyBattleDefeatPenaltyToSave.ts");
 const finalizeSaveLogicModule = loadTypeScriptModule("features/save/logic/finalizePlayerSaveData.ts");
-const saveSerializationModule = loadTypeScriptModule("features/save/logic/playerSaveSerialization.ts");
+const saveSerializationModule = loadTypeScriptModule("features/save/logic/playerSaveSerialization.ts", "", {
+  createInitialRecipeMapProgress: recipeMapProgressLogicModule.createInitialRecipeMapProgress,
+});
+const saveSnapshotLogicModule = loadTypeScriptModule("features/save/logic/createSaveSnapshot.ts");
 const createInitialSaveModule = loadTypeScriptModule("features/save/logic/createInitialPlayerSaveData.ts", "", {
   foodCatalog: foodsModule.foodCatalog,
   foodId: (value) => value,
   moveId: (value) => value,
+  createInitialRecipeMapProgress: recipeMapProgressLogicModule.createInitialRecipeMapProgress,
   SUPPORTED_PLAYER_SAVE_VERSION: saveSerializationModule.SUPPORTED_PLAYER_SAVE_VERSION,
 });
 const playerSaveStorageModule = loadTypeScriptModule("features/save/storage/playerSaveStorage.ts", "", {
@@ -80,7 +156,31 @@ const titleSaveActionsModule = loadTypeScriptModule("features/save/storage/title
 const localStorageAdapterModule = loadTypeScriptModule("features/save/storage/localStorageAdapter.ts");
 
 const { applyBattleRewardToPlayerSaveData } = saveApplyLogicModule;
+const {
+  applyBattleRewardResultToPlayerSaveData,
+  applyBattleRewardSummaryToPlayerSaveData,
+  createBattleRewardResultFromSummary,
+} = saveApplySummaryLogicModule;
+const { applyBattleDefeatPenaltyToPlayerSaveData } = saveApplyDefeatPenaltyLogicModule;
+const {
+  applyDungeonStageClearToRecipeMapProgress,
+  applyRecipeMapProgressToPlayerSaveData,
+  createInitialRecipeMapProgress,
+} = recipeMapProgressLogicModule;
+const { applyPartyFormationToPlayerSaveData } = partyFormationLogicModule;
+const { applyRecipeRewardsToPlayerSaveData } = recipeRewardsLogicModule;
+const { createMiracleCookingInheritanceResult } = miracleInheritanceLogicModule;
+const { cookRecipe } = cookRecipeLogicModule;
+const { cookMiracleFood } = cookMiracleFoodLogicModule;
+const { executeMiracleCooking, validateMiracleCookingExecution } = executeMiracleCookingLogicModule;
 const { finalizePlayerSaveData } = finalizeSaveLogicModule;
+const { createSaveSnapshot } = saveSnapshotLogicModule;
+const modifierDefinitions = modifiersModule.sampleModifierDefinitions;
+const noModifierGrantRolls = {
+  grantRoll: 0,
+  rarityRoll: 0,
+  normalModifierRoll: 0,
+};
 const { deserializePlayerSaveData, serializePlayerSaveData } = saveSerializationModule;
 const {
   createInitialPlayerSaveData,
@@ -152,7 +252,7 @@ const heroFood = {
     knownMoveIds: ["move_hero_old"],
   }),
   isHero: true,
-  heroName: "タマゴゥ！",
+  heroName: "Tamago",
   heroBonus: {
     multiplier: {
       hp: 1.1,
@@ -190,7 +290,7 @@ const untouchedFood = makeFoodInstance({
 
 const makeSaveData = (ownedFoods = [heroFood, participantFood, homeFood, untouchedFood]) => ({
   id: "save_validation",
-  saveVersion: 1,
+  saveVersion: saveSerializationModule.SUPPORTED_PLAYER_SAVE_VERSION,
   heroInstanceId: "instance_hero",
   fe: 999,
   partyInstanceIds: ["instance_hero", "instance_participant"],
@@ -205,6 +305,12 @@ const makeSaveData = (ownedFoods = [heroFood, participantFood, homeFood, untouch
       test_flag: true,
     },
   },
+  recipeMapProgress: createInitialRecipeMapProgress(),
+  currentWorldLocation: {
+    destination: "food-town",
+    position: { x: 0, y: 0, z: 4.8 },
+  },
+  stageExplorationStates: [],
   createdAt: "2026-01-01T00:00:00.000Z",
   updatedAt: "2026-01-02T00:00:00.000Z",
 });
@@ -315,6 +421,228 @@ for (const key of [
 ]) {
   assertScenario(`${key} reference should stay unchanged`, resultSaveData[key] === saveData[key]);
 }
+
+const foodDefinitionsById = new Map(foodsModule.foodCatalog.map((food) => [food.id, food]));
+const experienceTablesById = new Map(experienceTablesModule.experienceTables.map((table) => [table.id, table]));
+const getRewardCompatibleFoodInstance = ({ foodId, instanceId, level = 4, knownMoveIds = [] }) => {
+  const foodDefinition = foodDefinitionsById.get(foodId);
+  const experienceTable = experienceTablesById.get(foodDefinition?.experienceTableId);
+
+  if (!foodDefinition || !experienceTable) {
+    throw new RangeError(`Missing reward compatible food fixture: ${foodId}.`);
+  }
+
+  return makeFoodInstance({
+    instanceId,
+    foodId,
+    level,
+    experience: experienceTable.cumulativeExperienceByLevel[level - 1],
+    knownMoveIds,
+  });
+};
+
+const summaryHeroFood = {
+  ...getRewardCompatibleFoodInstance({
+    foodId: "food_egg",
+    instanceId: "summary_hero",
+    level: 4,
+  }),
+  isHero: true,
+  heroName: "Tamago",
+  heroBonus: {
+    multiplier: {
+      hp: 1.1,
+    },
+    flatBonus: {
+      attack: 1,
+    },
+  },
+};
+const summaryPartyFood = getRewardCompatibleFoodInstance({
+  foodId: "food_bread",
+  instanceId: "summary_party",
+  level: 4,
+});
+const summaryBenchFood = getRewardCompatibleFoodInstance({
+  foodId: "food_toast",
+  instanceId: "summary_bench",
+  level: 4,
+});
+const summarySaveData = makeSaveData([summaryHeroFood, summaryPartyFood, summaryBenchFood]);
+summarySaveData.heroInstanceId = summaryHeroFood.instanceId;
+summarySaveData.partyInstanceIds = [summaryHeroFood.instanceId, summaryPartyFood.instanceId];
+summarySaveData.fe = 100;
+const summaryInput = {
+  saveData: summarySaveData,
+  partyInstanceIds: summarySaveData.partyInstanceIds,
+  rewardSummary: {
+    partyExperience: 120,
+    earnedFe: 80,
+  },
+  foodDefinitions: foodsModule.foodCatalog,
+  experienceTables: experienceTablesModule.experienceTables,
+  evolutionRules: recipesModule.sampleEvolutionRules,
+};
+const summarySaveSnapshot = JSON.stringify(summarySaveData);
+const summaryRewardResult = createBattleRewardResultFromSummary(summaryInput);
+const summaryAppliedSaveData = applyBattleRewardSummaryToPlayerSaveData(summaryInput);
+const resultAppliedSaveData = applyBattleRewardResultToPlayerSaveData({
+  saveData: summarySaveData,
+  rewardResult: summaryRewardResult,
+  rewardSummary: summaryInput.rewardSummary,
+});
+assertScenario("summary reward should create one participant result per party member", summaryRewardResult.participantResults.length === 2 && summaryRewardResult.homeResults.length === 0);
+assertScenario("summary reward should apply 100 percent experience to all party members", summaryRewardResult.participantResults.every((reward) => reward.requestedExperience === 120));
+assertScenario("summary reward should update participant experience from existing reward result", summaryAppliedSaveData.ownedFoods[0].experience === summaryRewardResult.participantResults[0].nextExperience && summaryAppliedSaveData.ownedFoods[1].experience === summaryRewardResult.participantResults[1].nextExperience);
+assertScenario("summary reward should update participant levels from existing reward result", summaryAppliedSaveData.ownedFoods[0].level === summaryRewardResult.participantResults[0].nextLevel && summaryAppliedSaveData.ownedFoods[1].level === summaryRewardResult.participantResults[1].nextLevel);
+assertScenario("summary reward should apply progression bonuses from existing reward result", JSON.stringify(summaryAppliedSaveData.ownedFoods[0].progressionStatBonuses) === JSON.stringify(applyBattleRewardLogicModule.applyBattleRewardToFoodInstance({ foodInstance: summaryHeroFood, rewardResult: summaryRewardResult.participantResults[0] }).progressionStatBonuses));
+assertScenario("summary reward should leave non participant food unchanged", summaryAppliedSaveData.ownedFoods[2] === summaryBenchFood);
+assertScenario("summary reward should add FE exactly once", summaryAppliedSaveData.fe === 180);
+assertScenario("summary reward should allow applying a precomputed reward result", JSON.stringify(resultAppliedSaveData) === JSON.stringify(summaryAppliedSaveData));
+assertScenario("summary reward should not mutate save data", JSON.stringify(summarySaveData) === summarySaveSnapshot);
+assertScenario("summary reward should keep timestamps unchanged", summaryAppliedSaveData.createdAt === summarySaveData.createdAt && summaryAppliedSaveData.updatedAt === summarySaveData.updatedAt);
+assertScenario("summary reward should keep unrelated save references", summaryAppliedSaveData.storyProgress === summarySaveData.storyProgress && summaryAppliedSaveData.discoveredFoodIds === summarySaveData.discoveredFoodIds);
+
+let staleSummaryRewardThrows = false;
+try {
+  applyBattleRewardToPlayerSaveData({
+    saveData: applyBattleRewardToPlayerSaveData({
+      saveData: summarySaveData,
+      rewardResult: summaryRewardResult,
+    }),
+    rewardResult: summaryRewardResult,
+  });
+} catch (error) {
+  staleSummaryRewardThrows = error instanceof RangeError;
+}
+assertScenario("summary reward should preserve existing stale reward double application protection", staleSummaryRewardThrows);
+
+const expectSummaryRangeErrorWithoutMutation = (label, inputFactory) => {
+  const input = inputFactory();
+  const before = JSON.stringify(input.saveData);
+  let threw = false;
+
+  try {
+    applyBattleRewardSummaryToPlayerSaveData(input);
+  } catch (error) {
+    threw = error instanceof RangeError;
+  }
+
+  assertScenario(label, threw);
+  assertScenario(`${label}: input should not mutate`, JSON.stringify(input.saveData) === before);
+};
+
+expectSummaryRangeErrorWithoutMutation("summary reward should reject missing party instance id", () => ({
+  ...summaryInput,
+  partyInstanceIds: ["missing_instance"],
+}));
+expectSummaryRangeErrorWithoutMutation("summary reward should reject duplicate party instance ids", () => ({
+  ...summaryInput,
+  partyInstanceIds: [summaryHeroFood.instanceId, summaryHeroFood.instanceId],
+}));
+expectSummaryRangeErrorWithoutMutation("summary reward should reject non party owned food", () => ({
+  ...summaryInput,
+  partyInstanceIds: [summaryBenchFood.instanceId],
+}));
+expectSummaryRangeErrorWithoutMutation("summary reward should reject negative experience", () => ({
+  ...summaryInput,
+  rewardSummary: {
+    ...summaryInput.rewardSummary,
+    partyExperience: -1,
+  },
+}));
+expectSummaryRangeErrorWithoutMutation("summary reward should reject unsafe FE total", () => ({
+  ...summaryInput,
+  saveData: {
+    ...summarySaveData,
+    fe: Number.MAX_SAFE_INTEGER,
+  },
+  rewardSummary: {
+    ...summaryInput.rewardSummary,
+    earnedFe: 1,
+  },
+}));
+
+const summaryApplySource = readFileSync(resolve(root, "features/save/logic/applyBattleRewardSummaryToSave.ts"), "utf8");
+const battleDevClientSource = readFileSync(resolve(root, "app/battle-dev/BattleDevClient.tsx"), "utf8");
+const battleContainerSource = readFileSync(resolve(root, "features/battle/components/BattleContainer.tsx"), "utf8");
+assertScenario("summary reward source should reuse existing reward calculation", summaryApplySource.includes("calculateBattleRewardResult") && summaryApplySource.includes("applyBattleRewardToPlayerSaveData"));
+assertScenario("summary reward source should not call storage or save services", !summaryApplySource.includes("localStorage") && !summaryApplySource.includes("savePlayerSaveData") && !summaryApplySource.includes("updatedAt"));
+assertScenario("BattleContainer should call reward save connector without calculating growth or FE directly", battleContainerSource.includes("applyBattleRewardResultToPlayerSaveData") && battleContainerSource.includes("savePlayerSaveData") && !battleContainerSource.includes("calculateBattleRewardResult") && !battleContainerSource.includes(".fe +"));
+assertScenario("battle-dev should delegate save operations to BattleContainer", battleDevClientSource.includes("BattleContainer") && !battleDevClientSource.includes("savePlayerSaveData") && !battleDevClientSource.includes("applyBattleRewardSummaryToPlayerSaveData"));
+
+const defeatPenaltySaveData = makeSaveData();
+defeatPenaltySaveData.fe = 100;
+const defeatPenaltySnapshot = JSON.stringify(defeatPenaltySaveData);
+const defeatPenaltyAppliedSaveData = applyBattleDefeatPenaltyToPlayerSaveData({
+  saveData: defeatPenaltySaveData,
+  penaltyResult: {
+    previousFe: 100,
+    lostFe: 20,
+    nextFe: 80,
+  },
+});
+assertScenario("defeat penalty should replace save object", defeatPenaltyAppliedSaveData !== defeatPenaltySaveData);
+assertScenario("defeat penalty should subtract FE once", defeatPenaltyAppliedSaveData.fe === 80);
+assertScenario("defeat penalty should preserve owned foods reference", defeatPenaltyAppliedSaveData.ownedFoods === defeatPenaltySaveData.ownedFoods);
+assertScenario("defeat penalty should preserve party ids reference", defeatPenaltyAppliedSaveData.partyInstanceIds === defeatPenaltySaveData.partyInstanceIds);
+assertScenario("defeat penalty should preserve timestamps for finalize to update later", defeatPenaltyAppliedSaveData.createdAt === defeatPenaltySaveData.createdAt && defeatPenaltyAppliedSaveData.updatedAt === defeatPenaltySaveData.updatedAt);
+assertScenario("defeat penalty should not mutate input save data", JSON.stringify(defeatPenaltySaveData) === defeatPenaltySnapshot);
+assertScenario("defeat penalty should not change FoodInstance data", JSON.stringify(defeatPenaltyAppliedSaveData.ownedFoods) === JSON.stringify(defeatPenaltySaveData.ownedFoods));
+
+const expectDefeatPenaltyRangeErrorWithoutMutation = (label, inputFactory) => {
+  const input = inputFactory();
+  const before = JSON.stringify(input.saveData);
+  let threw = false;
+
+  try {
+    applyBattleDefeatPenaltyToPlayerSaveData(input);
+  } catch (error) {
+    threw = error instanceof RangeError;
+  }
+
+  assertScenario(label, threw);
+  assertScenario(`${label}: input should not mutate`, JSON.stringify(input.saveData) === before);
+};
+
+expectDefeatPenaltyRangeErrorWithoutMutation("defeat penalty should reject stale previous FE", () => ({
+  saveData: defeatPenaltySaveData,
+  penaltyResult: {
+    previousFe: 120,
+    lostFe: 24,
+    nextFe: 96,
+  },
+}));
+expectDefeatPenaltyRangeErrorWithoutMutation("defeat penalty should reject negative lost FE", () => ({
+  saveData: defeatPenaltySaveData,
+  penaltyResult: {
+    previousFe: 100,
+    lostFe: -1,
+    nextFe: 101,
+  },
+}));
+expectDefeatPenaltyRangeErrorWithoutMutation("defeat penalty should reject inconsistent next FE", () => ({
+  saveData: defeatPenaltySaveData,
+  penaltyResult: {
+    previousFe: 100,
+    lostFe: 20,
+    nextFe: 90,
+  },
+}));
+expectDefeatPenaltyRangeErrorWithoutMutation("defeat penalty should reject fractional save FE", () => ({
+  saveData: {
+    ...defeatPenaltySaveData,
+    fe: 100.5,
+  },
+  penaltyResult: {
+    previousFe: 100.5,
+    lostFe: 20,
+    nextFe: 80.5,
+  },
+}));
+const defeatPenaltyApplySource = readFileSync(resolve(root, "features/save/logic/applyBattleDefeatPenaltyToSave.ts"), "utf8");
+assertScenario("defeat penalty source should not call storage or save services", !defeatPenaltyApplySource.includes("localStorage") && !defeatPenaltyApplySource.includes("savePlayerSaveData") && !defeatPenaltyApplySource.includes("updatedAt"));
+assertScenario("BattleContainer should call defeat penalty save connector without FE arithmetic", battleContainerSource.includes("applyBattleDefeatPenaltyToPlayerSaveData") && battleContainerSource.includes("hasSavedBattleDefeatPenaltyRef") && !battleContainerSource.includes(".fe -") && !battleContainerSource.includes("* 0.2"));
 
 const expectRangeErrorWithoutMutation = (label, inputFactory) => {
   const input = inputFactory();
@@ -528,6 +856,687 @@ const serializedWithoutField = (fieldName) => {
   return JSON.stringify(saveDataWithoutField);
 };
 
+const legacySaveWithoutRecipeMapProgress = deserializePlayerSaveData(serializedWithoutField("recipeMapProgress"));
+assertScenario(
+  "deserialize should fill missing recipe map progress for backward compatibility",
+  legacySaveWithoutRecipeMapProgress.recipeMapProgress.clearedStageIds.length === 0 &&
+    legacySaveWithoutRecipeMapProgress.recipeMapProgress.unlockedLocationIds.join(",") === "food_town,sakura_road",
+);
+
+const legacySaveWithoutLearnedRecipes = deserializePlayerSaveData(serializedWithoutField("learnedRecipeIds"));
+assertScenario(
+  "deserialize should fill missing learned recipes for backward compatibility",
+  Array.isArray(legacySaveWithoutLearnedRecipes.learnedRecipeIds) &&
+    legacySaveWithoutLearnedRecipes.learnedRecipeIds.length === 0,
+);
+
+const legacySaveWithoutCurrentWorldLocation = deserializePlayerSaveData(serializedWithoutField("currentWorldLocation"));
+assertScenario(
+  "deserialize should fill missing current world location for backward compatibility",
+  legacySaveWithoutCurrentWorldLocation.currentWorldLocation.destination === "food-town" &&
+    legacySaveWithoutCurrentWorldLocation.currentWorldLocation.position?.z === 4.8,
+);
+
+const legacySaveWithoutStageExplorationStates = deserializePlayerSaveData(serializedWithoutField("stageExplorationStates"));
+assertScenario(
+  "deserialize should fill missing stage exploration states for backward compatibility",
+  Array.isArray(legacySaveWithoutStageExplorationStates.stageExplorationStates) &&
+    legacySaveWithoutStageExplorationStates.stageExplorationStates.length === 0,
+);
+
+const migratedVersionOneSave = deserializePlayerSaveData(serializedFromPatch({ saveVersion: 1 }));
+assertScenario(
+  "deserialize should migrate version 1 save data to supported version",
+  migratedVersionOneSave.saveVersion === saveSerializationModule.SUPPORTED_PLAYER_SAVE_VERSION,
+);
+
+const snapshotSaveData = makeSaveData();
+const snapshotSaveDataBefore = JSON.stringify(snapshotSaveData);
+const stageExplorationSnapshot = {
+  stageId: "sakura-stage",
+  currentMapId: "sakura-shrine",
+  playerPosition: [1.5, 0, -2.5],
+  defeatedEnemySymbolIds: ["enemy-a"],
+  openedChestIds: ["chest-a"],
+  sparringVictoryIds: ["npc-a"],
+  defeatedBossGateIds: ["boss-gate-a"],
+};
+const savedSnapshot = createSaveSnapshot({
+  saveData: snapshotSaveData,
+  worldLocation: {
+    destination: "sakura-stage",
+    stageId: "sakura-stage",
+    mapId: "sakura-shrine",
+    position: { x: 1.5, y: 0, z: -2.5 },
+  },
+  stageExplorationState: stageExplorationSnapshot,
+});
+assertScenario(
+  "save snapshot should store current world location",
+  savedSnapshot.currentWorldLocation.destination === "sakura-stage" &&
+    savedSnapshot.currentWorldLocation.mapId === "sakura-shrine" &&
+    savedSnapshot.currentWorldLocation.position?.x === 1.5,
+);
+assertScenario(
+  "save snapshot should store stage exploration state",
+  savedSnapshot.stageExplorationStates.length === 1 &&
+    savedSnapshot.stageExplorationStates[0].currentMapId === "sakura-shrine" &&
+    savedSnapshot.stageExplorationStates[0].openedChestIds.join(",") === "chest-a",
+);
+assertScenario(
+  "save snapshot should not mutate input save data",
+  JSON.stringify(snapshotSaveData) === snapshotSaveDataBefore,
+);
+assertScenario(
+  "save snapshot should copy arrays",
+  savedSnapshot.stageExplorationStates[0].openedChestIds !== stageExplorationSnapshot.openedChestIds,
+);
+
+const recipeMapProgressDungeon = {
+  stages: [
+    { id: "sakura_road_stage_1" },
+    { id: "sakura_road_stage_2" },
+    { id: "sakura_road_stage_3" },
+  ],
+  clearUnlockLocationIds: ["sakura_town"],
+};
+const initialRecipeMapProgress = createInitialRecipeMapProgress();
+const initialRecipeMapProgressBefore = JSON.stringify(initialRecipeMapProgress);
+const afterStage1Progress = applyDungeonStageClearToRecipeMapProgress({
+  progress: initialRecipeMapProgress,
+  dungeon: recipeMapProgressDungeon,
+  clearedStageId: "sakura_road_stage_1",
+});
+const afterStage2Progress = applyDungeonStageClearToRecipeMapProgress({
+  progress: afterStage1Progress,
+  dungeon: recipeMapProgressDungeon,
+  clearedStageId: "sakura_road_stage_2",
+});
+const afterStage3Progress = applyDungeonStageClearToRecipeMapProgress({
+  progress: afterStage2Progress,
+  dungeon: recipeMapProgressDungeon,
+  clearedStageId: "sakura_road_stage_3",
+});
+const afterStage3AgainProgress = applyDungeonStageClearToRecipeMapProgress({
+  progress: afterStage3Progress,
+  dungeon: recipeMapProgressDungeon,
+  clearedStageId: "sakura_road_stage_3",
+});
+
+assertScenario(
+  "new recipe map progress should unlock only Food Town and Sakura Road",
+  initialRecipeMapProgress.clearedStageIds.length === 0 &&
+    initialRecipeMapProgress.unlockedLocationIds.join(",") === "food_town,sakura_road",
+);
+assertScenario("recipe map stage 1 clear should not unlock Sakura Town", afterStage1Progress.clearedStageIds.join(",") === "sakura_road_stage_1" && !afterStage1Progress.unlockedLocationIds.includes("sakura_town"));
+assertScenario("recipe map stage 2 clear should keep stage order", afterStage2Progress.clearedStageIds.join(",") === "sakura_road_stage_1,sakura_road_stage_2" && !afterStage2Progress.unlockedLocationIds.includes("sakura_town"));
+assertScenario("recipe map final stage clear should unlock Sakura Town", afterStage3Progress.clearedStageIds.join(",") === "sakura_road_stage_1,sakura_road_stage_2,sakura_road_stage_3" && afterStage3Progress.unlockedLocationIds.includes("sakura_town"));
+assertScenario("recipe map re-clear should not duplicate ids", afterStage3AgainProgress.clearedStageIds.join(",") === afterStage3Progress.clearedStageIds.join(",") && afterStage3AgainProgress.unlockedLocationIds.join(",") === afterStage3Progress.unlockedLocationIds.join(","));
+assertScenario("recipe map progress clear should not mutate input", JSON.stringify(initialRecipeMapProgress) === initialRecipeMapProgressBefore);
+
+const expectRecipeMapProgressRangeError = (label, inputFactory) => {
+  const input = inputFactory();
+  const before = JSON.stringify(input);
+  let threw = false;
+
+  try {
+    applyDungeonStageClearToRecipeMapProgress(input);
+  } catch (error) {
+    threw = error instanceof RangeError;
+  }
+
+  assertScenario(`${label} should reject invalid recipe map clear`, threw);
+  assertScenario(`${label} should not mutate recipe map input`, JSON.stringify(input) === before);
+};
+
+expectRecipeMapProgressRangeError("unknown stage", () => ({
+  progress: initialRecipeMapProgress,
+  dungeon: recipeMapProgressDungeon,
+  clearedStageId: "unknown_stage",
+}));
+expectRecipeMapProgressRangeError("skipped stage", () => ({
+  progress: initialRecipeMapProgress,
+  dungeon: recipeMapProgressDungeon,
+  clearedStageId: "sakura_road_stage_2",
+}));
+
+const progressSaveData = makeSaveData();
+const progressSaveDataBefore = JSON.stringify(progressSaveData);
+const saveDataWithProgress = applyRecipeMapProgressToPlayerSaveData({
+  saveData: progressSaveData,
+  recipeMapProgress: afterStage3Progress,
+});
+assertScenario("applying recipe map progress should update only progress", saveDataWithProgress.recipeMapProgress.unlockedLocationIds.includes("sakura_town") && saveDataWithProgress.fe === progressSaveData.fe && saveDataWithProgress.ownedFoods === progressSaveData.ownedFoods);
+assertScenario("applying recipe map progress should not mutate save data", JSON.stringify(progressSaveData) === progressSaveDataBefore);
+assertScenario("applying recipe map progress should copy arrays", saveDataWithProgress.recipeMapProgress.clearedStageIds !== afterStage3Progress.clearedStageIds && saveDataWithProgress.recipeMapProgress.unlockedLocationIds !== afterStage3Progress.unlockedLocationIds);
+
+const recipeRewardSaveData = makeSaveData();
+const recipeRewardSaveDataBefore = JSON.stringify(recipeRewardSaveData);
+const saveDataWithRecipeRewards = applyRecipeRewardsToPlayerSaveData({
+  saveData: recipeRewardSaveData,
+  recipeIds: ["recipe_food_chocolate", "recipe_food_toast"],
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+});
+assertScenario(
+  "recipe rewards should add only unowned recipes",
+  saveDataWithRecipeRewards.learnedRecipeIds.join(",") ===
+    "recipe_food_egg_sandwich,recipe_food_chocolate,recipe_food_toast",
+);
+assertScenario(
+  "recipe rewards should update only learned recipes",
+  saveDataWithRecipeRewards.ownedFoods === recipeRewardSaveData.ownedFoods &&
+    saveDataWithRecipeRewards.fe === recipeRewardSaveData.fe &&
+    saveDataWithRecipeRewards.partyInstanceIds === recipeRewardSaveData.partyInstanceIds &&
+    saveDataWithRecipeRewards.recipeMapProgress === recipeRewardSaveData.recipeMapProgress,
+);
+assertScenario("recipe rewards should not mutate save data", JSON.stringify(recipeRewardSaveData) === recipeRewardSaveDataBefore);
+assertScenario(
+  "recipe rewards should copy learned recipes when changed",
+  saveDataWithRecipeRewards.learnedRecipeIds !== recipeRewardSaveData.learnedRecipeIds,
+);
+
+const saveDataWithDuplicateRecipeRewards = applyRecipeRewardsToPlayerSaveData({
+  saveData: saveDataWithRecipeRewards,
+  recipeIds: ["recipe_food_chocolate", "recipe_food_toast"],
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+});
+assertScenario(
+  "duplicate recipe rewards should not add ids",
+  saveDataWithDuplicateRecipeRewards.learnedRecipeIds.join(",") ===
+    saveDataWithRecipeRewards.learnedRecipeIds.join(","),
+);
+assertScenario(
+  "duplicate recipe rewards should keep save data unchanged",
+  saveDataWithDuplicateRecipeRewards === saveDataWithRecipeRewards,
+);
+
+const unknownRecipeRewardInput = {
+  saveData: recipeRewardSaveData,
+  recipeIds: ["recipe_unknown"],
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+};
+const unknownRecipeRewardInputBefore = JSON.stringify(unknownRecipeRewardInput);
+let unknownRecipeRewardThrew = false;
+try {
+  applyRecipeRewardsToPlayerSaveData(unknownRecipeRewardInput);
+} catch (error) {
+  unknownRecipeRewardThrew = error instanceof RangeError;
+}
+assertScenario("recipe rewards should reject unknown RecipeId", unknownRecipeRewardThrew);
+assertScenario(
+  "unknown recipe reward should not mutate input",
+  JSON.stringify(unknownRecipeRewardInput) === unknownRecipeRewardInputBefore,
+);
+
+const shokupanRecipeDefinition = recipesModule.sampleRecipeDefinitions.find(
+  (recipe) => recipe.id === "recipe_food_shokupan",
+);
+const shokupanFoodDefinition = foodsModule.foodCatalog.find((food) => food.id === "food_shokupan");
+const cookRecipeSaveData = {
+  ...makeSaveData(),
+  learnedRecipeIds: ["recipe_food_egg_sandwich", "recipe_food_shokupan"],
+  fe: 999,
+};
+const cookRecipeSaveDataBefore = JSON.stringify(cookRecipeSaveData);
+const cookedSaveData = cookRecipe({
+  saveData: cookRecipeSaveData,
+  recipeDefinition: shokupanRecipeDefinition,
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+  foodDefinitions: foodsModule.foodCatalog,
+  newFoodInstanceId: "instance_cooked_shokupan",
+  createdAt: "2026-01-06T02:00:00.000Z",
+});
+const cookedFoodInstance = cookedSaveData.ownedFoods.find(
+  (food) => food.instanceId === "instance_cooked_shokupan",
+);
+assertScenario("cook recipe should require the recipe master entry", shokupanRecipeDefinition !== undefined);
+assertScenario("cook recipe should create a new FoodInstance", cookedFoodInstance?.foodId === "food_shokupan");
+assertScenario("cook recipe should create level 1 experience 0 child", cookedFoodInstance?.level === 1 && cookedFoodInstance?.experience === 0);
+assertScenario(
+  "cook recipe should use normal result FoodDefinition stats",
+  JSON.stringify(cookedFoodInstance?.stats) === JSON.stringify(shokupanFoodDefinition?.baseStats),
+);
+assertScenario(
+  "cook recipe should create child without modifiers inheritance or parents",
+  cookedFoodInstance?.modifierIds.length === 0 &&
+    cookedFoodInstance?.miracleCookingCount === 0 &&
+    cookedFoodInstance?.parentInstanceIds.length === 0 &&
+    JSON.stringify(cookedFoodInstance?.inheritedStatBonuses) === JSON.stringify({ hp: 0, attack: 0, defense: 0, sp: 0 }),
+);
+assertScenario(
+  "cook recipe should spend FE exactly once",
+  cookedSaveData.fe === cookRecipeSaveData.fe - shokupanRecipeDefinition.feCost,
+);
+assertScenario(
+  "cook recipe should add one FoodInstance without removing existing foods",
+  cookedSaveData.ownedFoods.length === cookRecipeSaveData.ownedFoods.length + 1 &&
+    cookRecipeSaveData.ownedFoods.every((food) => cookedSaveData.ownedFoods.some((nextFood) => nextFood.instanceId === food.instanceId)),
+);
+assertScenario(
+  "cook recipe should not change party recipe progress or story",
+  cookedSaveData.partyInstanceIds === cookRecipeSaveData.partyInstanceIds &&
+    cookedSaveData.learnedRecipeIds === cookRecipeSaveData.learnedRecipeIds &&
+    cookedSaveData.recipeMapProgress === cookRecipeSaveData.recipeMapProgress &&
+    cookedSaveData.storyProgress === cookRecipeSaveData.storyProgress,
+);
+assertScenario("cook recipe should not mutate save data", JSON.stringify(cookRecipeSaveData) === cookRecipeSaveDataBefore);
+
+const secondCookedSaveData = cookRecipe({
+  saveData: cookedSaveData,
+  recipeDefinition: shokupanRecipeDefinition,
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+  foodDefinitions: foodsModule.foodCatalog,
+  newFoodInstanceId: "instance_cooked_shokupan_2",
+  createdAt: "2026-01-06T02:05:00.000Z",
+});
+assertScenario(
+  "cook recipe should allow the same recipe to create multiple foods without consuming recipe",
+  secondCookedSaveData.ownedFoods.filter((food) => food.foodId === "food_shokupan").length ===
+    cookedSaveData.ownedFoods.filter((food) => food.foodId === "food_shokupan").length + 1 &&
+    secondCookedSaveData.learnedRecipeIds === cookedSaveData.learnedRecipeIds,
+);
+
+const expectCookRecipeRangeError = (label, inputFactory) => {
+  const input = inputFactory();
+  const before = JSON.stringify(input);
+  let threw = false;
+
+  try {
+    cookRecipe(input);
+  } catch (error) {
+    threw = error instanceof RangeError;
+  }
+
+  assertScenario(`${label} should reject invalid cooking input`, threw);
+  assertScenario(`${label} should not mutate cooking input`, JSON.stringify(input) === before);
+};
+
+expectCookRecipeRangeError("unknown recipe", () => ({
+  saveData: cookRecipeSaveData,
+  recipeDefinition: {
+    ...shokupanRecipeDefinition,
+    id: "recipe_unknown",
+  },
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+  foodDefinitions: foodsModule.foodCatalog,
+  newFoodInstanceId: "instance_cooked_unknown",
+  createdAt: "2026-01-06T02:00:00.000Z",
+}));
+expectCookRecipeRangeError("unowned recipe", () => ({
+  saveData: makeSaveData(),
+  recipeDefinition: shokupanRecipeDefinition,
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+  foodDefinitions: foodsModule.foodCatalog,
+  newFoodInstanceId: "instance_cooked_unowned",
+  createdAt: "2026-01-06T02:00:00.000Z",
+}));
+expectCookRecipeRangeError("not enough FE", () => ({
+  saveData: {
+    ...cookRecipeSaveData,
+    fe: shokupanRecipeDefinition.feCost - 1,
+  },
+  recipeDefinition: shokupanRecipeDefinition,
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+  foodDefinitions: foodsModule.foodCatalog,
+  newFoodInstanceId: "instance_cooked_no_fe",
+  createdAt: "2026-01-06T02:00:00.000Z",
+}));
+expectCookRecipeRangeError("full owned food box", () => ({
+  saveData: {
+    ...cookRecipeSaveData,
+    ownedFoods: Array.from({ length: 80 }, (_, index) =>
+      makeFoodInstance({
+        instanceId: `instance_full_${index}`,
+        foodId: "food_bread",
+      }),
+    ),
+  },
+  recipeDefinition: shokupanRecipeDefinition,
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+  foodDefinitions: foodsModule.foodCatalog,
+  newFoodInstanceId: "instance_cooked_full",
+  createdAt: "2026-01-06T02:00:00.000Z",
+}));
+expectCookRecipeRangeError("unknown result FoodId", () => ({
+  saveData: cookRecipeSaveData,
+  recipeDefinition: {
+    ...shokupanRecipeDefinition,
+    resultFoodId: "food_unknown",
+  },
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+  foodDefinitions: foodsModule.foodCatalog,
+  newFoodInstanceId: "instance_cooked_unknown_food",
+  createdAt: "2026-01-06T02:00:00.000Z",
+}));
+expectCookRecipeRangeError("existing new FoodInstanceId", () => ({
+  saveData: cookRecipeSaveData,
+  recipeDefinition: shokupanRecipeDefinition,
+  recipeDefinitions: recipesModule.sampleRecipeDefinitions,
+  foodDefinitions: foodsModule.foodCatalog,
+  newFoodInstanceId: "instance_hero",
+  createdAt: "2026-01-06T02:00:00.000Z",
+}));
+
+const miracleParentBread = makeFoodInstance({
+  instanceId: "instance_miracle_bread",
+  foodId: "food_bread",
+  level: 5,
+  experience: 500,
+  knownMoveIds: ["move_common_bread_01", "move_common_bread_02"],
+  progressionStatBonuses: { hp: 9, attack: 6, defense: 3, sp: 0 },
+});
+const miracleParentRice = makeFoodInstance({
+  instanceId: "instance_miracle_rice",
+  foodId: "food_white_rice",
+  level: 5,
+  experience: 500,
+  knownMoveIds: ["move_common_bread_02", "move_common_rice_01"],
+  progressionStatBonuses: { hp: 3, attack: 12, defense: 9, sp: 6 },
+});
+const miracleBenchFood = makeFoodInstance({
+  instanceId: "instance_miracle_bench",
+  foodId: "food_jelly",
+  level: 5,
+});
+const miracleSaveData = {
+  ...makeSaveData([heroFood, miracleParentBread, miracleParentRice, miracleBenchFood]),
+  partyInstanceIds: ["instance_hero", "instance_miracle_bread", "instance_miracle_rice"],
+};
+const miracleSaveDataBefore = JSON.stringify(miracleSaveData);
+const miracleInheritanceResult = createMiracleCookingInheritanceResult({
+  parentA: miracleParentBread,
+  parentB: miracleParentRice,
+  childDefinition: shokupanFoodDefinition,
+  moveDefinitions: movesModule.sampleMoveDefinitions,
+});
+const miracleCookedSaveData = cookMiracleFood({
+  saveData: miracleSaveData,
+  parentInstanceIds: ["instance_miracle_bread", "instance_miracle_rice"],
+  resultFoodId: "food_shokupan",
+  foodDefinitions: foodsModule.foodCatalog,
+  newInstanceId: "instance_miracle_child",
+  createdAt: "2026-01-06T03:00:00.000Z",
+  inheritanceResult: miracleInheritanceResult,
+});
+const miracleChildFood = miracleCookedSaveData.ownedFoods.find(
+  (food) => food.instanceId === "instance_miracle_child",
+);
+const expectedMiracleProgressionStatBonuses = {
+  hp: 2,
+  attack: 3,
+  defense: 2,
+  sp: 1,
+};
+assertScenario(
+  "miracle cooking should remove exactly the selected parents",
+  !miracleCookedSaveData.ownedFoods.some((food) => food.instanceId === "instance_miracle_bread") &&
+    !miracleCookedSaveData.ownedFoods.some((food) => food.instanceId === "instance_miracle_rice") &&
+    miracleCookedSaveData.ownedFoods.some((food) => food.instanceId === "instance_hero") &&
+    miracleCookedSaveData.ownedFoods.some((food) => food.instanceId === "instance_miracle_bench"),
+);
+assertScenario(
+  "miracle cooking should add one level 1 child",
+  miracleCookedSaveData.ownedFoods.length === miracleSaveData.ownedFoods.length - 1 &&
+    miracleChildFood?.foodId === "food_shokupan" &&
+    miracleChildFood?.level === 1 &&
+    miracleChildFood?.experience === 0,
+);
+assertScenario(
+  "miracle cooking child should use base stats progression inheritance and no modifiers or FE",
+  JSON.stringify(miracleChildFood?.stats) === JSON.stringify(shokupanFoodDefinition?.baseStats) &&
+    JSON.stringify(miracleChildFood?.progressionStatBonuses) === JSON.stringify(expectedMiracleProgressionStatBonuses) &&
+    JSON.stringify(miracleChildFood?.inheritedStatBonuses) === JSON.stringify(zeroStats()) &&
+    miracleChildFood?.modifierIds.length === 0 &&
+    miracleChildFood?.miracleCookingCount === miracleInheritanceResult.miracleCookingCount &&
+    miracleCookedSaveData.fe === miracleSaveData.fe,
+);
+assertScenario(
+  "miracle cooking child should inherit moves and record selected parents without changing recipes",
+  miracleChildFood?.parentInstanceIds.join(",") === "instance_miracle_bread,instance_miracle_rice" &&
+    miracleChildFood?.knownMoveIds.join(",") === miracleInheritanceResult.inheritedMoveIds.join(",") &&
+    miracleCookedSaveData.learnedRecipeIds === miracleSaveData.learnedRecipeIds,
+);
+assertScenario(
+  "miracle cooking should remove parents from party only",
+  miracleCookedSaveData.partyInstanceIds.join(",") === "instance_hero",
+);
+assertScenario("miracle cooking should not mutate save data", JSON.stringify(miracleSaveData) === miracleSaveDataBefore);
+
+const expectCookMiracleRangeError = (label, inputFactory) => {
+  const input = inputFactory();
+  const before = JSON.stringify(input);
+  let threw = false;
+
+  try {
+    cookMiracleFood(input);
+  } catch (error) {
+    threw = error instanceof RangeError;
+  }
+
+  assertScenario(`${label} should reject invalid miracle cooking input`, threw);
+  assertScenario(`${label} should not mutate miracle cooking input`, JSON.stringify(input) === before);
+};
+
+expectCookMiracleRangeError("same miracle parent", () => ({
+  saveData: miracleSaveData,
+  parentInstanceIds: ["instance_miracle_bread", "instance_miracle_bread"],
+  resultFoodId: "food_shokupan",
+  foodDefinitions: foodsModule.foodCatalog,
+  newInstanceId: "instance_miracle_same_parent",
+  createdAt: "2026-01-06T03:00:00.000Z",
+  inheritanceResult: miracleInheritanceResult,
+}));
+expectCookMiracleRangeError("missing miracle parent", () => ({
+  saveData: miracleSaveData,
+  parentInstanceIds: ["instance_miracle_bread", "instance_missing"],
+  resultFoodId: "food_shokupan",
+  foodDefinitions: foodsModule.foodCatalog,
+  newInstanceId: "instance_miracle_missing_parent",
+  createdAt: "2026-01-06T03:00:00.000Z",
+  inheritanceResult: miracleInheritanceResult,
+}));
+expectCookMiracleRangeError("low level miracle parent", () => ({
+  saveData: {
+    ...miracleSaveData,
+    ownedFoods: [
+      heroFood,
+      { ...miracleParentBread, level: 4 },
+      miracleParentRice,
+      miracleBenchFood,
+    ],
+  },
+  parentInstanceIds: ["instance_miracle_bread", "instance_miracle_rice"],
+  resultFoodId: "food_shokupan",
+  foodDefinitions: foodsModule.foodCatalog,
+  newInstanceId: "instance_miracle_low_level",
+  createdAt: "2026-01-06T03:00:00.000Z",
+  inheritanceResult: miracleInheritanceResult,
+}));
+expectCookMiracleRangeError("unknown miracle result FoodId", () => ({
+  saveData: miracleSaveData,
+  parentInstanceIds: ["instance_miracle_bread", "instance_miracle_rice"],
+  resultFoodId: "food_unknown",
+  foodDefinitions: foodsModule.foodCatalog,
+  newInstanceId: "instance_miracle_unknown_result",
+  createdAt: "2026-01-06T03:00:00.000Z",
+  inheritanceResult: miracleInheritanceResult,
+}));
+expectCookMiracleRangeError("duplicate miracle child FoodInstanceId", () => ({
+  saveData: miracleSaveData,
+  parentInstanceIds: ["instance_miracle_bread", "instance_miracle_rice"],
+  resultFoodId: "food_shokupan",
+  foodDefinitions: foodsModule.foodCatalog,
+  newInstanceId: "instance_hero",
+  createdAt: "2026-01-06T03:00:00.000Z",
+  inheritanceResult: miracleInheritanceResult,
+}));
+
+const miracleHeroEggParent = {
+  ...makeFoodInstance({
+    instanceId: "instance_miracle_hero",
+    foodId: "food_egg",
+    level: 5,
+    knownMoveIds: ["move_common_egg_01"],
+  }),
+  isHero: true,
+  heroName: "Tamago",
+  heroBonus: {
+    multiplier: { hp: 1.1 },
+    flatBonus: { attack: 1 },
+  },
+};
+const miracleGoldenEggSaveData = {
+  ...makeSaveData([
+    miracleHeroEggParent,
+    makeFoodInstance({
+      instanceId: "instance_miracle_egg_royale",
+      foodId: "food_egg_royale",
+      level: 5,
+      knownMoveIds: ["move_common_egg_01"],
+    }),
+    makeFoodInstance({
+      instanceId: "instance_miracle_golden_lower",
+      foodId: "food_beef_wellington",
+      level: 5,
+      knownMoveIds: ["move_common_bread_01"],
+    }),
+    miracleBenchFood,
+  ]),
+  heroInstanceId: "instance_miracle_hero",
+  fe: 3000,
+  partyInstanceIds: ["instance_miracle_hero", "instance_miracle_egg_royale", "instance_miracle_bench"],
+  discoveredFoodIds: ["food_egg", "food_egg_royale", "food_beef_wellington"],
+};
+const miracleGoldenEggSaveDataBefore = JSON.stringify(miracleGoldenEggSaveData);
+const miracleGoldenEggExecutionResult = executeMiracleCooking({
+  saveData: miracleGoldenEggSaveData,
+  parentFoodInstanceIds: [
+    "instance_miracle_hero",
+    "instance_miracle_egg_royale",
+    "instance_miracle_golden_lower",
+  ],
+  candidate: {
+    kind: "golden-egg",
+    resultFoodId: "food_golden_egg",
+    foodId: "food_golden_egg",
+    recipeId: "golden_golden_egg",
+  },
+  foodDefinitions: foodsModule.foodCatalog,
+  normalCookingRules: recipesModule.sampleNormalCookingRules,
+  specialCookingRules: recipesModule.sampleSpecialCookingRules,
+  goldenCookingRules: recipesModule.sampleGoldenCookingRules,
+  moveDefinitions: movesModule.sampleMoveDefinitions,
+  modifierDefinitions,
+  modifierGrantRolls: noModifierGrantRolls,
+  newInstanceId: "instance_miracle_golden_egg_child",
+  createdAt: "2026-01-06T04:00:00.000Z",
+});
+const miracleGoldenEggChild = miracleGoldenEggExecutionResult.childFoodInstance;
+assertScenario(
+  "miracle cooking execution should structure result and preserve hero identity for golden egg",
+  miracleGoldenEggExecutionResult.kind === "golden-egg" &&
+    miracleGoldenEggExecutionResult.resultFoodId === "food_golden_egg" &&
+    miracleGoldenEggExecutionResult.consumedParentFoodInstanceIds.join(",") ===
+      "instance_miracle_hero,instance_miracle_egg_royale,instance_miracle_golden_lower" &&
+    miracleGoldenEggChild.foodId === "food_golden_egg" &&
+    miracleGoldenEggChild.isHero === true &&
+    miracleGoldenEggChild.heroName === "Tamago" &&
+    miracleGoldenEggExecutionResult.nextPlayerSaveData.heroInstanceId === "instance_miracle_golden_egg_child",
+);
+assertScenario(
+  "miracle cooking execution should consume parents add child update party discovery and keep FE",
+  !miracleGoldenEggExecutionResult.nextPlayerSaveData.ownedFoods.some((food) => food.instanceId === "instance_miracle_hero") &&
+    !miracleGoldenEggExecutionResult.nextPlayerSaveData.ownedFoods.some((food) => food.instanceId === "instance_miracle_egg_royale") &&
+    !miracleGoldenEggExecutionResult.nextPlayerSaveData.ownedFoods.some((food) => food.instanceId === "instance_miracle_golden_lower") &&
+    miracleGoldenEggExecutionResult.nextPlayerSaveData.ownedFoods.some((food) => food.instanceId === "instance_miracle_golden_egg_child") &&
+    miracleGoldenEggExecutionResult.nextPlayerSaveData.partyInstanceIds.join(",") ===
+      "instance_miracle_golden_egg_child,instance_miracle_bench" &&
+    miracleGoldenEggExecutionResult.nextPlayerSaveData.fe === miracleGoldenEggSaveData.fe &&
+    miracleGoldenEggExecutionResult.isNewFoodDiscovery === true &&
+    miracleGoldenEggExecutionResult.nextPlayerSaveData.discoveredFoodIds.includes("food_golden_egg"),
+);
+assertScenario(
+  "miracle cooking execution should not mutate source save data",
+  JSON.stringify(miracleGoldenEggSaveData) === miracleGoldenEggSaveDataBefore,
+);
+
+let normalHeroConsumptionThrows = false;
+try {
+  validateMiracleCookingExecution({
+    saveData: {
+      ...miracleGoldenEggSaveData,
+      ownedFoods: [
+        miracleHeroEggParent,
+        makeFoodInstance({
+          instanceId: "instance_miracle_bread_for_hero_reject",
+          foodId: "food_bread",
+          level: 5,
+        }),
+      ],
+    },
+    parentFoodInstanceIds: ["instance_miracle_hero", "instance_miracle_bread_for_hero_reject"],
+    candidate: {
+      kind: "normal",
+      resultFoodId: "food_fried_egg",
+      foodId: "food_fried_egg",
+      recipeId: "normal_basic_lower_to_middle",
+    },
+    foodDefinitions: foodsModule.foodCatalog,
+    normalCookingRules: recipesModule.sampleNormalCookingRules,
+    specialCookingRules: recipesModule.sampleSpecialCookingRules,
+    goldenCookingRules: recipesModule.sampleGoldenCookingRules,
+  });
+} catch (error) {
+  normalHeroConsumptionThrows = error instanceof RangeError;
+}
+assertScenario("normal miracle cooking should reject hero consumption", normalHeroConsumptionThrows);
+
+const formationSaveData = makeSaveData();
+const formationSaveDataBefore = JSON.stringify(formationSaveData);
+const appliedFormationSaveData = applyPartyFormationToPlayerSaveData({
+  saveData: formationSaveData,
+  partyInstanceIds: ["instance_participant", "instance_hero", "instance_untouched"],
+});
+assertScenario(
+  "party formation should preserve selection order",
+  appliedFormationSaveData.partyInstanceIds.join(",") === "instance_participant,instance_hero,instance_untouched",
+);
+assertScenario("party formation should update only party ids", appliedFormationSaveData.ownedFoods === formationSaveData.ownedFoods && appliedFormationSaveData.fe === formationSaveData.fe && appliedFormationSaveData.recipeMapProgress === formationSaveData.recipeMapProgress);
+assertScenario("party formation should not mutate save data", JSON.stringify(formationSaveData) === formationSaveDataBefore);
+assertScenario("party formation should copy party ids", appliedFormationSaveData.partyInstanceIds !== formationSaveData.partyInstanceIds);
+
+const expectPartyFormationRangeError = (label, inputFactory) => {
+  const input = inputFactory();
+  const before = JSON.stringify(input);
+  let threw = false;
+
+  try {
+    applyPartyFormationToPlayerSaveData(input);
+  } catch (error) {
+    threw = error instanceof RangeError;
+  }
+
+  assertScenario(`${label} should reject invalid party formation`, threw);
+  assertScenario(`${label} should not mutate party formation input`, JSON.stringify(input) === before);
+};
+
+expectPartyFormationRangeError("empty party", () => ({
+  saveData: formationSaveData,
+  partyInstanceIds: [],
+}));
+expectPartyFormationRangeError("four member party", () => ({
+  saveData: formationSaveData,
+  partyInstanceIds: ["instance_hero", "instance_participant", "instance_home", "instance_untouched"],
+}));
+expectPartyFormationRangeError("duplicate party id", () => ({
+  saveData: formationSaveData,
+  partyInstanceIds: ["instance_hero", "instance_hero"],
+}));
+expectPartyFormationRangeError("unknown party id", () => ({
+  saveData: formationSaveData,
+  partyInstanceIds: ["missing_instance"],
+}));
+
 expectDeserializeError("empty serialized save", "", TypeError);
 expectDeserializeError("blank serialized save", "   ", TypeError);
 expectDeserializeError("invalid JSON serialized save", "{", SyntaxError);
@@ -594,6 +1603,102 @@ const loadedSaveData = loadPlayerSaveData({
 });
 assertScenario("load storage should load stored save data", JSON.stringify(loadedSaveData) === JSON.stringify(savedSaveData));
 assertScenario("load storage should not rewrite stored save data", memoryStorage.values.get(PLAYER_SAVE_STORAGE_KEY) === storedSerializedSave);
+
+const recipeMapProgressStorage = createMemoryStorage();
+const savedRecipeMapProgressSaveData = savePlayerSaveData({
+  saveData: saveDataWithProgress,
+  updatedAt: "2026-01-05T00:00:00.000Z",
+  storage: recipeMapProgressStorage.adapter,
+});
+const reloadedRecipeMapProgressSaveData = loadPlayerSaveData({
+  storage: recipeMapProgressStorage.adapter,
+});
+assertScenario(
+  "save storage should restore saved recipe map progress",
+  reloadedRecipeMapProgressSaveData?.recipeMapProgress.clearedStageIds.join(",") ===
+    savedRecipeMapProgressSaveData.recipeMapProgress.clearedStageIds.join(",") &&
+    reloadedRecipeMapProgressSaveData?.recipeMapProgress.unlockedLocationIds.join(",") ===
+      savedRecipeMapProgressSaveData.recipeMapProgress.unlockedLocationIds.join(","),
+);
+
+const recipeRewardsStorage = createMemoryStorage();
+const savedRecipeRewardsSaveData = savePlayerSaveData({
+  saveData: saveDataWithRecipeRewards,
+  updatedAt: "2026-01-05T01:00:00.000Z",
+  storage: recipeRewardsStorage.adapter,
+});
+const reloadedRecipeRewardsSaveData = loadPlayerSaveData({
+  storage: recipeRewardsStorage.adapter,
+});
+assertScenario(
+  "save storage should restore saved learned recipes",
+  reloadedRecipeRewardsSaveData?.learnedRecipeIds.join(",") ===
+    savedRecipeRewardsSaveData.learnedRecipeIds.join(","),
+);
+
+const cookedStorage = createMemoryStorage();
+const savedCookedSaveData = savePlayerSaveData({
+  saveData: cookedSaveData,
+  updatedAt: "2026-01-06T02:30:00.000Z",
+  storage: cookedStorage.adapter,
+});
+const reloadedCookedSaveData = loadPlayerSaveData({
+  storage: cookedStorage.adapter,
+});
+assertScenario(
+  "save storage should restore cooked FoodInstance",
+  reloadedCookedSaveData?.ownedFoods.some((food) => food.instanceId === "instance_cooked_shokupan" && food.foodId === "food_shokupan") &&
+    reloadedCookedSaveData?.ownedFoods.some((food) => food.instanceId === "instance_participant") &&
+    reloadedCookedSaveData.fe === savedCookedSaveData.fe,
+);
+assertScenario(
+  "save storage should restore unchanged cooked party",
+  reloadedCookedSaveData?.partyInstanceIds.join(",") === savedCookedSaveData.partyInstanceIds.join(","),
+);
+
+const miracleCookedStorage = createMemoryStorage();
+const savedMiracleCookedSaveData = savePlayerSaveData({
+  saveData: miracleCookedSaveData,
+  updatedAt: "2026-01-06T03:30:00.000Z",
+  storage: miracleCookedStorage.adapter,
+});
+const reloadedMiracleCookedSaveData = loadPlayerSaveData({
+  storage: miracleCookedStorage.adapter,
+});
+assertScenario(
+  "save storage should restore miracle cooked FoodInstance and removed parents",
+  reloadedMiracleCookedSaveData?.ownedFoods.some(
+    (food) =>
+      food.instanceId === "instance_miracle_child" &&
+      food.foodId === "food_shokupan" &&
+      food.knownMoveIds.join(",") === miracleInheritanceResult.inheritedMoveIds.join(",") &&
+      JSON.stringify(food.progressionStatBonuses) === JSON.stringify(expectedMiracleProgressionStatBonuses) &&
+      JSON.stringify(food.inheritedStatBonuses) === JSON.stringify(zeroStats()) &&
+      food.miracleCookingCount === miracleInheritanceResult.miracleCookingCount,
+  ) &&
+    !reloadedMiracleCookedSaveData?.ownedFoods.some((food) => food.instanceId === "instance_miracle_bread") &&
+    !reloadedMiracleCookedSaveData?.ownedFoods.some((food) => food.instanceId === "instance_miracle_rice") &&
+    reloadedMiracleCookedSaveData.fe === savedMiracleCookedSaveData.fe,
+);
+assertScenario(
+  "save storage should restore miracle cooked party without parents",
+  reloadedMiracleCookedSaveData?.partyInstanceIds.join(",") === savedMiracleCookedSaveData.partyInstanceIds.join(","),
+);
+
+const partyFormationStorage = createMemoryStorage();
+const savedPartyFormationSaveData = savePlayerSaveData({
+  saveData: appliedFormationSaveData,
+  updatedAt: "2026-01-06T00:00:00.000Z",
+  storage: partyFormationStorage.adapter,
+});
+const reloadedPartyFormationSaveData = loadPlayerSaveData({
+  storage: partyFormationStorage.adapter,
+});
+assertScenario(
+  "save storage should restore saved party formation",
+  reloadedPartyFormationSaveData?.partyInstanceIds.join(",") ===
+    savedPartyFormationSaveData.partyInstanceIds.join(","),
+);
 
 const emptyStorage = createMemoryStorage();
 assertScenario("load storage should return null when save is missing", loadPlayerSaveData({ storage: emptyStorage.adapter }) === null);
@@ -703,7 +1808,7 @@ assertScenario("localStorage adapter should fail clearly outside browser environ
 
 const initialInput = {
   saveId: "save_initial",
-  heroName: "タマゴゥ！",
+    heroName: "Tamago",
   createdAt: "2026-01-05T00:00:00.000Z",
   heroInstanceId: "instance_initial_hero",
 };

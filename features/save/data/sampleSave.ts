@@ -10,7 +10,7 @@ import {
 
 export const samplePlayerSaveData = {
   id: saveId("save_sample"),
-  saveVersion: 1,
+  saveVersion: 2,
   heroInstanceId: foodInstanceId("food_instance_hero_001"),
   fe: 120,
   partyInstanceIds: [foodInstanceId("food_instance_hero_001")],
@@ -97,6 +97,15 @@ export const samplePlayerSaveData = {
       met_first_food: true,
     },
   },
+  recipeMapProgress: {
+    clearedStageIds: [],
+    unlockedLocationIds: ["food_town", "sakura_road"],
+  },
+  currentWorldLocation: {
+    destination: "food-town",
+    position: { x: 0, y: 0, z: 4.8 },
+  },
+  stageExplorationStates: [],
   createdAt: "2026-07-10T00:00:00.000Z",
   updatedAt: "2026-07-10T00:00:00.000Z",
 } satisfies PlayerSaveData;
