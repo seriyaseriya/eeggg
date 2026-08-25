@@ -1,0 +1,227 @@
+{
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "sourceRoot": "public/audio/voices",
+  "battle": {
+    "generic": {
+      "tamagou": {
+        "attack": [
+          "/audio/voices/battle/generic/tamagou/attack-01.mp3",
+          "/audio/voices/battle/generic/tamagou/attack-02.mp3"
+        ],
+        "battle-start": [
+          "/audio/voices/battle/generic/tamagou/battle-start-01.mp3"
+        ],
+        "damage": [
+          "/audio/voices/battle/generic/tamagou/damage-01.mp3",
+          "/audio/voices/battle/generic/tamagou/damage-02.mp3"
+        ],
+        "ko": [
+          "/audio/voices/battle/generic/tamagou/ko-1.mp3",
+          "/audio/voices/battle/generic/tamagou/ko-2.mp3"
+        ],
+        "revive": [
+          "/audio/voices/battle/generic/tamagou/revive.mp3"
+        ],
+        "victory": [
+          "/audio/voices/battle/generic/tamagou/victory-01.mp3"
+        ]
+      },
+      "basic": {
+        "attack": [
+          "/audio/voices/battle/generic/basic/attack-01.mp3",
+          "/audio/voices/battle/generic/basic/attack-02.mp3",
+          "/audio/voices/battle/generic/basic/attack-03.mp3"
+        ],
+        "battle-start": [
+          "/audio/voices/battle/generic/basic/battle-start-01.mp3"
+        ],
+        "damage": [
+          "/audio/voices/battle/generic/basic/damage-01.mp3",
+          "/audio/voices/battle/generic/basic/damage-02.mp3",
+          "/audio/voices/battle/generic/basic/damage-03.mp3"
+        ],
+        "ko": [
+          "/audio/voices/battle/generic/basic/ko.mp3"
+        ],
+        "revive": [
+          "/audio/voices/battle/generic/basic/revive.mp3"
+        ]
+      },
+      "boss": {
+        "attack": [
+          "/audio/voices/battle/generic/boss/attack-01.mp3",
+          "/audio/voices/battle/generic/boss/attack-02.mp3",
+          "/audio/voices/battle/generic/boss/attack-03.mp3"
+        ],
+        "damage": [
+          "/audio/voices/battle/generic/boss/damage-01.mp3",
+          "/audio/voices/battle/generic/boss/damage-02.mp3"
+        ],
+        "ko": [
+          "/audio/voices/battle/generic/boss/ko.mp3"
+        ],
+        "revive": [
+          "/audio/voices/battle/generic/boss/revive-01.mp3",
+          "/audio/voices/battle/generic/boss/revive-02.mp3"
+        ],
+        "victory": [
+          "/audio/voices/battle/generic/boss/victory-01.mp3"
+        ]
+      }
+    },
+    "skills": {
+      "common_001": "/audio/voices/battle/skills/common_001.mp3",
+      "common_002": "/audio/voices/battle/skills/common_002.mp3",
+      "common_003": "/audio/voices/battle/skills/common_003.mp3",
+      "common_004": "/audio/voices/battle/skills/common_004.mp3",
+      "common_007": "/audio/voices/battle/skills/common_007.mp3",
+      "common_008": "/audio/voices/battle/skills/common_008.mp3",
+      "common_009": "/audio/voices/battle/skills/common_009.mp3",
+      "common_010": "/audio/voices/battle/skills/common_010.mp3",
+      "common_013": "/audio/voices/battle/skills/common_013.mp3",
+      "common_014": "/audio/voices/battle/skills/common_014.mp3",
+      "common_015": "/audio/voices/battle/skills/common_015.mp3",
+      "common_016": "/audio/voices/battle/skills/common_016.mp3",
+      "common_019": "/audio/voices/battle/skills/common_019.mp3",
+      "common_020": "/audio/voices/battle/skills/common_020.mp3",
+      "common_021": "/audio/voices/battle/skills/common_021.mp3",
+      "common_022": "/audio/voices/battle/skills/common_022.mp3",
+      "common_025": "/audio/voices/battle/skills/common_025.mp3",
+      "common_026": "/audio/voices/battle/skills/common_026.mp3",
+      "common_027": "/audio/voices/battle/skills/common_027.mp3",
+      "common_028": "/audio/voices/battle/skills/common_028.mp3",
+      "common_031": "/audio/voices/battle/skills/common_031.mp3",
+      "common_032": "/audio/voices/battle/skills/common_032.mp3",
+      "common_033": "/audio/voices/battle/skills/common_033.mp3",
+      "common_034": "/audio/voices/battle/skills/common_034.mp3",
+      "common_035": "/audio/voices/battle/skills/common_035.mp3",
+      "common_036": "/audio/voices/battle/skills/common_036.mp3",
+      "common_037": "/audio/voices/battle/skills/common_037.mp3",
+      "common_038": "/audio/voices/battle/skills/common_038.mp3",
+      "common_042": "/audio/voices/battle/skills/common_042.mp3",
+      "common_043": "/audio/voices/battle/skills/common_043.mp3",
+      "common_044": "/audio/voices/battle/skills/common_044.mp3",
+      "common_045": "/audio/voices/battle/skills/common_045.mp3",
+      "common_046": "/audio/voices/battle/skills/common_046.mp3",
+      "common_047": "/audio/voices/battle/skills/common_047.mp3",
+      "common_050": "/audio/voices/battle/skills/common_050.mp3",
+      "common_051": "/audio/voices/battle/skills/common_051.mp3",
+      "common_052": "/audio/voices/battle/skills/common_052.mp3",
+      "common_053": "/audio/voices/battle/skills/common_053.mp3",
+      "common_054": "/audio/voices/battle/skills/common_054.mp3",
+      "common_056": "/audio/voices/battle/skills/common_056.mp3",
+      "common_057": "/audio/voices/battle/skills/common_057.mp3",
+      "common_058": "/audio/voices/battle/skills/common_058.mp3",
+      "common_059": "/audio/voices/battle/skills/common_059.mp3",
+      "common_062": "/audio/voices/battle/skills/common_062.mp3",
+      "common_063": "/audio/voices/battle/skills/common_063.mp3",
+      "common_064": "/audio/voices/battle/skills/common_064.mp3",
+      "common_065": "/audio/voices/battle/skills/common_065.mp3",
+      "common_066": "/audio/voices/battle/skills/common_066.mp3",
+      "common_067": "/audio/voices/battle/skills/common_067.mp3",
+      "common_068": "/audio/voices/battle/skills/common_068.mp3",
+      "common_069": "/audio/voices/battle/skills/common_069.mp3",
+      "common_070": "/audio/voices/battle/skills/common_070.mp3",
+      "common_071": "/audio/voices/battle/skills/common_071.mp3",
+      "common_076": "/audio/voices/battle/skills/common_076.mp3",
+      "common_077": "/audio/voices/battle/skills/common_077.mp3",
+      "common_078": "/audio/voices/battle/skills/common_078.mp3",
+      "common_079": "/audio/voices/battle/skills/common_079.mp3",
+      "common_080": "/audio/voices/battle/skills/common_080.mp3",
+      "common_081": "/audio/voices/battle/skills/common_081.mp3",
+      "common_082": "/audio/voices/battle/skills/common_082.mp3",
+      "common_083": "/audio/voices/battle/skills/common_083.mp3",
+      "common_088": "/audio/voices/battle/skills/common_088.mp3",
+      "common_089": "/audio/voices/battle/skills/common_089.mp3",
+      "common_090": "/audio/voices/battle/skills/common_090.mp3",
+      "common_091": "/audio/voices/battle/skills/common_091.mp3",
+      "common_092": "/audio/voices/battle/skills/common_092.mp3",
+      "common_093": "/audio/voices/battle/skills/common_093.mp3",
+      "common_094": "/audio/voices/battle/skills/common_094.mp3",
+      "common_095": "/audio/voices/battle/skills/common_095.mp3",
+      "common_099": "/audio/voices/battle/skills/common_099.mp3",
+      "common_100": "/audio/voices/battle/skills/common_100.mp3",
+      "common_101": "/audio/voices/battle/skills/common_101.mp3",
+      "common_102": "/audio/voices/battle/skills/common_102.mp3",
+      "common_103": "/audio/voices/battle/skills/common_103.mp3",
+      "common_104": "/audio/voices/battle/skills/common_104.mp3",
+      "common_107": "/audio/voices/battle/skills/common_107.mp3",
+      "common_108": "/audio/voices/battle/skills/common_108.mp3",
+      "common_109": "/audio/voices/battle/skills/common_109.mp3",
+      "common_110": "/audio/voices/battle/skills/common_110.mp3",
+      "common_111": "/audio/voices/battle/skills/common_111.mp3",
+      "common_112": "/audio/voices/battle/skills/common_112.mp3",
+      "common_113": "/audio/voices/battle/skills/common_113.mp3",
+      "common_114": "/audio/voices/battle/skills/common_114.mp3",
+      "common_118": "/audio/voices/battle/skills/common_118.mp3",
+      "common_119": "/audio/voices/battle/skills/common_119.mp3",
+      "common_120": "/audio/voices/battle/skills/common_120.mp3",
+      "common_121": "/audio/voices/battle/skills/common_121.mp3",
+      "common_122": "/audio/voices/battle/skills/common_122.mp3",
+      "common_123": "/audio/voices/battle/skills/common_123.mp3",
+      "common_124": "/audio/voices/battle/skills/common_124.mp3",
+      "common_129": "/audio/voices/battle/skills/common_129.mp3",
+      "common_130": "/audio/voices/battle/skills/common_130.mp3",
+      "common_131": "/audio/voices/battle/skills/common_131.mp3",
+      "common_132": "/audio/voices/battle/skills/common_132.mp3",
+      "common_133": "/audio/voices/battle/skills/common_133.mp3",
+      "common_134": "/audio/voices/battle/skills/common_134.mp3",
+      "common_135": "/audio/voices/battle/skills/common_135.mp3",
+      "common_136": "/audio/voices/battle/skills/common_136.mp3",
+      "common_140": "/audio/voices/battle/skills/common_140.mp3",
+      "common_141": "/audio/voices/battle/skills/common_141.mp3",
+      "common_142": "/audio/voices/battle/skills/common_142.mp3",
+      "common_143": "/audio/voices/battle/skills/common_143.mp3",
+      "common_144": "/audio/voices/battle/skills/common_144.mp3",
+      "common_145": "/audio/voices/battle/skills/common_145.mp3",
+      "common_146": "/audio/voices/battle/skills/common_146.mp3",
+      "common_147": "/audio/voices/battle/skills/common_147.mp3",
+      "common_148": "/audio/voices/battle/skills/common_148.mp3",
+      "common_149": "/audio/voices/battle/skills/common_149.mp3",
+      "common_153": "/audio/voices/battle/skills/common_153.mp3",
+      "common_154": "/audio/voices/battle/skills/common_154.mp3",
+      "common_155": "/audio/voices/battle/skills/common_155.mp3",
+      "common_156": "/audio/voices/battle/skills/common_156.mp3",
+      "common_157": "/audio/voices/battle/skills/common_157.mp3",
+      "common_158": "/audio/voices/battle/skills/common_158.mp3",
+      "common_159": "/audio/voices/battle/skills/common_159.mp3"
+    }
+  },
+  "dialogue": {
+    "explicit": {
+      "loud17-opening-king-01": "/audio/voices/loud17-opening-king-01.mp3",
+      "loud17-opening-narration-01": "/audio/voices/loud17-opening-narration-01.mp3",
+      "loud17-opening-narration-02": "/audio/voices/loud17-opening-narration-02.mp3",
+      "loud17-opening-narration-03": "/audio/voices/loud17-opening-narration-03.mp3",
+      "loud17-opening-narration-04": "/audio/voices/loud17-opening-narration-04.mp3",
+      "loud17-opening-narration-05": "/audio/voices/loud17-opening-narration-05.mp3",
+      "loud185-opening-king-01": "/audio/voices/loud185-opening-king-01.mp3",
+      "loud185-opening-narration-01": "/audio/voices/loud185-opening-narration-01.mp3",
+      "loud185-opening-narration-02": "/audio/voices/loud185-opening-narration-02.mp3",
+      "loud185-opening-narration-03": "/audio/voices/loud185-opening-narration-03.mp3",
+      "loud185-opening-narration-04": "/audio/voices/loud185-opening-narration-04.mp3",
+      "loud185-opening-narration-05": "/audio/voices/loud185-opening-narration-05.mp3",
+      "opening-king-01": "/audio/voices/opening-king-01.mp3",
+      "opening-narration-01": "/audio/voices/opening-narration-01.mp3",
+      "opening-narration-02": "/audio/voices/opening-narration-02.mp3",
+      "opening-narration-03": "/audio/voices/opening-narration-03.mp3",
+      "opening-narration-04": "/audio/voices/opening-narration-04.mp3",
+      "opening-narration-05": "/audio/voices/opening-narration-05.mp3"
+    },
+    "generic": {
+      "tamagou": [
+        "/audio/voices/dialogue/generic/tamagou/generic-01.mp3",
+        "/audio/voices/dialogue/generic/tamagou/generic-02.mp3",
+        "/audio/voices/dialogue/generic/tamagou/generic-03.mp3",
+        "/audio/voices/dialogue/generic/tamagou/generic-04.mp3",
+        "/audio/voices/dialogue/generic/tamagou/generic-05.mp3"
+      ],
+      "mob": [
+        "/audio/voices/dialogue/generic/mob/generic-01.mp3",
+        "/audio/voices/dialogue/generic/mob/generic-02.mp3",
+        "/audio/voices/dialogue/generic/mob/generic-03.mp3",
+        "/audio/voices/dialogue/generic/mob/generic-04.mp3"
+      ]
+    }
+  }
+}

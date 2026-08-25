@@ -1,7 +1,16 @@
 import type { MiracleCookingCandidate } from "@/features/cooking/logic/createMiracleCookingCandidates";
 import { createMiracleCookingInheritanceResult } from "@/features/cooking/logic/createMiracleCookingInheritanceResult";
 import type { MiracleCookingKind } from "@/features/cooking/types";
-import type { FoodId, FoodInstanceId, FoodMasterSkeleton, FoodStats } from "@/features/food/types";
+import type {
+  ExperienceTableDefinition,
+  FoodId,
+  FoodInstanceId,
+  FoodMasterSkeleton,
+  FoodStats,
+  GrowthCurveDefinition,
+} from "@/features/food/types";
+import { getCurrentFoodStats } from "@/features/food/logic/growth";
+import { getMiracleGenerationStatBonus } from "@/features/food/logic/statBonusMasters";
 import type { MoveId } from "@/features/game/types/ids";
 import {
   createMiracleCookingPartyUpdatePreview,
@@ -34,6 +43,9 @@ export type MiracleCookingPreviewChild = {
   baseStats: FoodStats;
   inheritedStatBonuses: FoodStats;
   progressionStatBonuses: FoodStats;
+  foodSystemStatBonuses: FoodStats;
+  miracleGenerationStatBonuses: FoodStats;
+  modifierStatBonuses: FoodStats;
   totalStats: FoodStats;
   miracleCookingCount: number;
   willBeHero: boolean;
@@ -48,6 +60,9 @@ export type MiracleCookingPreview = {
   baseStats: FoodStats;
   inheritedStatBonuses: FoodStats;
   progressionStatBonuses: FoodStats;
+  foodSystemStatBonuses: FoodStats;
+  miracleGenerationStatBonuses: FoodStats;
+  modifierStatBonuses: FoodStats;
   totalStats: FoodStats;
   consumedParents: readonly MiracleCookingPreviewParent[];
   willInheritHeroIdentity: boolean;
@@ -76,6 +91,8 @@ export type CreateMiracleCookingPreviewInput = {
   parentFoodInstanceIds: readonly FoodInstanceId[];
   candidate: MiracleCookingCandidate;
   foodDefinitions: readonly FoodMasterSkeleton[];
+  experienceTables: readonly ExperienceTableDefinition[];
+  growthCurves: readonly GrowthCurveDefinition[];
   normalCookingRules: readonly NormalCookingRule[];
   specialCookingRules: readonly SpecialCookingRule[];
   goldenCookingRules: readonly GoldenCookingRule[];
@@ -89,13 +106,6 @@ const zeroStats = (): FoodStats => ({
   attack: 0,
   defense: 0,
   sp: 0,
-});
-
-const addStats = (left: FoodStats, right: FoodStats): FoodStats => ({
-  hp: left.hp + right.hp,
-  attack: left.attack + right.attack,
-  defense: left.defense + right.defense,
-  sp: left.sp + right.sp,
 });
 
 const areStatsEqual = (left: FoodStats, right: FoodStats): boolean =>
@@ -120,8 +130,10 @@ const getPreviewFailureReason = (error: unknown): MiracleCookingPreviewInvalidRe
 
 export const createMiracleCookingPreview = ({
   candidate,
+  experienceTables,
   foodDefinitions,
   goldenCookingRules,
+  growthCurves,
   moveDefinitions,
   normalCookingRules,
   parentFoodInstanceIds,
@@ -131,8 +143,10 @@ export const createMiracleCookingPreview = ({
   try {
     validateMiracleCookingExecution({
       candidate,
+      experienceTables,
       foodDefinitions,
       goldenCookingRules,
+      growthCurves,
       normalCookingRules,
       parentFoodInstanceIds,
       saveData,
@@ -154,20 +168,38 @@ export const createMiracleCookingPreview = ({
       parentInstances,
     });
     const miracleCookingInheritance = createMiracleCookingInheritance({
+      experienceTables,
+      foodDefinitions,
+      growthCurves,
       parentInstances,
     });
     const heroInheritanceResult = miracleCookingInheritance.hero;
     const willInheritHeroIdentity = heroInheritanceResult.willInheritHeroIdentity;
     const baseStats = { ...resultDefinition.baseStats };
-    const inheritedStatBonuses = zeroStats();
-    const progressionStatBonuses = { ...miracleCookingInheritance.stats.inheritedBonuses };
-    const totalStats = addStats(addStats(baseStats, inheritedStatBonuses), progressionStatBonuses);
-
-    for (const stat of statKeys) {
-      if (totalStats[stat] > resultDefinition.maxStats[stat]) {
-        totalStats[stat] = resultDefinition.maxStats[stat];
-      }
-    }
+    const inheritedStatBonuses = { ...miracleCookingInheritance.stats.inheritedBonuses };
+    const foodSystemStatBonuses = { ...miracleCookingInheritance.stats.foodSystemBonuses };
+    const miracleCookingCount = inheritanceResult.miracleCookingCount;
+    const miracleGenerationStatBonuses = getMiracleGenerationStatBonus(miracleCookingCount);
+    const modifierStatBonuses = zeroStats();
+    const progressionStatBonuses = zeroStats();
+    const totalStats = getCurrentFoodStats(
+      resultDefinition,
+      {
+        experience: 0,
+        progressionStatBonuses,
+        inheritedStatBonuses,
+        foodSystemStatBonuses,
+        miracleCookingCount,
+      },
+      experienceTables.find((table) => table.id === resultDefinition.experienceTableId) ??
+        (() => {
+          throw new RangeError(`ExperienceTable not found: ${String(resultDefinition.experienceTableId)}.`);
+        })(),
+      growthCurves.find((curve) => curve.id === resultDefinition.growthCurveId) ??
+        (() => {
+          throw new RangeError(`GrowthCurve not found: ${String(resultDefinition.growthCurveId)}.`);
+        })(),
+    );
 
     return {
       success: true,
@@ -179,6 +211,9 @@ export const createMiracleCookingPreview = ({
         baseStats,
         inheritedStatBonuses,
         progressionStatBonuses,
+        foodSystemStatBonuses,
+        miracleGenerationStatBonuses,
+        modifierStatBonuses,
         totalStats,
         consumedParents: parentInstances.map((parent) => ({
           instanceId: parent.instanceId,
@@ -195,8 +230,11 @@ export const createMiracleCookingPreview = ({
           baseStats,
           inheritedStatBonuses,
           progressionStatBonuses,
+          foodSystemStatBonuses,
+          miracleGenerationStatBonuses,
+          modifierStatBonuses,
           totalStats,
-          miracleCookingCount: inheritanceResult.miracleCookingCount,
+          miracleCookingCount,
           willBeHero: willInheritHeroIdentity,
           heroName: heroInheritanceResult.willInheritHeroIdentity
             ? heroInheritanceResult.heroName
@@ -235,6 +273,7 @@ export const doesMiracleCookingPreviewMatchExecution = ({
     areStatsEqual(preview.baseStats, child.stats) &&
     areStatsEqual(preview.inheritedStatBonuses, child.inheritedStatBonuses) &&
     areStatsEqual(preview.progressionStatBonuses, child.progressionStatBonuses) &&
+    areStatsEqual(preview.foodSystemStatBonuses, child.foodSystemStatBonuses) &&
     preview.willInheritHeroIdentity === (child.isHero === true) &&
     expectedPartyIds.join(",") === executionResult.nextPlayerSaveData.partyInstanceIds.join(",")
   );

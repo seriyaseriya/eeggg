@@ -1,8 +1,10 @@
 import { foodCatalog } from "@/features/food/data/foods";
+import { createInitialAdventureDiaryProgress } from "@/features/adventure-diary/logic/adventureDiary";
 import type { FoodDefinition, FoodInstance, FoodStats } from "@/features/food/types";
 import { foodId } from "@/features/game/types/ids";
 import type { FoodInstanceId, SaveId } from "@/features/game/types/ids";
 import type { PlayerSaveData } from "@/features/save/types";
+import { addOwnedFoodInstanceToPlayerSaveData } from "@/features/save/logic/addOwnedFoodInstanceToPlayerSaveData";
 import { SUPPORTED_PLAYER_SAVE_VERSION } from "@/features/save/logic/playerSaveSerialization";
 import { createInitialRecipeMapProgress } from "@/features/save/logic/recipeMapProgress";
 
@@ -73,7 +75,10 @@ const createInitialHeroFoodInstance = (
   stats: foodDefinition.baseStats,
   progressionStatBonuses: zeroFoodStats(),
   inheritedStatBonuses: zeroFoodStats(),
+  foodSystemStatBonuses: zeroFoodStats(),
   knownMoveIds: getInitialKnownMoveIds(foodDefinition),
+  knownBenefitIds: [],
+  equippedSkillIds: [],
   modifierIds: [],
   miracleCookingCount: 0,
   parentInstanceIds: [],
@@ -102,14 +107,14 @@ export const createInitialPlayerSaveData = ({
     createdAt,
   );
 
-  return {
+  const baseSaveData: PlayerSaveData = {
     id: saveId,
     saveVersion: SUPPORTED_PLAYER_SAVE_VERSION,
     heroInstanceId,
     fe: INITIAL_FE,
     partyInstanceIds: [heroInstanceId],
-    ownedFoods: [heroFoodInstance],
-    discoveredFoodIds: [initialHeroFoodDefinition.id],
+    ownedFoods: [],
+    discoveredFoodIds: [],
     learnedRecipeIds: [],
     defeatedBossIds: [],
     storyProgress: {
@@ -123,7 +128,21 @@ export const createInitialPlayerSaveData = ({
       position: { x: 0, y: 0, z: 4.8 },
     },
     stageExplorationStates: [],
+    foodTownStoryProgress: "talk-to-mother",
+    tutorialProgress: {
+      completedIds: [],
+    },
+    presentationProgress: {
+      completedAreaIntroIds: [],
+      completedOpeningIds: [],
+    },
+    adventureDiaryProgress: createInitialAdventureDiaryProgress(),
     createdAt,
     updatedAt: createdAt,
   };
+
+  return addOwnedFoodInstanceToPlayerSaveData({
+    saveData: baseSaveData,
+    foodInstance: heroFoodInstance,
+  });
 };

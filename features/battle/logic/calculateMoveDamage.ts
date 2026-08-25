@@ -1,13 +1,20 @@
 import type { BattleCombatantState, MoveDefinition } from "@/features/battle/types";
-import { calculateBattleDamage } from "@/features/battle/logic/calculateNormalAttack";
+import { BATTLE_EVASION_CHANCE, calculateBattleDamage } from "@/features/battle/logic/calculateNormalAttack";
 import { getTypeEffectiveness, type TypeEffectiveness } from "@/features/battle/logic/getTypeEffectiveness";
 import { getMoveEffectCategory } from "@/features/battle/logic/getMoveEffectCategory";
+import {
+  applyDamageMitigation,
+  getAccuracyDelta,
+  getEvasionChanceDelta,
+  getNextAccuracyOverride,
+  getNextAttackBoostMultiplier,
+} from "@/features/battle/logic/battleStatuses";
+import { getSingleNormalizedMoveEffect } from "@/features/battle/logic/moveEffects";
 import type { FoodInstanceId, MoveId } from "@/features/game/types/ids";
 
 type SingleEnemyDamageMoveDefinition = MoveDefinition & {
   role: "attack";
   target: "singleEnemy";
-  damageMultiplier: number;
 };
 
 export type CalculateMoveDamageInput = {
@@ -25,10 +32,16 @@ export type MoveDamageResult = {
   moveId: MoveId;
   typeEffectiveness: TypeEffectiveness;
   hit: boolean;
+  evaded: boolean;
   damage: number;
+  rawDamage: number;
+  barrierAbsorbedDamage: number;
+  damageReductionAmount: number;
   previousHp: number;
   nextHp: number;
   becomesResting: boolean;
+  nextAttackerStatuses?: BattleCombatantState["statuses"];
+  nextDefenderStatuses?: BattleCombatantState["statuses"];
 };
 
 const assertRoll = (value: number, label: string) => {
@@ -89,8 +102,9 @@ function assertDamageMove(move: MoveDefinition): asserts move is SingleEnemyDama
     throw new RangeError("calculateMoveDamage currently supports only singleEnemy moves.");
   }
 
-  if (!Number.isFinite(move.damageMultiplier) || move.damageMultiplier <= 0) {
-    throw new RangeError("MoveDefinition.damageMultiplier must be a positive finite number.");
+  const damageEffect = getSingleNormalizedMoveEffect(move, "damage");
+  if (!Number.isFinite(damageEffect.multiplier) || damageEffect.multiplier <= 0) {
+    throw new RangeError("Damage MoveEffect.multiplier must be a positive finite number.");
   }
 
   if (!Number.isFinite(move.accuracy) || move.accuracy < 0 || move.accuracy > 100) {
@@ -122,17 +136,44 @@ export const calculateMoveDamage = ({
     throw new RangeError("Move damage defender must be on the opposing side.");
   }
 
-  const hit = hitRoll < move.accuracy / 100;
+  const effectiveAccuracy = Math.max(
+    0,
+    Math.min(100, getNextAccuracyOverride(attacker) ?? (move.accuracy + getAccuracyDelta(attacker))),
+  );
+  const accuracyHit = move.guaranteedHit === true || hitRoll < effectiveAccuracy / 100;
+  const effectiveEvasionChance = Math.max(
+    0,
+    Math.min(100, (defender.evasionUp.isActive ? BATTLE_EVASION_CHANCE * 100 : 0) + getEvasionChanceDelta(defender)),
+  ) / 100;
+  const evaded = move.guaranteedHit === true
+    ? false
+    : accuracyHit && effectiveEvasionChance > 0 && hitRoll < (effectiveAccuracy / 100) * effectiveEvasionChance;
+  const hit = accuracyHit && !evaded;
   const previousHp = defender.currentHp;
-  const damage = hit
+  const damageEffect = getSingleNormalizedMoveEffect(move, "damage");
+  const rawDamage = hit
     ? calculateBattleDamage(
         attacker,
         defender,
         damageRoll,
-        move.damageMultiplier,
+        damageEffect.multiplier * getNextAttackBoostMultiplier(attacker),
         typeEffectiveness,
+        {
+          defenseIgnoreRatio: damageEffect.defenseIgnoreRatio,
+          ignorePositiveDefenseStages: damageEffect.ignorePositiveDefenseStages,
+          ignoreAllPositiveDefenseStages: damageEffect.ignoreAllPositiveDefenseStages,
+        },
       )
     : 0;
+  const mitigation = hit
+    ? applyDamageMitigation(defender, rawDamage)
+    : {
+        hpDamage: 0,
+        barrierAbsorbedDamage: 0,
+        damageReductionAmount: 0,
+        nextStatuses: defender.statuses,
+      };
+  const damage = mitigation.hpDamage;
   const nextHp = Math.max(0, previousHp - damage);
 
   return {
@@ -141,9 +182,14 @@ export const calculateMoveDamage = ({
     moveId: move.id,
     typeEffectiveness,
     hit,
+    evaded,
     damage,
+    rawDamage,
+    barrierAbsorbedDamage: mitigation.barrierAbsorbedDamage,
+    damageReductionAmount: mitigation.damageReductionAmount,
     previousHp,
     nextHp,
     becomesResting: hit && nextHp === 0,
+    nextDefenderStatuses: mitigation.nextStatuses,
   };
 };

@@ -1,9 +1,10 @@
 import type { BattleCombatantState, MoveDefinition, MoveHealEffect } from "@/features/battle/types";
 import { getMoveEffectCategory } from "@/features/battle/logic/getMoveEffectCategory";
+import { getSingleNormalizedMoveEffect } from "@/features/battle/logic/moveEffects";
 import type { FoodInstanceId, MoveId } from "@/features/game/types/ids";
 
 type SingleTargetHealMoveDefinition = MoveDefinition & {
-  target: "singleAlly" | "self";
+  target: "singleAlly" | "allAllies" | "self";
 };
 
 export type CalculateMoveHealInput = {
@@ -63,20 +64,8 @@ const assertActiveCombatant = (combatant: BattleCombatantState, label: string) =
   }
 };
 
-const findHpRecoveryEffects = (move: MoveDefinition) =>
-  move.effects.filter((effect) => effect.type === "hpRecovery").map((effect) => effect.heal);
-
 const getHealEffect = (move: MoveDefinition): MoveHealEffect => {
-  if (move.role === "heal") {
-    return move.heal;
-  }
-
-  const hpRecoveryEffects = findHpRecoveryEffects(move);
-  if (hpRecoveryEffects.length !== 1) {
-    throw new RangeError("Heal moves must include exactly one HP recovery definition.");
-  }
-
-  return hpRecoveryEffects[0];
+  return getSingleNormalizedMoveEffect(move, "healHp").heal;
 };
 
 function assertSingleTargetHealMove(move: MoveDefinition): asserts move is SingleTargetHealMoveDefinition {
@@ -88,8 +77,8 @@ function assertSingleTargetHealMove(move: MoveDefinition): asserts move is Singl
     throw new RangeError("calculateMoveHeal only supports heal moves.");
   }
 
-  if (move.target !== "singleAlly" && move.target !== "self") {
-    throw new RangeError("calculateMoveHeal currently supports only singleAlly and self moves.");
+  if (move.target !== "singleAlly" && move.target !== "allAllies" && move.target !== "self") {
+    throw new RangeError("calculateMoveHeal currently supports only ally and self moves.");
   }
 }
 
@@ -111,6 +100,10 @@ const calculateHealAmount = (
   }
 
   if (heal.valueType === "maxHpRatio") {
+    if (heal.amount > 1) {
+      throw new RangeError("maxHpRatio move heal amount must be 1 or less.");
+    }
+
     return Math.floor(target.maxHp * heal.amount);
   }
 

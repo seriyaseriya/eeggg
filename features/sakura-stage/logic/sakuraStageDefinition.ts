@@ -1,11 +1,21 @@
 import { foodId } from "@/features/game/types/ids";
 import type { StageDefinition, StageMapDefinition } from "@/features/stage/logic/stageDefinition";
 import { SAKURA_STAGE_DIALOGUES } from "@/features/sakura-stage/logic/sakuraStageDialogues";
+import {
+  SAKURA_TOWN_PRINCE_RA_FIRST_BATTLE_ENCOUNTER_ID,
+  SAKURA_TOWN_PRINCE_RA_FIRST_MEETING_EVENT_ID,
+  SAKURA_TOWN_PRINCE_RA_NPC_ID,
+  SAKURA_TOWN_PHASE3_FLAG_IDS,
+  SAKURA_TOWN_PREMIUM_SUSHI_FLAG_IDS,
+} from "@/features/sakura-stage/logic/sakuraTownStoryProgress";
 
 export const SAKURA_STAGE_MAP_IDS = [
   "sakura-entrance",
-  "sakura-shopping-street",
   "sakura-residential-area",
+  "sakura-mayor-house",
+  "sakura-conveyor-sushi-shop",
+  "sakura-sacred-tree-plaza",
+  "sakura-shopping-street",
   "sakura-shrine",
   "sakura-bamboo-grove",
   "sakura-castle-town",
@@ -123,7 +133,9 @@ const makeExit = ({
   confirmMessage,
   id,
   label,
+  lockedDialogueId,
   mapId,
+  requiredStoryFlagId,
   z,
 }: {
   id: string;
@@ -131,6 +143,8 @@ const makeExit = ({
   z: number;
   mapId: SakuraStageMapId;
   confirmMessage: string;
+  requiredStoryFlagId?: string;
+  lockedDialogueId?: string;
 }): StageMapDefinition["exits"][number] => ({
   id,
   label,
@@ -139,6 +153,8 @@ const makeExit = ({
   interactionRadius: 2.2,
   destination: { type: "stage-map", mapId },
   confirmMessage,
+  requiredStoryFlagId,
+  lockedDialogueId,
 });
 
 const createSakuraStageMap = ({
@@ -191,9 +207,76 @@ const createSakuraStageMap = ({
 
 export const SAKURA_STAGE_DEFINITION: StageDefinition = {
   id: "sakura-stage",
-  displayName: "サクラステージ",
+  displayName: "サクラの町",
   initialMapId: "sakura-entrance",
   dialogues: SAKURA_STAGE_DIALOGUES,
+  storyEvents: [
+    {
+      id: SAKURA_TOWN_PRINCE_RA_FIRST_MEETING_EVENT_ID,
+      requiredProgress: "arrival",
+      dialogueId: SAKURA_TOWN_PRINCE_RA_FIRST_MEETING_EVENT_ID,
+      nextProgress: "meet-mayor",
+      autoStartMapId: "sakura-residential-area",
+      battleEncounterId: SAKURA_TOWN_PRINCE_RA_FIRST_BATTLE_ENCOUNTER_ID,
+      battleEnemySymbolId: SAKURA_TOWN_PRINCE_RA_NPC_ID,
+    },
+    {
+      id: "sakura-town-arrival-guide",
+      requiredProgress: "arrival",
+      dialogueId: "sakura-town-arrival-guide",
+      nextProgress: "arrival",
+      autoStartMapId: "sakura-entrance",
+    },
+    {
+      id: "sakura-town-mayor-request",
+      requiredProgress: "meet-mayor",
+      dialogueId: "sakura-town-mayor-request",
+      nextProgress: "investigate-sacred-tree",
+    },
+    {
+      id: "sakura-town-sacred-tree-investigation",
+      requiredProgress: "investigate-sacred-tree",
+      dialogueId: "sakura-town-sacred-tree-investigation",
+      nextProgress: "go-shrine",
+    },
+    {
+      id: "sakura-town-shrine-visit",
+      requiredProgress: "go-shrine",
+      dialogueId: "sakura-town-shrine-visit",
+      nextProgress: "go-shrine",
+    },
+    {
+      id: "sakura-town-omikuji",
+      requiredProgress: "go-shrine",
+      dialogueId: "sakura-town-omikuji-confirm",
+      nextProgress: "collect-three-sushi",
+      choices: [
+        { id: "draw", label: "おみくじを引く", dialogueId: "sakura-town-omikuji-result", completesEvent: true },
+        { id: "cancel", label: "今はやめておく" },
+      ],
+    },
+    {
+      id: "sakura-town-sacred-tree-offering",
+      requiredProgress: "collect-three-sushi",
+      requiredFlagIds: SAKURA_TOWN_PREMIUM_SUSHI_FLAG_IDS,
+      dialogueId: "sakura-town-sacred-tree-offering",
+      nextProgress: "report-sacred-tree-revival",
+    },
+    {
+      id: "sakura-town-mayor-castle-call",
+      requiredProgress: "report-sacred-tree-revival",
+      requiredFlagIds: [SAKURA_TOWN_PHASE3_FLAG_IDS.sacredTreeRevived],
+      dialogueId: "sakura-town-mayor-castle-call",
+      nextProgress: "go-castle",
+    },
+    {
+      id: "sakura-town-premium-sushi-audience",
+      requiredProgress: "go-castle",
+      requiredFlagIds: [SAKURA_TOWN_PHASE3_FLAG_IDS.castleGateOpened],
+      dialogueId: "sakura-town-premium-sushi-audience",
+      nextProgress: "challenge-premium-sushi",
+    },
+  ],
   maps: [
     createSakuraStageMap({
       id: "sakura-entrance",
@@ -216,20 +299,20 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
       ],
       exits: [
         {
-          id: "to-sakura-road",
-          label: "サクラ街道",
+          id: "to-recipe-map",
+          label: "レシピマップ",
           position: { x: 0, z: 10.5 },
           markerPosition: [0, 1.8, 10.5],
           interactionRadius: 2.2,
-          destination: { type: "sakura-road", mapId: "sakura-road-3", playerPosition: [0, 0, -5.8] },
-          confirmMessage: "サクラ街道へ戻りますか？",
+          destination: { type: "world", destinationId: "recipe-map" },
+          confirmMessage: "レシピマップへ戻りますか？",
         },
         makeExit({
-          id: "to-shopping-street",
-          label: "サクラ商店街",
+          id: "to-residential-area",
+          label: "サクラの町・住宅街",
           z: -10.2,
-          mapId: "sakura-shopping-street",
-          confirmMessage: "商店街へ進みますか？",
+          mapId: "sakura-residential-area",
+          confirmMessage: "住宅街へ進みますか？",
         }),
       ],
       npcs: [
@@ -246,7 +329,7 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
         {
           id: "egg-sushi-neighbor",
           foodId: foodId("food_egg_sushi"),
-          displayName: "たまご寿司",
+          displayName: "いくら寿司",
           position: { x: 3.2, z: 1.0 },
           markerPosition: [3.2, 1.8, 1.0],
           interactionRadius: 1.45,
@@ -334,18 +417,11 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
       ],
       exits: [
         makeExit({
-          id: "to-entrance",
-          label: "サクラの町・入口",
+          id: "to-sacred-tree-plaza",
+          label: "御神木の広場",
           z: 10.2,
-          mapId: "sakura-entrance",
-          confirmMessage: "入口へ戻りますか？",
-        }),
-        makeExit({
-          id: "to-residential-area",
-          label: "サクラ住宅街",
-          z: -10.2,
-          mapId: "sakura-residential-area",
-          confirmMessage: "住宅街へ進みますか？",
+          mapId: "sakura-sacred-tree-plaza",
+          confirmMessage: "御神木の広場へ戻りますか？",
         }),
       ],
       npcs: [
@@ -358,6 +434,21 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
           interactionRadius: 1.45,
           dialogueId: "sakura-shopping-conveyor-sushi",
           color: "#f0d0ba",
+        },
+        {
+          id: "sakura-town-egg-sushi-challenger",
+          foodId: foodId("food_egg_sushi"),
+          displayName: "たまご寿司",
+          position: { x: -1.0, z: 1.8 },
+          markerPosition: [-1.0, 1.8, 1.8],
+          interactionRadius: 1.55,
+          dialogueId: "sakura-town-egg-sushi-normal",
+          battleEncounterId: "sakura-town-premium-egg-sushi-battle",
+          battleRequiredProgress: "collect-three-sushi",
+          preBattleDialogueId: "sakura-town-egg-sushi-battle-before",
+          postVictoryDialogueId: "sakura-town-egg-sushi-battle-victory",
+          storyVictoryFlagId: "sakuraTown.premiumSushi.egg",
+          color: "#f7d36a",
         },
         {
           id: "white-rice-sparring",
@@ -522,18 +613,36 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
       ],
       exits: [
         makeExit({
-          id: "to-shopping-street",
-          label: "サクラ商店街",
+          id: "to-entrance",
+          label: "サクラの町・入口",
           z: 10.2,
-          mapId: "sakura-shopping-street",
-          confirmMessage: "商店街へ戻りますか？",
+          mapId: "sakura-entrance",
+          confirmMessage: "町の入口へ戻りますか？",
         }),
+        {
+          id: "to-mayor-house",
+          label: "町長の家",
+          position: { x: -6.8, z: -1.7 },
+          markerPosition: [-6.8, 2.2, -1.7],
+          interactionRadius: 1.8,
+          destination: { type: "stage-map", mapId: "sakura-mayor-house" },
+          confirmMessage: "町長の家へ入りますか？",
+        },
+        {
+          id: "to-conveyor-sushi-shop",
+          label: "回転寿司の店",
+          position: { x: 6.8, z: -1.8 },
+          markerPosition: [6.8, 2.2, -1.8],
+          interactionRadius: 1.8,
+          destination: { type: "stage-map", mapId: "sakura-conveyor-sushi-shop" },
+          confirmMessage: "回転寿司の店へ入りますか？",
+        },
         makeExit({
-          id: "to-shrine",
-          label: "サクラ神社",
+          id: "to-sacred-tree-plaza",
+          label: "御神木の広場",
           z: -10.2,
-          mapId: "sakura-shrine",
-          confirmMessage: "神社へ進みますか？",
+          mapId: "sakura-sacred-tree-plaza",
+          confirmMessage: "御神木の広場へ進みますか？",
         }),
       ],
       illustrations: [
@@ -734,6 +843,218 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
       ],
     }),
     createSakuraStageMap({
+      id: "sakura-mayor-house",
+      displayName: "町長の家",
+      groundColor: "#d9bf87",
+      roads: [
+        sideRoad("mayor-house-tatami", [0, 0.018, 0], 10.2, 10.2),
+        sideRoad("mayor-house-entry", [0, 0.019, 4.2], 3.2, 4.8),
+      ],
+      colliders: [
+        { id: "mayor-house-wall-left", minX: -8.6, maxX: -7.8, minZ: -7.4, maxZ: 7.4 },
+        { id: "mayor-house-wall-right", minX: 7.8, maxX: 8.6, minZ: -7.4, maxZ: 7.4 },
+        { id: "mayor-house-back-wall", minX: -8.6, maxX: 8.6, minZ: -7.8, maxZ: -6.8 },
+        { id: "mayor-house-low-table", minX: -2.3, maxX: 2.3, minZ: -2.1, maxZ: -0.4 },
+        { id: "mayor-house-bookshelf", minX: 4.7, maxX: 7.2, minZ: -5.8, maxZ: -3.6 },
+      ],
+      exits: [
+        {
+          id: "to-residential-area",
+          label: "住宅街へ出る",
+          position: { x: 0, z: 7.2 },
+          markerPosition: [0, 1.8, 7.2],
+          interactionRadius: 2.0,
+          destination: { type: "stage-map", mapId: "sakura-residential-area" },
+          confirmMessage: "住宅街へ戻りますか？",
+        },
+      ],
+      npcs: [
+        {
+          id: "sakura-town-mayor",
+          foodId: foodId("food_matsutake_soup"),
+          displayName: "サクラ町長",
+          position: { x: 0, z: -3.2 },
+          markerPosition: [0, 1.8, -3.2],
+          interactionRadius: 1.55,
+          dialogueId: "sakura-town-mayor-request",
+          postStoryDialogueId: "sakura-town-mayor-after-castle-call",
+          postStoryRequiredFlagId: SAKURA_TOWN_PHASE3_FLAG_IDS.castleGateOpened,
+          storyTrigger: { eventIds: ["sakura-town-mayor-request", "sakura-town-mayor-castle-call"] },
+          color: "#b58f72",
+        },
+      ],
+      inspectPoints: [
+        {
+          id: "mayor-house-scroll",
+          label: "掛け軸",
+          position: { x: -5.4, z: -5.2 },
+          markerPosition: [-5.4, 2.1, -5.2],
+          interactionRadius: 1.3,
+          dialogueId: "sakura-residential-house-back-note",
+        },
+      ],
+      illustrations: [
+        createWoodPanel({ id: "mayor-house-backdrop", position: [0, 3.0, -6.8], width: 15.4, height: 6.0, color: "#9d673c" }),
+        createWoodPanel({ id: "mayor-house-low-table", position: [0, 0.7, -1.2], width: 4.6, height: 1.4, color: "#8e5d38" }),
+        createWoodPanel({ id: "mayor-house-cushion-left", position: [-2.7, 0.35, -2.0], width: 1.4, height: 0.7, color: "#425f9c" }),
+        createWoodPanel({ id: "mayor-house-cushion-right", position: [2.7, 0.35, -2.0], width: 1.4, height: 0.7, color: "#df4b45" }),
+        createWoodPanel({ id: "mayor-house-bookshelf", position: [5.8, 2.2, -4.6], width: 2.8, height: 4.4, color: "#6e4a31" }),
+        createWoodPanel({ id: "mayor-house-scroll", position: [-5.4, 2.7, -5.9], width: 1.6, height: 3.2, color: "#f4edd8" }),
+      ],
+    }),
+    createSakuraStageMap({
+      id: "sakura-conveyor-sushi-shop",
+      displayName: "回転寿司の店",
+      groundColor: "#d8b879",
+      roads: [
+        sideRoad("conveyor-shop-floor", [0, 0.018, 0], 12.8, 11.8),
+        sideRoad("conveyor-shop-entry", [0, 0.019, 4.4], 3.2, 4.6),
+      ],
+      colliders: [
+        { id: "conveyor-shop-wall-left", minX: -8.6, maxX: -7.8, minZ: -7.4, maxZ: 7.4 },
+        { id: "conveyor-shop-wall-right", minX: 7.8, maxX: 8.6, minZ: -7.4, maxZ: 7.4 },
+        { id: "conveyor-shop-back-wall", minX: -8.6, maxX: 8.6, minZ: -7.8, maxZ: -6.8 },
+        { id: "conveyor-shop-counter", minX: -5.8, maxX: 5.8, minZ: -3.5, maxZ: -1.9 },
+        { id: "conveyor-shop-plate-stack", minX: 4.8, maxX: 6.8, minZ: 0.8, maxZ: 2.7 },
+      ],
+      exits: [
+        {
+          id: "to-residential-area",
+          label: "住宅街へ出る",
+          position: { x: 0, z: 7.2 },
+          markerPosition: [0, 1.8, 7.2],
+          interactionRadius: 2.0,
+          destination: { type: "stage-map", mapId: "sakura-residential-area" },
+          confirmMessage: "住宅街へ戻りますか？",
+        },
+      ],
+      npcs: [
+        {
+          id: "sakura-town-conveyor-sushi-shopkeeper",
+          foodId: foodId("food_conveyor_belt_sushi"),
+          displayName: "回転寿司",
+          position: { x: 0, z: -3.9 },
+          markerPosition: [0, 1.8, -3.9],
+          interactionRadius: 1.55,
+          dialogueId: "sakura-town-conveyor-sushi-shop",
+          battleEncounterId: "sakura-town-premium-tuna-sushi-battle",
+          battleRequiredProgress: "collect-three-sushi",
+          preBattleDialogueId: "sakura-town-conveyor-sushi-battle-before",
+          postVictoryDialogueId: "sakura-town-conveyor-sushi-battle-victory",
+          storyVictoryFlagId: "sakuraTown.premiumSushi.tuna",
+          color: "#f6d08b",
+        },
+      ],
+      inspectPoints: [
+        {
+          id: "conveyor-shop-counter-note",
+          label: "カウンター",
+          position: { x: -3.8, z: -2.0 },
+          markerPosition: [-3.8, 1.8, -2.0],
+          interactionRadius: 1.25,
+          dialogueId: "sakura-town-conveyor-sushi-shop",
+        },
+      ],
+      illustrations: [
+        createWoodPanel({ id: "conveyor-shop-backdrop", position: [0, 3.0, -6.8], width: 15.4, height: 6.0, color: "#8e5d38" }),
+        createWoodPanel({ id: "conveyor-shop-counter", position: [0, 1.05, -2.7], width: 12.0, height: 2.1, color: "#6e4a31" }),
+        createWoodPanel({ id: "conveyor-shop-belt", position: [0, 1.65, -2.2], width: 11.4, height: 0.7, color: "#b9aa93" }),
+        createWoodPanel({ id: "conveyor-shop-noren", position: [0, 2.8, 4.8], width: 4.2, height: 1.6, color: "#425f9c" }),
+        createWoodPanel({ id: "conveyor-shop-plate-stack", position: [5.7, 0.8, 1.8], width: 2.2, height: 1.6, color: "#f4edd8" }),
+        createWoodPanel({ id: "conveyor-shop-lantern-left", position: [-5.5, 2.6, 3.6], width: 0.9, height: 1.6, color: "#df4b45" }),
+        createWoodPanel({ id: "conveyor-shop-lantern-right", position: [5.5, 2.6, 3.6], width: 0.9, height: 1.6, color: "#df4b45" }),
+      ],
+    }),
+    createSakuraStageMap({
+      id: "sakura-sacred-tree-plaza",
+      displayName: "御神木の広場",
+      groundColor: "#dfcfaa",
+      roads: [
+        stoneRoad("sacred-tree-plaza-main-road"),
+        sideRoad("plaza-castle-road", [0, 0.018, -7.3], 5.0, 7.2),
+        sideRoad("plaza-shopping-road", [-5.8, 0.018, 0], 4.4, 10.8),
+        sideRoad("plaza-shrine-road", [5.8, 0.018, 0], 4.4, 10.8),
+      ],
+      colliders: [
+        { id: "sacred-tree-trunk", minX: -2.2, maxX: 2.2, minZ: -2.8, maxZ: -0.1 },
+        { id: "plaza-left-stalls", minX: -9.2, maxX: -7.0, minZ: -5.4, maxZ: 5.4 },
+        { id: "plaza-right-flowerbed", minX: 7.0, maxX: 9.2, minZ: -5.6, maxZ: 5.4 },
+        { id: "plaza-tree-fence", minX: -3.6, maxX: 3.6, minZ: -3.8, maxZ: -2.8 },
+      ],
+      exits: [
+        makeExit({
+          id: "to-residential-area",
+          label: "住宅街",
+          z: 10.2,
+          mapId: "sakura-residential-area",
+          confirmMessage: "住宅街へ戻りますか？",
+        }),
+        makeExit({
+          id: "to-castle-front",
+          label: "サクラ城前",
+          z: -10.2,
+          mapId: "sakura-castle-town",
+          confirmMessage: "サクラ城前へ進みますか？",
+        }),
+        {
+          id: "to-shopping-street",
+          label: "商店街",
+          position: { x: -10.2, z: 0 },
+          markerPosition: [-10.2, 1.8, 0],
+          interactionRadius: 2.0,
+          destination: { type: "stage-map", mapId: "sakura-shopping-street" },
+          confirmMessage: "商店街へ進みますか？",
+        },
+        {
+          id: "to-shrine",
+          label: "神社",
+          position: { x: 10.2, z: 0 },
+          markerPosition: [10.2, 1.8, 0],
+          interactionRadius: 2.0,
+          destination: { type: "stage-map", mapId: "sakura-shrine" },
+          confirmMessage: "神社へ進みますか？",
+        },
+      ],
+      npcs: [
+        {
+          id: "sacred-tree-plaza-guide",
+          foodId: foodId("food_vinegared_rice"),
+          displayName: "案内役",
+          position: { x: -4.2, z: 2.8 },
+          markerPosition: [-4.2, 1.8, 2.8],
+          interactionRadius: 1.45,
+          dialogueId: "sakura-residential-vinegared-rice",
+          postStoryDialogueId: "sakura-town-after-revival-guide",
+          postStoryRequiredFlagId: SAKURA_TOWN_PHASE3_FLAG_IDS.sacredTreeRevived,
+          color: "#f7f0da",
+        },
+      ],
+      inspectPoints: [
+        {
+          id: "sacred-tree",
+          label: "御神木",
+          position: { x: 0, z: -2.7 },
+          markerPosition: [0, 4.6, -2.7],
+          interactionRadius: 2.4,
+          dialogueId: "sakura-town-sacred-tree-investigation",
+          postStoryDialogueId: "sakura-town-sacred-tree-revived-note",
+          postStoryRequiredFlagId: SAKURA_TOWN_PHASE3_FLAG_IDS.sacredTreeRevived,
+          storyTrigger: { eventIds: ["sakura-town-sacred-tree-investigation", "sakura-town-sacred-tree-offering"] },
+        },
+      ],
+      illustrations: [
+        { ...createTree({ id: "sacred-tree-main", position: [0, 7.0, -2.8], width: 14.0, height: 14.0, opacity: 0.58 }), hiddenWhenStoryFlagId: SAKURA_TOWN_PHASE3_FLAG_IDS.sacredTreeRevived },
+        { ...createTree({ id: "sacred-tree-main-revived", position: [0, 7.4, -2.8], width: 15.8, height: 15.8, opacity: 0.96, animation: { type: "sway", amplitude: 0.018, speed: 0.85, axis: "z" } }), requiredStoryFlagId: SAKURA_TOWN_PHASE3_FLAG_IDS.sacredTreeRevived },
+        { ...createWoodPanel({ id: "sacred-tree-revival-petals", position: [0, 5.0, -1.7], width: 12.8, height: 6.4, color: "#ffd7e5", opacity: 0.42, animation: { type: "sway", amplitude: 0.026, speed: 1.15, axis: "x" } }), requiredStoryFlagId: SAKURA_TOWN_PHASE3_FLAG_IDS.sacredTreeRevived },
+        createWoodPanel({ id: "sacred-tree-fence-front", position: [0, 0.65, -3.4], width: 7.4, height: 1.3, color: "#8e5d38" }),
+        createWoodPanel({ id: "plaza-left-shop-row", position: [-8.3, 2.2, -1.2], width: 3.0, height: 8.8, color: "#c88256", opacity: 0.9 }),
+        createWoodPanel({ id: "plaza-right-flower-row", position: [8.3, 0.7, 0.8], width: 2.8, height: 7.4, color: "#e86e9c", opacity: 0.86 }),
+        createWoodPanel({ id: "plaza-bench", position: [-4.2, 0.75, 4.8], width: 3.4, height: 1.4, color: "#8e5d38" }),
+        createWoodPanel({ id: "plaza-lantern-left", position: [-3.9, 2.4, -4.8], width: 0.9, height: 1.6, color: "#df4b45" }),
+        createWoodPanel({ id: "plaza-lantern-right", position: [3.9, 2.4, -4.8], width: 0.9, height: 1.6, color: "#df4b45" }),
+      ],
+    }),
+    createSakuraStageMap({
       id: "sakura-shrine",
       displayName: "サクラ神社",
       groundColor: "#dfcfaa",
@@ -757,11 +1078,11 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
       ],
       exits: [
         makeExit({
-          id: "to-residential-area",
-          label: "サクラ住宅街",
+          id: "to-sacred-tree-plaza",
+          label: "御神木の広場",
           z: 10.2,
-          mapId: "sakura-residential-area",
-          confirmMessage: "住宅街へ戻りますか？",
+          mapId: "sakura-sacred-tree-plaza",
+          confirmMessage: "御神木の広場へ戻りますか？",
         }),
         makeExit({
           id: "to-bamboo-grove",
@@ -789,6 +1110,17 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
         createWoodPanel({ id: "shrine-sakura-petals-b", position: [4.0, 4.1, -6.2], width: 2.4, height: 2.0, color: "#ffd3df", opacity: 0.64 }),
       ],
       npcs: [
+        {
+          id: "shrine-caretaker",
+          foodId: foodId("food_white_rice"),
+          displayName: "神社の管理役",
+          position: { x: 0, z: 1.1 },
+          markerPosition: [0, 1.8, 1.1],
+          interactionRadius: 1.45,
+          dialogueId: "sakura-town-shrine-visit",
+          storyTrigger: { eventId: "sakura-town-shrine-visit" },
+          color: "#fff8e8",
+        },
         {
           id: "shrine-conveyor-sushi-pilgrim",
           foodId: foodId("food_conveyor_belt_sushi"),
@@ -934,6 +1266,15 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
           dialogueId: "sakura-shrine-offertory-box",
         },
         {
+          id: "shrine-omikuji-stand",
+          label: "おみくじ台",
+          position: { x: 2.1, z: -1.5 },
+          markerPosition: [2.1, 1.8, -1.5],
+          interactionRadius: 1.35,
+          dialogueId: "sakura-town-omikuji-confirm",
+          storyTrigger: { eventId: "sakura-town-omikuji" },
+        },
+        {
           id: "shrine-stone-lantern-note",
           label: "石灯籠",
           position: { x: -5.6, z: 1.2 },
@@ -1033,13 +1374,6 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
           mapId: "sakura-shrine",
           confirmMessage: "神社へ戻りますか？",
         }),
-        makeExit({
-          id: "to-castle-town",
-          label: "サクラ城下町",
-          z: -10.2,
-          mapId: "sakura-castle-town",
-          confirmMessage: "城下町へ進みますか？",
-        }),
       ],
       illustrations: [
         createTree({ id: "sacred-tree-bamboo", position: [7.4, 4.8, -11.8], width: 6.8, height: 9.4, opacity: 0.46 }),
@@ -1074,14 +1408,19 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
           color: "#95c96e",
         },
         {
-          id: "bamboo-friendly-egg-sushi",
-          foodId: foodId("food_egg_sushi"),
-          displayName: "たまご寿司",
+          id: "sakura-town-salmon-roe-sushi-challenger",
+          foodId: foodId("food_salmon_roe_sushi"),
+          displayName: "いくら寿司",
           position: { x: 2.9, z: -1.8 },
           markerPosition: [2.9, 1.8, -1.8],
           interactionRadius: 1.45,
-          dialogueId: "sakura-bamboo-friendly-egg-sushi",
-          color: "#f7d36a",
+          dialogueId: "sakura-town-salmon-roe-sushi-normal",
+          battleEncounterId: "sakura-town-premium-salmon-roe-sushi-battle",
+          battleRequiredProgress: "collect-three-sushi",
+          preBattleDialogueId: "sakura-town-salmon-roe-sushi-battle-before",
+          postVictoryDialogueId: "sakura-town-salmon-roe-sushi-battle-victory",
+          storyVictoryFlagId: "sakuraTown.premiumSushi.salmonRoe",
+          color: "#f29a5e",
         },
         {
           id: "bamboo-vegetables-sparring",
@@ -1253,7 +1592,7 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
     }),
     createSakuraStageMap({
       id: "sakura-castle-town",
-      displayName: "サクラ城下町",
+      displayName: "サクラ城前",
       groundColor: "#e7c995",
       roads: [
         stoneRoad("castle-town-main-avenue"),
@@ -1281,18 +1620,20 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
       ],
       exits: [
         makeExit({
-          id: "to-bamboo-grove",
-          label: "サクラ竹林",
+          id: "to-sacred-tree-plaza",
+          label: "御神木の広場",
           z: 10.2,
-          mapId: "sakura-bamboo-grove",
-          confirmMessage: "竹林へ戻りますか？",
+          mapId: "sakura-sacred-tree-plaza",
+          confirmMessage: "御神木の広場へ戻りますか？",
         }),
         makeExit({
-          id: "to-castle",
+          id: "to-sakura-castle",
           label: "サクラ城",
           z: -10.2,
           mapId: "sakura-castle",
-          confirmMessage: "サクラ城へ進みますか？",
+          confirmMessage: "サクラ城へ入りますか？",
+          requiredStoryFlagId: SAKURA_TOWN_PHASE3_FLAG_IDS.castleGateOpened,
+          lockedDialogueId: "sakura-castle-front-gate-blocked",
         }),
       ],
       illustrations: [
@@ -1472,7 +1813,7 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
           position: { x: 0, z: 6.2 },
           markerPosition: [0, 1.8, 6.2],
           interactionRadius: 1.45,
-          dialogueId: "sakura-castle-town-gate",
+          dialogueId: "sakura-castle-front-gate-blocked",
         },
         {
           id: "castle-town-challenger-reception-note",
@@ -1729,8 +2070,12 @@ export const SAKURA_STAGE_DEFINITION: StageDefinition = {
           interactionRadius: 1.55,
           dialogueId: "sakura-castle-boss-door",
           battleEncounterId: "sakura-stage-boss-premium-sushi",
-          postVictoryDialogueId: "sakura-castle-boss-door-victory",
+          postStoryRequiredFlagId: SAKURA_TOWN_PHASE3_FLAG_IDS.premiumSushiAudience,
+          postVictoryDialogueId: "sakura-castle-boss-door-victory-formal",
+          postStoryDialogueId: "sakura-castle-boss-door-ready",
           stageClearDefinitionId: "sakura-stage-clear",
+          storyTrigger: { eventId: "sakura-town-premium-sushi-audience" },
+          storyVictoryFlagId: SAKURA_TOWN_PHASE3_FLAG_IDS.premiumSushiDefeated,
         },
         {
           id: "castle-rest-space-note",

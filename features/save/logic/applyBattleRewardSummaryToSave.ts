@@ -124,11 +124,33 @@ export const createBattleRewardResultFromSummary = ({
       experienceTable,
     };
   });
+  const participantInstanceIdSet = new Set(partyInstanceIds);
+  const homeFoods = saveData.ownedFoods
+    .filter((foodInstance) => !participantInstanceIdSet.has(foodInstance.instanceId))
+    .map((foodInstance) => {
+      const foodDefinition = foodDefinitionsById.get(foodInstance.foodId);
+
+      if (!foodDefinition) {
+        throw new RangeError(`Reward home food definition not found: ${foodInstance.foodId}.`);
+      }
+
+      const experienceTable = experienceTablesById.get(foodDefinition.experienceTableId);
+
+      if (!experienceTable) {
+        throw new RangeError(`Reward home experience table not found: ${foodDefinition.experienceTableId}.`);
+      }
+
+      return {
+        foodDefinition,
+        foodInstance,
+        experienceTable,
+      };
+    });
 
   return calculateBattleRewardResult({
     baseExperience: rewardSummary.partyExperience,
     participantFoods,
-    homeFoods: [],
+    homeFoods,
     evolutionRules,
   });
 };

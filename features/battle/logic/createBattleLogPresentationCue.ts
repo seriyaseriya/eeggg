@@ -35,6 +35,29 @@ export const createBattleLogPresentationCue = (entry: BattleLogEntry): BattleLog
         targetId: entry.targetId,
         value: entry.value,
       };
+    case "barrier-started":
+    case "barrier-absorbed":
+    case "cleansed":
+    case "revived":
+      return {
+        kind: "status-change",
+        targetId: entry.targetId,
+        status: "guard",
+        change: entry.type === "barrier-absorbed" ? "refreshed" : "started",
+      };
+    case "hp-drained":
+    case "regeneration-heal":
+      return {
+        kind: "heal",
+        targetId: entry.type === "hp-drained" ? entry.actorId : entry.targetId,
+        value: entry.value,
+      };
+    case "recoil-damage":
+      return {
+        kind: "damage",
+        targetId: entry.targetId,
+        value: entry.value,
+      };
     case "evasion-up-started":
       return {
         kind: "status-change",

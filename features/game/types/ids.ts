@@ -7,6 +7,7 @@ export type Brand<T, Name extends string> = T & {
 export type FoodId = Brand<string, "FoodId">;
 export type FoodInstanceId = Brand<string, "FoodInstanceId">;
 export type MoveId = Brand<string, "MoveId">;
+export type SkillId = MoveId;
 export type ModifierId = Brand<string, "ModifierId">;
 export type RecipeId = Brand<string, "RecipeId">;
 export type EvolutionRuleId = Brand<string, "EvolutionRuleId">;
@@ -21,6 +22,7 @@ export type BossId = Brand<string, "BossId">;
 export const foodId = (value: string) => value as FoodId;
 export const foodInstanceId = (value: string) => value as FoodInstanceId;
 export const moveId = (value: string) => value as MoveId;
+export const skillId = moveId;
 export const modifierId = (value: string) => value as ModifierId;
 export const recipeId = (value: string) => value as RecipeId;
 export const evolutionRuleId = (value: string) => value as EvolutionRuleId;

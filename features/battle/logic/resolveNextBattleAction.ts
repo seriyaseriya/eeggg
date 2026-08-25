@@ -7,31 +7,21 @@ import type {
   BattleState,
 } from "@/features/battle/types";
 import { applyGuardAction } from "@/features/battle/logic/applyGuardAction";
-import { applyMoveDamageResult } from "@/features/battle/logic/applyMoveDamageResult";
-import { applyMoveHealResult } from "@/features/battle/logic/applyMoveHealResult";
 import { applyMoveSpCost } from "@/features/battle/logic/applyMoveSpCost";
-import { applyMoveStatStageResult } from "@/features/battle/logic/applyMoveStatStageResult";
-import { applyMoveSupportResult } from "@/features/battle/logic/applyMoveSupportResult";
 import { applyNormalAttackResult } from "@/features/battle/logic/applyNormalAttackResult";
 import { applyBattleSurrenderResult } from "@/features/battle/logic/applyBattleSurrenderResult";
 import {
   applyBattleLogEntries,
   createGuardStartedBattleLogEntry,
   createSurrenderedBattleLogEntry,
-  createMoveEvasionUpBattleLogEntries,
-  createMoveDamageBattleLogEntries,
-  createMoveHealBattleLogEntries,
-  createMoveSpRecoveryBattleLogEntries,
-  createMoveStatStageBattleLogEntries,
   createNormalAttackBattleLogEntries,
 } from "@/features/battle/logic/battleLog";
-import { calculateMoveDamage } from "@/features/battle/logic/calculateMoveDamage";
-import { calculateMoveHeal } from "@/features/battle/logic/calculateMoveHeal";
-import { calculateMoveStatStage } from "@/features/battle/logic/calculateMoveStatStage";
-import { calculateMoveSupport } from "@/features/battle/logic/calculateMoveSupport";
 import { calculateNormalAttack } from "@/features/battle/logic/calculateNormalAttack";
-import { getMoveEffectCategory, type MoveEffectCategory } from "@/features/battle/logic/getMoveEffectCategory";
-import { getTypeEffectivenessAgainstAttributes } from "@/features/battle/logic/getTypeEffectivenessAgainstAttributes";
+import { resolveMoveEffects } from "@/features/battle/logic/resolveMoveEffects";
+import {
+  getEffectiveAttributes,
+  getReactiveStatuses,
+} from "@/features/battle/logic/battleStatuses";
 import type { FoodInstanceId } from "@/features/game/types/ids";
 
 export type ResolveNextBattleActionInput = {
@@ -40,6 +30,9 @@ export type ResolveNextBattleActionInput = {
   moveDefinitions?: readonly MoveDefinition[];
   hitRoll?: number;
   damageRoll?: number;
+  damageRolls?: readonly number[];
+  effectChanceRolls?: readonly number[];
+  randomRolls?: readonly number[];
 };
 
 export type ResolveNextBattleActionResult = {
@@ -151,30 +144,36 @@ const requireMoveDefinition = (moveDefinitions: readonly MoveDefinition[], actio
   return move;
 };
 
-const requireMoveTarget = (state: BattleState, action: BattleActionSelection): BattleCombatantState => {
+const requireMoveTargets = (
+  state: BattleState,
+  action: BattleActionSelection,
+  move: MoveDefinition,
+): BattleCombatantState[] => {
   if (action.command !== "move") {
     throw new RangeError(`Unsupported battle action command: ${action.command}.`);
   }
 
-  if (action.targetIds.length !== 1) {
-    throw new RangeError("Move actions must include exactly one target.");
+  if (action.targetIds.length < 1) {
+    throw new RangeError("Move actions must include at least one target.");
   }
-
-  return requireCombatant(state, action.targetIds[0], "Battle move target");
-};
-
-const assertSupportedMoveCategory = (category: MoveEffectCategory) => {
   if (
-    category !== "damage" &&
-    category !== "heal" &&
-    category !== "buff" &&
-    category !== "debuff" &&
-    category !== "support"
+    move.target === "singleEnemy" ||
+    move.target === "selectedEnemy" ||
+    move.target === "singleAlly" ||
+    move.target === "selectedAlly" ||
+    move.target === "self"
   ) {
-    throw new RangeError(
-      "resolveNextBattleAction currently supports only damage, heal, buff, debuff, and support moves.",
-    );
+    if (action.targetIds.length !== 1) {
+      throw new RangeError("Single-target move actions must include exactly one target.");
+    }
   }
+
+  const targets = action.targetIds.map((targetId) => requireCombatant(state, targetId, "Battle move target"));
+  const actor = requireCombatant(state, action.actorId, "Battle action actor");
+  if (move.target === "self" && targets[0]?.instanceId !== actor.instanceId) {
+    throw new RangeError("Self move actions must target the actor.");
+  }
+  return targets;
 };
 
 const assertGuardActionShape = (action: BattleActionSelection) => {
@@ -203,6 +202,9 @@ export const resolveNextBattleAction = ({
   moveDefinitions,
   hitRoll,
   damageRoll,
+  damageRolls,
+  effectChanceRolls,
+  randomRolls,
 }: ResolveNextBattleActionInput): ResolveNextBattleActionResult => {
   assertActionResolutionPhase(state);
 
@@ -219,6 +221,8 @@ export const resolveNextBattleAction = ({
     const normalAttackResult = calculateNormalAttack({
       attacker: actor,
       defender,
+      attackAttribute: getEffectiveAttributes(actor)[0] ?? "none",
+      defenderAttribute: getEffectiveAttributes(defender)[0] ?? "none",
       hitRoll: requireRoll(hitRoll, "hitRoll"),
       damageRoll: requireRoll(damageRoll, "damageRoll"),
     });
@@ -227,8 +231,41 @@ export const resolveNextBattleAction = ({
       result: normalAttackResult,
     });
 
+    let stateAfterReactive = stateAfterAttack;
+    const reactiveLogs = [];
+    if (normalAttackResult.evaded) {
+      const updatedDefender = requireCombatant(stateAfterAttack, defender.instanceId, "Evading defender");
+      for (const status of getReactiveStatuses(updatedDefender, "afterEvade")) {
+        const resolvedReactive = resolveMoveEffects({
+          state: stateAfterReactive,
+          actorId: defender.instanceId,
+          targetId: defender.instanceId,
+          targetIds: [defender.instanceId],
+          move: {
+            id: status.moveId,
+            name: "reactive",
+            system: "common",
+            attribute: "none",
+            target: "self",
+            role: "support",
+            spCost: 0,
+            accuracy: 100,
+            effects: status.effects,
+            isExclusive: false,
+            description: "",
+          } as unknown as MoveDefinition,
+          shouldRecordMoveUse: false,
+        });
+        stateAfterReactive = resolvedReactive.state;
+        reactiveLogs.push(...resolvedReactive.logEntries);
+      }
+    }
+
     return createResolvedResult(
-      applyBattleLogEntries(stateAfterAttack, createNormalAttackBattleLogEntries(normalAttackResult)),
+      applyBattleLogEntries(stateAfterReactive, [
+        ...createNormalAttackBattleLogEntries(normalAttackResult),
+        ...reactiveLogs,
+      ]),
       queue,
       nextEntry,
     );
@@ -237,104 +274,32 @@ export const resolveNextBattleAction = ({
   if (nextEntry.action.command === "move") {
     const definitions = requireMoveDefinitions(moveDefinitions);
     const move = requireMoveDefinition(definitions, nextEntry.action);
-    const category = getMoveEffectCategory(move);
-    assertSupportedMoveCategory(category);
     const stateAfterSpCost = applyMoveSpCost({
       state,
       actorId: nextEntry.action.actorId,
       moveId: nextEntry.action.moveId,
       moveDefinitions: definitions,
     });
-    const actor = requireCombatant(stateAfterSpCost, nextEntry.actorId, "Battle action actor");
-    const target = requireMoveTarget(stateAfterSpCost, nextEntry.action);
-
-    if (category === "damage") {
-      const typeEffectiveness = getTypeEffectivenessAgainstAttributes(move.attribute, target.attributes);
-      const moveDamageResult = calculateMoveDamage({
-        attacker: actor,
-        defender: target,
-        move,
-        typeEffectiveness,
-        hitRoll: requireRoll(hitRoll, "hitRoll"),
-        damageRoll: requireRoll(damageRoll, "damageRoll"),
-      });
-      const stateAfterMoveDamage = applyMoveDamageResult({
-        state: stateAfterSpCost,
-        result: moveDamageResult,
-      });
-
-      return createResolvedResult(
-        applyBattleLogEntries(stateAfterMoveDamage, createMoveDamageBattleLogEntries(moveDamageResult)),
-        queue,
-        nextEntry,
-      );
-    }
-
-    if (category === "heal") {
-      const moveHealResult = calculateMoveHeal({
-        actor,
-        target,
-        move,
-      });
-      const stateAfterMoveHeal = applyMoveHealResult({
-        state: stateAfterSpCost,
-        result: moveHealResult,
-      });
-
-      return createResolvedResult(
-        applyBattleLogEntries(stateAfterMoveHeal, createMoveHealBattleLogEntries(moveHealResult)),
-        queue,
-        nextEntry,
-      );
-    }
-
-    if (category === "support") {
-      const moveSupportResult = calculateMoveSupport({
-        actor,
-        target,
-        move,
-      });
-      const stateAfterMoveSupport = applyMoveSupportResult({
-        state: stateAfterSpCost,
-        result: moveSupportResult,
-      });
-
-      if (moveSupportResult.kind === "spRecovery") {
-        return createResolvedResult(
-          applyBattleLogEntries(
-            stateAfterMoveSupport,
-            createMoveSpRecoveryBattleLogEntries(moveSupportResult),
-          ),
-          queue,
-          nextEntry,
-        );
-      }
-
-      return createResolvedResult(
-        applyBattleLogEntries(
-          stateAfterMoveSupport,
-          createMoveEvasionUpBattleLogEntries(moveSupportResult),
-        ),
-        queue,
-        nextEntry,
-      );
-    }
-
-    const moveStatStageResult = calculateMoveStatStage({
-      actor,
-      target,
-      move,
-    });
-    const stateAfterMoveStatStage = applyMoveStatStageResult({
+    requireCombatant(stateAfterSpCost, nextEntry.actorId, "Battle action actor");
+    const targets = requireMoveTargets(stateAfterSpCost, nextEntry.action, move);
+    const selectedTarget = targets[0];
+    if (!selectedTarget) throw new RangeError("Move actions must resolve at least one target.");
+    const actedBeforeTarget = queue.slice(1).some((entry) => entry.actorId === selectedTarget.instanceId);
+    const resolvedMoveEffects = resolveMoveEffects({
       state: stateAfterSpCost,
-      result: moveStatStageResult,
+      actorId: nextEntry.actorId,
+      targetId: selectedTarget.instanceId,
+      targetIds: targets.map((target) => target.instanceId),
+      move,
+      hitRoll,
+      damageRoll,
+      damageRolls,
+      effectChanceRolls,
+      randomRolls,
+      actedBeforeTarget,
     });
-
     return createResolvedResult(
-      applyBattleLogEntries(
-        stateAfterMoveStatStage,
-        createMoveStatStageBattleLogEntries(moveStatStageResult),
-      ),
+      applyBattleLogEntries(resolvedMoveEffects.state, resolvedMoveEffects.logEntries),
       queue,
       nextEntry,
     );

@@ -5,6 +5,8 @@ import type {
   MoveDefinition,
   MoveTarget,
 } from "@/features/battle/types";
+import { normalizeMoveEffects } from "@/features/battle/logic/moveEffects";
+import { getMoveUnavailableReason } from "@/features/battle/logic/moveRuntime";
 import type { FoodInstanceId, MoveId } from "@/features/game/types/ids";
 
 const isPlayerAction = (state: BattleState, action: BattleActionSelection) =>
@@ -54,12 +56,17 @@ const getActiveEnemies = (state: BattleState, actor: BattleCombatantState) =>
 const getActiveAllies = (state: BattleState, actor: BattleCombatantState) =>
   (actor.side === "player" ? state.playerCombatants : state.enemyCombatants).filter((combatant) => !isResting(combatant));
 
+const getAllies = (state: BattleState, actor: BattleCombatantState) =>
+  actor.side === "player" ? state.playerCombatants : state.enemyCombatants;
+
 const getTargetCandidates = (
   state: BattleState,
   actor: BattleCombatantState,
   target: MoveTarget,
+  includeRestingAllies = false,
 ) => {
   switch (target) {
+    case "selectedEnemy":
     case "singleEnemy":
       return {
         targetIds: getActiveEnemies(state, actor).map((combatant) => combatant.instanceId),
@@ -72,15 +79,16 @@ const getTargetCandidates = (
         requiresExactSet: true,
         requiredCount: undefined,
       };
+    case "selectedAlly":
     case "singleAlly":
       return {
-        targetIds: getActiveAllies(state, actor).map((combatant) => combatant.instanceId),
+        targetIds: (includeRestingAllies ? getAllies(state, actor) : getActiveAllies(state, actor)).map((combatant) => combatant.instanceId),
         requiresExactSet: false,
         requiredCount: 1,
       };
     case "allAllies":
       return {
-        targetIds: getActiveAllies(state, actor).map((combatant) => combatant.instanceId),
+        targetIds: (includeRestingAllies ? getAllies(state, actor) : getActiveAllies(state, actor)).map((combatant) => combatant.instanceId),
         requiresExactSet: true,
         requiredCount: undefined,
       };
@@ -98,8 +106,9 @@ const assertTargetIdsMatch = (
   actor: BattleCombatantState,
   targetIds: readonly FoodInstanceId[],
   target: MoveTarget,
+  includeRestingAllies = false,
 ) => {
-  const candidates = getTargetCandidates(state, actor, target);
+  const candidates = getTargetCandidates(state, actor, target, includeRestingAllies);
   const candidateSet = new Set(candidates.targetIds);
 
   if (candidates.requiredCount !== undefined && targetIds.length !== candidates.requiredCount) {
@@ -194,11 +203,19 @@ export const selectPlayerBattleAction = (
     }
 
     const moveDefinition = requireMoveDefinition(moveDefinitions, action.moveId);
-    if (actor.currentSp < moveDefinition.spCost) {
+    const unavailableReason = getMoveUnavailableReason(actor, moveDefinition);
+    if (unavailableReason === "sp") {
       throw new RangeError(`Not enough SP for move: ${String(action.moveId)}.`);
     }
+    if (unavailableReason === "oncePerBattle") {
+      throw new RangeError(`Move is already used this battle: ${String(action.moveId)}.`);
+    }
+    if (unavailableReason === "cooldown") {
+      throw new RangeError(`Move is cooling down: ${String(action.moveId)}.`);
+    }
 
-    assertTargetIdsMatch(state, actor, action.targetIds, moveDefinition.target);
+    const isReviveMove = normalizeMoveEffects(moveDefinition).some((effect) => effect.type === "revive");
+    assertTargetIdsMatch(state, actor, action.targetIds, moveDefinition.target, isReviveMove);
   }
 
   if (action.command === "surrender") {

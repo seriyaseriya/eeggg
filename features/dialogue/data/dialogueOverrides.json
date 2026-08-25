@@ -1,0 +1,52 @@
+{
+  "food-town-resident-tomato": {
+    "lines": [
+      {
+        "speakerId": "tomato",
+        "text": "サクラ街道の奥はいきどまりなんだって。"
+      },
+      {
+        "speakerId": "hero-tamagou",
+        "text": "奥には何があるのかな。"
+      }
+    ]
+  },
+  "mother-intro": {
+    "speakerName": "お母さん",
+    "lines": [
+      {
+        "speakerId": "clock-madam",
+        "text": "おはよう、タマゴゥ。\nよく眠れた？"
+      },
+      {
+        "speakerId": "hero-tamagou",
+        "text": "うん！\n今日は冒険の旅立ちの日だね！"
+      },
+      {
+        "speakerId": "clock-madam",
+        "text": "もうこんなに立派になって。誇らしいわ。\nそういえば町長さんが大事なお話があるみたいよ。"
+      },
+      {
+        "speakerId": "hero-tamagou",
+        "text": "町長さんが？\nすぐに行ってみるね！"
+      },
+      {
+        "speakerId": "clock-madam",
+        "text": "ええ。気をつけて行ってらっしゃい。\nたまには顔を出してね。"
+      }
+    ]
+  },
+  "mother-repeat": {
+    "speakerName": "お母さん",
+    "lines": [
+      {
+        "speakerId": "clock-madam",
+        "text": "お帰り、タマゴゥ。\n旅は順調？"
+      },
+      {
+        "speakerId": "hero-tamagou",
+        "text": "うん！元気にやってるよ！"
+      }
+    ]
+  }
+}

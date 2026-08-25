@@ -1,0 +1,84 @@
+{
+  "mapId": "hero_home",
+  "background": {
+    "src": "/images/maps/food-town/hero-home/background.png",
+    "width": 1672,
+    "height": 941
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/food-town/hero-home/walkmask.png",
+    "width": 1672,
+    "height": 941
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 321.58106978806615,
+    "y": 724.8439930302892,
+    "facing": "right"
+  },
+  "playerScale": 1.45,
+  "playerPerspective": {
+    "enabled": false,
+    "farY": 0,
+    "nearY": 941,
+    "farScale": 0.72,
+    "nearScale": 1
+  },
+  "playerMoveSpeedMultiplier": 1.6,
+  "verticalSpeedMultiplier": 1.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "default",
+      "position": {
+        "x": 321.58106978806615,
+        "y": 724.8439930302892
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-food-town-outdoor",
+      "position": {
+        "x": 1165.3705145988722,
+        "y": 724.1361133061215
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "clock-madam",
+      "foodId": "food_croque_madame",
+      "position": {
+        "x": 1033.4478852669638,
+        "y": 535.9401476657722
+      },
+      "displayName": "お母さん",
+      "displayScale": 1.5,
+      "dialogueId": "mother-repeat",
+      "interactionRadius": 90,
+      "storyEventIds": [
+        "mother-intro"
+      ]
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "interior-exit",
+      "label": "外へ出る",
+      "bounds": {
+        "x": 1347.915524428614,
+        "y": 557.4193693396294,
+        "width": 223.57146847660715,
+        "height": 141.7000338575691
+      },
+      "destinationMapId": "food-town-outdoor",
+      "destinationSpawnId": "from-hero_home"
+    }
+  ],
+  "eventPoints": [],
+  "safeAreas": []
+}

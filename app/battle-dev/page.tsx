@@ -55,7 +55,10 @@ const createFoodInstance = ({
   stats: foodDefinition.baseStats,
   progressionStatBonuses: zeroStats(),
   inheritedStatBonuses: zeroStats(),
+  foodSystemStatBonuses: zeroStats(),
   knownMoveIds: [getFirstMoveId(foodDefinition)],
+  knownBenefitIds: [],
+  equippedSkillIds: [],
   modifierIds: [],
   miracleCookingCount: 0,
   parentInstanceIds: [],
@@ -215,6 +218,31 @@ const createDevelopmentBattleSetup = (): {
       position: { x: 0, y: 0, z: 4.8 },
     },
     stageExplorationStates: [],
+    foodTownStoryProgress: "ready-to-depart",
+    tutorialProgress: {
+      completedIds: [
+        "basic-movement",
+        "mayor-travel-preparation",
+        "menu",
+        "formation",
+        "save",
+        "first-battle",
+        "first-recipe-guidance",
+        "normal-cooking",
+        "miracle-cooking",
+        "first-level-up",
+      ],
+    },
+    presentationProgress: {
+      completedAreaIntroIds: [
+        "presentation.areaIntro.foodTown",
+        "presentation.areaIntro.sakuraRoad",
+        "presentation.areaIntro.sakuraTown",
+      ],
+      completedOpeningIds: [
+        "presentation.opening.chapter1",
+      ],
+    },
     createdAt: "2026-07-13T00:00:00.000Z",
     updatedAt: "2026-07-13T00:00:00.000Z",
   };

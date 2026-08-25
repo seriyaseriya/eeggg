@@ -1,0 +1,210 @@
+{
+  "mapId": "sakura-residential-area",
+  "background": {
+    "src": "/images/maps/sakura-town/sakura-residential-area/background.png",
+    "width": 1774,
+    "height": 887
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/sakura-town/sakura-residential-area/walkmask.png",
+    "width": 1774,
+    "height": 887
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 1173.1571173377627,
+    "y": 760.3184947794355,
+    "facing": "right"
+  },
+  "playerScale": 1,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 887,
+    "farScale": 0.65,
+    "nearScale": 1
+  },
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "sakura-residential-area-player-spawn",
+      "position": {
+        "x": 1173.1571173377627,
+        "y": 760.3184947794355
+      },
+      "facing": "right"
+    },
+    {
+      "id": "default",
+      "position": {
+        "x": 1170.1529195418573,
+        "y": 766.3270336247457
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-sakura-entrance",
+      "position": {
+        "x": 1198.6931424113566,
+        "y": 760.3331639378193
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-sakura-mayor-house",
+      "position": {
+        "x": 685,
+        "y": 545
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-sakura-conveyor-sushi-shop",
+      "position": {
+        "x": 1210,
+        "y": 595
+      },
+      "facing": "left"
+    },
+    {
+      "id": "from-sakura-sacred-tree-plaza",
+      "position": {
+        "x": 1489.485193111532,
+        "y": 641.0297283797361
+      },
+      "facing": "left"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "sakura-entrance-prince-ra",
+      "foodId": "food_ramen",
+      "position": {
+        "x": 854.8939090743711,
+        "y": 638.8217443243836
+      },
+      "displayName": "ラー王子",
+      "dialogueId": "sakura-town-prince-ra-first-meeting",
+      "interactionRadius": 120,
+      "storyEventIds": [
+        "sakura-town-prince-ra-first-meeting"
+      ],
+      "hiddenWhenStoryFlagId": "rival.princeRa.sakuraFirstMeetingCompleted"
+    },
+    {
+      "id": "vinegared-rice-neighbor",
+      "foodId": "food_vinegared_rice",
+      "position": {
+        "x": 506.21512160041846,
+        "y": 574.0702360765996
+      },
+      "displayName": "Vinegared Rice",
+      "dialogueId": "sakura-residential-vinegared-rice",
+      "interactionRadius": 96
+    },
+    {
+      "id": "tkg-neighbor",
+      "foodId": "food_tkg",
+      "position": {
+        "x": 976.3791820331751,
+        "y": 574.0555096168158
+      },
+      "displayName": "TKG",
+      "dialogueId": "sakura-residential-tkg",
+      "interactionRadius": 96
+    },
+    {
+      "id": "udon-sparring-residential",
+      "foodId": "food_udon",
+      "position": {
+        "x": 1019.459662527701,
+        "y": 707.0381239715464
+      },
+      "displayName": "Udon",
+      "dialogueId": "sakura-residential-sparring-udon",
+      "interactionRadius": 96,
+      "battleEncounterId": "sakura-residential-sparring-udon",
+      "postVictoryDialogueId": "sakura-residential-sparring-udon-victory"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy-01",
+      "foodId": "food_white_rice",
+      "displayName": "White Rice",
+      "encounterId": "sakura-shopping-white-rice",
+      "spawnPosition": {
+        "x": 103.64637109652786,
+        "y": 504.95792888579723
+      },
+      "detectRadius": 280,
+      "chaseRadius": 520,
+      "contactRadius": 46,
+      "moveSpeedPixelsPerSecond": 150
+    }
+  ],
+  "exits": [
+    {
+      "id": "exit-01",
+      "bounds": {
+        "x": 1031.570260302107,
+        "y": 830.6124206953793,
+        "width": 404.4581752753568,
+        "height": 56.38757930462066
+      },
+      "destinationMapId": "sakura-entrance",
+      "destinationSpawnId": "from-residential-area"
+    },
+    {
+      "id": "exit-02",
+      "bounds": {
+        "x": 1141.225084291845,
+        "y": 491.4982663580961,
+        "width": 153.60399202767644,
+        "height": 63.883404635999796
+      },
+      "destinationMapId": "sakura-conveyor-sushi-shop",
+      "destinationSpawnId": "sakura-conveyor-sushi-shop-player-spawn"
+    },
+    {
+      "id": "exit-03",
+      "bounds": {
+        "x": 598.9591307293648,
+        "y": 435.93435946983476,
+        "width": 180.6421159992227,
+        "height": 53.35398589054773
+      },
+      "destinationMapId": "sakura-mayor-house",
+      "destinationSpawnId": "sakura-mayor-house-player-spawn"
+    },
+    {
+      "id": "exit-04",
+      "bounds": {
+        "x": 1434.1388389017977,
+        "y": 499.008818149259,
+        "width": 182.14432949997513,
+        "height": 104.44076249751936
+      },
+      "destinationMapId": "sakura-sacred-tree-plaza",
+      "destinationSpawnId": "sakura-sacred-tree-plaza-player-spawn"
+    }
+  ],
+  "eventPoints": [
+    {
+      "id": "event-point-01",
+      "label": "Well",
+      "eventId": "residential-well-note",
+      "activation": "interact",
+      "bounds": {
+        "x": 762.6904318677955,
+        "y": 527.5347156687739,
+        "width": 291.7991534897135,
+        "height": 289.86459730875936
+      }
+    }
+  ],
+  "safeAreas": []
+}

@@ -11,21 +11,25 @@ export type FoodTownCollider = {
   maxZ: number;
 };
 
+export type FoodTownInteractionBounds = Omit<FoodTownCollider, "id">;
+
 export type FoodTownInteractionTarget = {
   id: string;
   position: FoodTownPoint;
   interactionRadius: number;
+  interactionBounds?: FoodTownInteractionBounds;
 };
 
 export const FOOD_TOWN_OUTER_RADIUS = 12;
 export const FOOD_TOWN_PLAYER_RADIUS = 0.42;
+export const FOOD_TOWN_DEBUG_COLLIDERS = false;
 
 export const FOOD_TOWN_COLLIDERS: readonly FoodTownCollider[] = [
-  { id: "mayor-house", minX: -3.2, maxX: 3.2, minZ: -10.4, maxZ: -7.2 },
-  { id: "hero-home", minX: -10.35, maxX: -5.35, minZ: 5.8, maxZ: 9.4 },
-  { id: "inn", minX: 5.45, maxX: 10.65, minZ: 5.6, maxZ: 9.3 },
-  { id: "bakery", minX: -10.25, maxX: -5.65, minZ: -3.9, maxZ: -0.8 },
-  { id: "researcher", minX: 5.85, maxX: 10.45, minZ: -4.2, maxZ: -1.1 },
+  { id: "mayor-house-building", minX: -3.25, maxX: 3.25, minZ: -8.85, maxZ: -6.1 },
+  { id: "hero-home-building", minX: -9.8, maxX: -4.9, minZ: 6.25, maxZ: 8.75 },
+  { id: "inn-building", minX: 5.0, maxX: 10.2, minZ: 6.1, maxZ: 8.8 },
+  { id: "bakery-building", minX: -10.2, maxX: -5.65, minZ: -3.5, maxZ: -1.25 },
+  { id: "researcher-building", minX: 5.85, maxX: 10.45, minZ: -3.75, maxZ: -1.5 },
   { id: "miracle-pot", minX: -1.4, maxX: 1.4, minZ: -1.4, maxZ: 1.4 },
 ] as const;
 
@@ -87,7 +91,12 @@ export const getNearestFoodTownInteractionTarget = (
   let nearestDistance = Number.POSITIVE_INFINITY;
 
   for (const target of targets) {
-    const distance = Math.hypot(point.x - target.position.x, point.z - target.position.z);
+    const distance = target.interactionBounds
+      ? Math.hypot(
+          Math.max(target.interactionBounds.minX - point.x, 0, point.x - target.interactionBounds.maxX),
+          Math.max(target.interactionBounds.minZ - point.z, 0, point.z - target.interactionBounds.maxZ),
+        )
+      : Math.hypot(point.x - target.position.x, point.z - target.position.z);
     if (distance <= target.interactionRadius && distance < nearestDistance) {
       nearestTarget = target;
       nearestDistance = distance;

@@ -11,11 +11,16 @@ export type CreateMiracleCookingInheritanceResultInput = {
   parentA?: FoodInstance;
   parentB?: FoodInstance;
   parentInstances?: readonly FoodInstance[];
-  childDefinition: Pick<FoodDefinition, "baseStats" | "levelRewards" | "maxStats">;
+  childDefinition: Pick<FoodDefinition, "levelRewards">;
   moveDefinitions: readonly { id: MoveId }[];
 };
 
-const statKeys = ["hp", "attack", "defense", "sp"] as const;
+const zeroStats = (): FoodStats => ({
+  hp: 0,
+  attack: 0,
+  defense: 0,
+  sp: 0,
+});
 
 const getLevelOneMoveIds = (
   childDefinition: Pick<FoodDefinition, "levelRewards">,
@@ -52,27 +57,6 @@ const assertKnownMoveIdsExist = (
   }
 };
 
-const calculateInheritedStatBonuses = ({
-  childDefinition,
-  parentInstances,
-}: {
-  childDefinition: Pick<FoodDefinition, "baseStats" | "maxStats">;
-  parentInstances: readonly FoodInstance[];
-}): FoodStats => {
-  const result = {} as FoodStats;
-
-  for (const stat of statKeys) {
-    const parentAverage =
-      parentInstances.reduce((sum, parent) => sum + parent.stats[stat], 0) /
-      parentInstances.length;
-    const parentInheritance = Math.floor(parentAverage / 3);
-    const maximumBonus = Math.max(0, childDefinition.maxStats[stat] - childDefinition.baseStats[stat]);
-    result[stat] = Math.min(parentInheritance, maximumBonus);
-  }
-
-  return result;
-};
-
 export const createMiracleCookingInheritanceResult = ({
   childDefinition,
   moveDefinitions,
@@ -94,10 +78,7 @@ export const createMiracleCookingInheritanceResult = ({
 
   return {
     inheritedMoveIds,
-    inheritedStatBonuses: calculateInheritedStatBonuses({
-      childDefinition,
-      parentInstances: resolvedParentInstances,
-    }),
+    inheritedStatBonuses: zeroStats(),
     miracleCookingCount:
       resolvedParentInstances.reduce(
         (sum, parent) => sum + parent.miracleCookingCount,

@@ -1,0 +1,84 @@
+{
+  "mapId": "mayor_house",
+  "background": {
+    "src": "/images/maps/food-town/mayor-house/background.png",
+    "width": 1672,
+    "height": 941
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/food-town/mayor-house/walkmask.png",
+    "width": 1672,
+    "height": 941
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 1171.042791100366,
+    "y": 603.2945543648719,
+    "facing": "right"
+  },
+  "playerScale": 1.65,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 941,
+    "farScale": 0.72,
+    "nearScale": 1
+  },
+  "playerMoveSpeedMultiplier": 1.4,
+  "verticalSpeedMultiplier": 0.85,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "default",
+      "position": {
+        "x": 1171.042791100366,
+        "y": 603.2945543648719
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-food-town-outdoor",
+      "position": {
+        "x": 1166.9745328018819,
+        "y": 558.54479939885
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "simmered-flounder",
+      "foodId": "food_simmered_flounder",
+      "position": {
+        "x": 829.31685343701,
+        "y": 504.29982030841614
+      },
+      "displayName": "町長",
+      "displayScale": 1.75,
+      "dialogueId": "mayor-repeat",
+      "interactionRadius": 90,
+      "storyEventIds": [
+        "mayor-departure"
+      ]
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "interior-exit",
+      "label": "外へ出る",
+      "bounds": {
+        "x": 1270.3145337820176,
+        "y": 464.47891482618934,
+        "width": 247.1108942106639,
+        "height": 156.50365509017234
+      },
+      "destinationMapId": "food-town-outdoor",
+      "destinationSpawnId": "from-mayor_house"
+    }
+  ],
+  "eventPoints": [],
+  "safeAreas": []
+}

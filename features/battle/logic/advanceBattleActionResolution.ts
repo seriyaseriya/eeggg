@@ -4,10 +4,12 @@ import {
   createBattleResultBattleLogEntries,
   createExpiredEvasionUpBattleLogEntries,
   createExpiredStatStageBattleLogEntries,
+  createRegenerationBattleLogEntries,
   createRestRecoveredBattleLogEntries,
 } from "@/features/battle/logic/battleLog";
 import { endBattleTurn } from "@/features/battle/logic/endBattleTurn";
 import { evaluateAndApplyBattleResult } from "@/features/battle/logic/evaluateBattleResult";
+import { normalizeMoveEffects } from "@/features/battle/logic/moveEffects";
 import { resolveNextBattleAction } from "@/features/battle/logic/resolveNextBattleAction";
 
 export type AdvanceBattleActionResolutionInput = {
@@ -16,6 +18,9 @@ export type AdvanceBattleActionResolutionInput = {
   moveDefinitions?: readonly MoveDefinition[];
   hitRoll?: number;
   damageRoll?: number;
+  damageRolls?: readonly number[];
+  effectChanceRolls?: readonly number[];
+  randomRolls?: readonly number[];
 };
 
 export type AdvanceBattleActionResolutionResult = {
@@ -31,6 +36,7 @@ export type EndBattleActionResolutionTurnInput = {
 export type CanResolveQueuedBattleActionInput = {
   state: BattleState;
   action: BattleActionSelection;
+  moveDefinitions?: readonly MoveDefinition[];
 };
 
 const getAllCombatants = (state: BattleState) => [...state.playerCombatants, ...state.enemyCombatants];
@@ -104,6 +110,7 @@ const assertQueueEntryActorMatchesAction = (entry: BattleActionQueueEntry) => {
 export const canResolveQueuedBattleAction = ({
   state,
   action,
+  moveDefinitions,
 }: CanResolveQueuedBattleActionInput): boolean => {
   assertActionResolutionPhase(state);
 
@@ -114,6 +121,11 @@ export const canResolveQueuedBattleAction = ({
 
   if (actor.rest.isResting) {
     return false;
+  }
+
+  if (action.command === "move" && moveDefinitions) {
+    const move = moveDefinitions.find((definition) => definition.id === action.moveId);
+    if (move && normalizeMoveEffects(move).some((effect) => effect.type === "revive")) return true;
   }
 
   return !findTargetCombatants(state, action).some((target) => target.rest.isResting);
@@ -131,13 +143,16 @@ export const advanceBattleActionResolution = ({
   moveDefinitions,
   hitRoll,
   damageRoll,
+  damageRolls,
+  effectChanceRolls,
+  randomRolls,
 }: AdvanceBattleActionResolutionInput): AdvanceBattleActionResolutionResult => {
   const nextEntry = queue[0];
 
   if (nextEntry) {
     assertQueueEntryActorMatchesAction(nextEntry);
 
-    if (!canResolveQueuedBattleAction({ state, action: nextEntry.action })) {
+    if (!canResolveQueuedBattleAction({ state, action: nextEntry.action, moveDefinitions })) {
       return skipQueuedBattleAction(state, queue);
     }
   }
@@ -148,6 +163,9 @@ export const advanceBattleActionResolution = ({
     moveDefinitions,
     hitRoll,
     damageRoll,
+    damageRolls,
+    effectChanceRolls,
+    randomRolls,
   });
   const stateAfterResultEvaluation = evaluateAndApplyBattleResult(resolved.state);
   const battleResultLogs = createBattleResultBattleLogEntries({
@@ -170,6 +188,7 @@ export const endBattleActionResolutionTurn = ({ state }: EndBattleActionResoluti
   const turnEndLogs = [
     ...createExpiredStatStageBattleLogEntries(state, stateAfterTurnEnd),
     ...createExpiredEvasionUpBattleLogEntries(state, stateAfterTurnEnd),
+    ...createRegenerationBattleLogEntries(state, stateAfterTurnEnd),
     ...createRestRecoveredBattleLogEntries(state, stateAfterTurnEnd),
   ];
 

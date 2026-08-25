@@ -138,6 +138,20 @@ const createTokens = ({
         valueToken(entry.value),
         text("かいふくした！"),
       ];
+    case "barrier-started":
+      return [combatantNameToken(combatantNamesById, entry.targetId), text(" barrier "), valueToken(entry.value)];
+    case "barrier-absorbed":
+      return [combatantNameToken(combatantNamesById, entry.targetId), text(" barrier absorbed "), valueToken(entry.value)];
+    case "hp-drained":
+      return [combatantNameToken(combatantNamesById, entry.actorId), text(" drained "), valueToken(entry.value)];
+    case "recoil-damage":
+      return [combatantNameToken(combatantNamesById, entry.targetId), text(" recoil "), valueToken(entry.value)];
+    case "cleansed":
+      return [combatantNameToken(combatantNamesById, entry.targetId), text(" cleansed")];
+    case "regeneration-heal":
+      return [combatantNameToken(combatantNamesById, entry.targetId), text(" regenerated "), valueToken(entry.value)];
+    case "revived":
+      return [combatantNameToken(combatantNamesById, entry.targetId), text(" revived "), valueToken(entry.value)];
     case "evasion-up-started":
       return [
         combatantNameToken(combatantNamesById, entry.targetId),

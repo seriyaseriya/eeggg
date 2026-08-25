@@ -1,0 +1,5321 @@
+{
+  "notice": "AUTO-GENERATED - DO NOT EDIT. Run npm run import:common-moves.",
+  "source": "docs/battle/moves/COMMON_MOVE_SPEC.md",
+  "parsedCount": 231,
+  "unsupportedCount": 0,
+  "ambiguousCount": 0,
+  "systems": {
+    "meat": {
+      "label": "肉",
+      "count": 20
+    },
+    "seafood": {
+      "label": "魚介",
+      "count": 24
+    },
+    "bread": {
+      "label": "パン",
+      "count": 30
+    },
+    "rice": {
+      "label": "ご飯",
+      "count": 24
+    },
+    "noodle": {
+      "label": "麺",
+      "count": 25
+    },
+    "vegetable": {
+      "label": "野菜",
+      "count": 29
+    },
+    "dairy": {
+      "label": "乳製品",
+      "count": 27
+    },
+    "egg": {
+      "label": "タマゴ",
+      "count": 28
+    },
+    "sweet": {
+      "label": "スイーツ",
+      "count": 24
+    }
+  },
+  "ranks": {
+    "D": 18,
+    "C": 46,
+    "B": 68,
+    "A": 55,
+    "S": 44
+  },
+  "unsupported": [],
+  "ambiguous": [],
+  "moves": [
+    {
+      "id": "move_common_meat_01",
+      "name": "骨付きスマッシュ",
+      "system": "meat",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.4
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.4倍 / SP3 / 命中100% / 30%で防御↓1"
+    },
+    {
+      "id": "move_common_meat_02",
+      "name": "サイの目切り",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.4
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP3 / 命中100% / 40%で防御↓1"
+    },
+    {
+      "id": "move_common_meat_03",
+      "name": "鉄板焼き",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.6
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.6倍 / SP4 / 命中100% / 追加効果なし"
+    },
+    {
+      "id": "move_common_meat_04",
+      "name": "炭火焼き",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP5 / 命中95% / 20%で攻撃↓1"
+    },
+    {
+      "id": "move_common_meat_05",
+      "name": "網焼きラッシュ",
+      "system": "meat",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP6 / 命中95% / 連続攻撃演出"
+    },
+    {
+      "id": "move_common_meat_06",
+      "name": "肉巻き",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.7
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.7倍 / SP4 / 命中100% / 使用者の防御↑1"
+    },
+    {
+      "id": "move_common_meat_07",
+      "name": "直火あぶり",
+      "system": "meat",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.3倍 / SP7 / 命中90%"
+    },
+    {
+      "id": "move_common_meat_08",
+      "name": "BBQ",
+      "system": "meat",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.0倍 / SP10 / 命中95%"
+    },
+    {
+      "id": "move_common_meat_09",
+      "name": "肉塊プレス",
+      "system": "meat",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 11,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.3
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.3倍 / SP11 / 命中90% / 20%で防御↓1"
+    },
+    {
+      "id": "move_common_meat_10",
+      "name": "ミートハンマー",
+      "system": "meat",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.5倍 / SP12 / 命中90%"
+    },
+    {
+      "id": "move_common_meat_11",
+      "name": "丸焼き",
+      "system": "meat",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 14,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.8
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.8倍 / SP14 / 命中85%"
+    },
+    {
+      "id": "move_common_meat_12",
+      "name": "弱肉強食",
+      "system": "meat",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 16,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "selfHpAtMost",
+            "ratio": 0.5
+          },
+          "whenTrue": [
+            {
+              "type": "damage",
+              "multiplier": 4.8
+            }
+          ],
+          "whenFalse": [
+            {
+              "type": "damage",
+              "multiplier": 4.2
+            }
+          ]
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.2倍 / SP16 / 命中85% / 自分のHPが半分以下なら4.8倍"
+    },
+    {
+      "id": "move_common_meat_13",
+      "name": "デミグラス砲",
+      "system": "meat",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 75,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5
+        }
+      ],
+      "isExclusive": false,
+      "description": "5.0倍 / SP22 / 命中75%"
+    },
+    {
+      "id": "move_common_meat_14",
+      "name": "肉汁シャワー",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP7 / 命中100% / 20%で攻撃↓1"
+    },
+    {
+      "id": "move_common_meat_15",
+      "name": "焼肉定食",
+      "system": "meat",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 9,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP9 / 命中95%"
+    },
+    {
+      "id": "move_common_meat_16",
+      "name": "肉弾戦",
+      "system": "meat",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 13,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP13 / 命中90%"
+    },
+    {
+      "id": "move_common_meat_17",
+      "name": "酒池肉林",
+      "system": "meat",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 21,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP21 / 命中85%"
+    },
+    {
+      "id": "move_common_meat_18",
+      "name": "燻製サウナ",
+      "system": "meat",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP7 / 防御↑1＋最大HPの1/4回復"
+    },
+    {
+      "id": "move_common_meat_19",
+      "name": "脂身バリア",
+      "system": "meat",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damageReduction",
+          "target": "self",
+          "ratio": 0.5,
+          "hitCount": 1
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 次に受けるダメージ50%軽減"
+    },
+    {
+      "id": "move_common_meat_20",
+      "name": "骨抜き",
+      "system": "meat",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "debuff",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 命中100% / 敵の攻撃↓2"
+    },
+    {
+      "id": "move_common_seafood_01",
+      "name": "一本釣り",
+      "system": "seafood",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 2,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.4
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP2 / 命中100% / 40%で攻撃↓1"
+    },
+    {
+      "id": "move_common_seafood_02",
+      "name": "投網",
+      "system": "seafood",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.4
+        },
+        {
+          "type": "evasionModifier",
+          "target": "singleEnemy",
+          "evasionChance": -30,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.4倍 / SP3 / 命中100% / 30%で回避↓"
+    },
+    {
+      "id": "move_common_seafood_03",
+      "name": "水しぶき",
+      "system": "seafood",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 2,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.3
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.3倍 / SP2 / 命中100% / 30%で攻撃↓1"
+    },
+    {
+      "id": "move_common_seafood_04",
+      "name": "激流ショット",
+      "system": "seafood",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP5 / 命中100%"
+    },
+    {
+      "id": "move_common_seafood_05",
+      "name": "三枚おろし",
+      "system": "seafood",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP6 / 命中95% / 30%で防御↓1"
+    },
+    {
+      "id": "move_common_seafood_06",
+      "name": "活け締め",
+      "system": "seafood",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "targetHpAtMost",
+            "ratio": 0.5
+          },
+          "whenTrue": [
+            {
+              "type": "damage",
+              "multiplier": 2.5
+            }
+          ],
+          "whenFalse": [
+            {
+              "type": "damage",
+              "multiplier": 2.2
+            }
+          ]
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.2倍 / SP7 / 命中95% / HP半分以下の敵には2.5倍"
+    },
+    {
+      "id": "move_common_seafood_07",
+      "name": "魚群アタック",
+      "system": "seafood",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.3倍 / SP7 / 命中90%"
+    },
+    {
+      "id": "move_common_seafood_08",
+      "name": "真珠砲",
+      "system": "seafood",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP8 / 命中90%"
+    },
+    {
+      "id": "move_common_seafood_09",
+      "name": "津波",
+      "system": "seafood",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.0倍 / SP10 / 命中95%"
+    },
+    {
+      "id": "move_common_seafood_10",
+      "name": "職人の一太刀",
+      "system": "seafood",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.5倍 / SP12 / 命中95% / 20%で防御↓1"
+    },
+    {
+      "id": "move_common_seafood_11",
+      "name": "漁船突撃",
+      "system": "seafood",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.6
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.6倍 / SP12 / 命中90%"
+    },
+    {
+      "id": "move_common_seafood_12",
+      "name": "ポセイドンハンマー",
+      "system": "seafood",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 15,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.0倍 / SP15 / 命中90%"
+    },
+    {
+      "id": "move_common_seafood_13",
+      "name": "ロブスターキャノン",
+      "system": "seafood",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 16,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.2倍 / SP16 / 命中85%"
+    },
+    {
+      "id": "move_common_seafood_14",
+      "name": "クラーケンラッシュ",
+      "system": "seafood",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 18,
+      "accuracy": 80,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.5倍 / SP18 / 命中80%"
+    },
+    {
+      "id": "move_common_seafood_15",
+      "name": "一刀両断",
+      "system": "seafood",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 23,
+      "accuracy": 75,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5
+        }
+      ],
+      "isExclusive": false,
+      "description": "5.0倍 / SP23 / 命中75%"
+    },
+    {
+      "id": "move_common_seafood_16",
+      "name": "出汁シャワー",
+      "system": "seafood",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP7 / 命中100% / 敵の攻撃↓1（30%）"
+    },
+    {
+      "id": "move_common_seafood_17",
+      "name": "高波",
+      "system": "seafood",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 9,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP9 / 命中95%"
+    },
+    {
+      "id": "move_common_seafood_18",
+      "name": "波乱万丈",
+      "system": "seafood",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "randomChoice",
+          "choices": [
+            [
+              {
+                "type": "damage",
+                "multiplier": 0.8
+              }
+            ],
+            [
+              {
+                "type": "damage",
+                "multiplier": 1.6
+              }
+            ],
+            [
+              {
+                "type": "damage",
+                "multiplier": 2.4
+              }
+            ]
+          ]
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.6倍 / SP10 / 命中90% / 威力が0.8～2.4倍で変動"
+    },
+    {
+      "id": "move_common_seafood_19",
+      "name": "大漁祭り",
+      "system": "seafood",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP12 / 命中95%"
+    },
+    {
+      "id": "move_common_seafood_20",
+      "name": "タコ足乱舞",
+      "system": "seafood",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 14,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP14 / 命中90%"
+    },
+    {
+      "id": "move_common_seafood_21",
+      "name": "海千山千",
+      "system": "seafood",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP22 / 命中85%"
+    },
+    {
+      "id": "move_common_seafood_22",
+      "name": "漁師魂",
+      "system": "seafood",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 攻撃↑1"
+    },
+    {
+      "id": "move_common_seafood_23",
+      "name": "順風満帆",
+      "system": "seafood",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP10 / 攻撃↑1・防御↑1"
+    },
+    {
+      "id": "move_common_seafood_24",
+      "name": "黒潮",
+      "system": "seafood",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "buff",
+      "spCost": 16,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP16 / 味方全体の攻撃↑1・防御↑1"
+    },
+    {
+      "id": "move_common_bread_01",
+      "name": "パンチ",
+      "system": "bread",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 2,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP2 / 命中100% / 30%で攻撃↓1"
+    },
+    {
+      "id": "move_common_bread_02",
+      "name": "ワンツーパン",
+      "system": "bread",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "multiHit",
+          "minHits": 2,
+          "damage": {
+            "type": "damage",
+            "multiplier": 1.4
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.4倍 / SP3 / 命中100% / 2連撃"
+    },
+    {
+      "id": "move_common_bread_03",
+      "name": "こねくり回す",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.4
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP3 / 命中100% / 防御↓1（40%）"
+    },
+    {
+      "id": "move_common_bread_04",
+      "name": "生地たたき",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.6
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.6倍 / SP4 / 命中100%"
+    },
+    {
+      "id": "move_common_bread_05",
+      "name": "めん棒アタック",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.7
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.7倍 / SP4 / 命中95% / 防御↓1（30%）"
+    },
+    {
+      "id": "move_common_bread_06",
+      "name": "パン投げ",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP3 / 命中100%"
+    },
+    {
+      "id": "move_common_bread_07",
+      "name": "焼きたてアタック",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.2倍 / SP6 / 命中95%"
+    },
+    {
+      "id": "move_common_bread_08",
+      "name": "パンチライン",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.4
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.4倍 / SP7 / 命中90%"
+    },
+    {
+      "id": "move_common_bread_09",
+      "name": "小麦色の一撃",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP8 / 命中90%"
+    },
+    {
+      "id": "move_common_bread_10",
+      "name": "パン切り一閃",
+      "system": "bread",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.2倍 / SP10 / 命中95%"
+    },
+    {
+      "id": "move_common_bread_11",
+      "name": "オーブン直送",
+      "system": "bread",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.5倍 / SP12 / 命中90%"
+    },
+    {
+      "id": "move_common_bread_12",
+      "name": "超強力粉",
+      "system": "bread",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 16,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.2倍 / SP16 / 命中85%"
+    },
+    {
+      "id": "move_common_bread_13",
+      "name": "粉塵爆発",
+      "system": "bread",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 23,
+      "accuracy": 75,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5
+        }
+      ],
+      "isExclusive": false,
+      "description": "5.0倍 / SP23 / 命中75%"
+    },
+    {
+      "id": "move_common_bread_14",
+      "name": "パンくずシャワー",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.1,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.1倍 / SP6 / 命中100% / 防御↓1（30%）"
+    },
+    {
+      "id": "move_common_bread_15",
+      "name": "小麦粉爆弾",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.3,
+          "target": "allEnemies"
+        },
+        {
+          "type": "accuracyModifier",
+          "target": "allEnemies",
+          "accuracyDelta": -20,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.3倍 / SP7 / 命中95% / 命中率低下効果（30%）"
+    },
+    {
+      "id": "move_common_bread_16",
+      "name": "パン祭り",
+      "system": "bread",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP12 / 命中95%"
+    },
+    {
+      "id": "move_common_bread_17",
+      "name": "パンデミック",
+      "system": "bread",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 80,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP22 / 命中80%"
+    },
+    {
+      "id": "move_common_bread_18",
+      "name": "強力粉",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP4 / 攻撃↑1"
+    },
+    {
+      "id": "move_common_bread_19",
+      "name": "発酵パワー",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 攻撃↑1・3ターン"
+    },
+    {
+      "id": "move_common_bread_20",
+      "name": "天然酵母",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "regeneration",
+          "target": "self",
+          "hpRatio": 0.125,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP7 / 3ターン、各ターン最大HPの1/8回復"
+    },
+    {
+      "id": "move_common_bread_21",
+      "name": "ふくらむ",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP4 / 防御↑1"
+    },
+    {
+      "id": "move_common_bread_22",
+      "name": "ふっくらボディ",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 防御↑2"
+    },
+    {
+      "id": "move_common_bread_23",
+      "name": "カチカチパン",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damageReduction",
+          "target": "self",
+          "ratio": 0.5,
+          "durationTurns": 1
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 1ターン被ダメージ50%減"
+    },
+    {
+      "id": "move_common_bread_24",
+      "name": "パンの耳ブレード",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "nextAccuracyBoost",
+          "target": "self",
+          "accuracy": 100,
+          "untilUsed": true
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP7 / 攻撃↑1＋次の攻撃命中100%"
+    },
+    {
+      "id": "move_common_bread_25",
+      "name": "パン食い競走",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "evasionModifier",
+          "target": "self",
+          "evasionChance": 50,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 回避率アップ"
+    },
+    {
+      "id": "move_common_bread_26",
+      "name": "モーニングサービス",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP8 / 味方全体HP1/4回復"
+    },
+    {
+      "id": "move_common_bread_27",
+      "name": "焼きたて一番",
+      "system": "bread",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "nextAttackBoost",
+          "target": "self",
+          "multiplier": 1.5,
+          "untilUsed": true
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 次の攻撃威力1.5倍"
+    },
+    {
+      "id": "move_common_bread_28",
+      "name": "パンパカパーン！",
+      "system": "bread",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "buff",
+      "spCost": 11,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP11 / 味方全体攻撃↑1"
+    },
+    {
+      "id": "move_common_bread_29",
+      "name": "パンがなければ",
+      "system": "bread",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP8 / HP半分以下なら攻撃↑2"
+    },
+    {
+      "id": "move_common_bread_30",
+      "name": "一斤入魂",
+      "system": "bread",
+      "rank": "S",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 14,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "nextAttackBoost",
+          "target": "self",
+          "multiplier": 2,
+          "untilUsed": true
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP14 / 次の攻撃威力2倍"
+    },
+    {
+      "id": "move_common_rice_01",
+      "name": "米粒ショット",
+      "system": "rice",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 2,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP2 / 命中100% / 防御↓1（30%）"
+    },
+    {
+      "id": "move_common_rice_02",
+      "name": "米粒マシンガン",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP4 / 命中95%"
+    },
+    {
+      "id": "move_common_rice_03",
+      "name": "おかわりアタック",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.7
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.7倍 / SP4 / 命中100%"
+    },
+    {
+      "id": "move_common_rice_04",
+      "name": "しゃりしゃりラッシュ",
+      "system": "rice",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.9
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.9倍 / SP5 / 命中95%"
+    },
+    {
+      "id": "move_common_rice_05",
+      "name": "米俵タックル",
+      "system": "rice",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP6 / 命中95% / 攻撃↓1（20%）"
+    },
+    {
+      "id": "move_common_rice_06",
+      "name": "銀シャリショット",
+      "system": "rice",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.2倍 / SP6 / 命中95%"
+    },
+    {
+      "id": "move_common_rice_07",
+      "name": "ひとめぼれ",
+      "system": "rice",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP8 / 命中90% / 30%で敵攻撃↓1"
+    },
+    {
+      "id": "move_common_rice_08",
+      "name": "炊飯ジャー",
+      "system": "rice",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.0倍 / SP10 / 命中95%"
+    },
+    {
+      "id": "move_common_rice_09",
+      "name": "米俵プレス",
+      "system": "rice",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.5倍 / SP12 / 命中90% / 防御↓1（20%）"
+    },
+    {
+      "id": "move_common_rice_10",
+      "name": "かき御飯",
+      "system": "rice",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 16,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.2倍 / SP16 / 命中85%"
+    },
+    {
+      "id": "move_common_rice_11",
+      "name": "銀シャリ一閃",
+      "system": "rice",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 23,
+      "accuracy": 75,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5
+        }
+      ],
+      "isExclusive": false,
+      "description": "5.0倍 / SP23 / 命中75%"
+    },
+    {
+      "id": "move_common_rice_12",
+      "name": "釜炊き音頭",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP7 / 命中100% / 使用者攻撃↑1"
+    },
+    {
+      "id": "move_common_rice_13",
+      "name": "おむすびころりん",
+      "system": "rice",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.4,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.4倍 / SP8 / 命中100%"
+    },
+    {
+      "id": "move_common_rice_14",
+      "name": "米粒乱舞",
+      "system": "rice",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 9,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP9 / 命中95%"
+    },
+    {
+      "id": "move_common_rice_15",
+      "name": "米騒動",
+      "system": "rice",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP12 / 命中90%"
+    },
+    {
+      "id": "move_common_rice_16",
+      "name": "米雪崩",
+      "system": "rice",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 18,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.3,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.3倍 / SP18 / 命中85%"
+    },
+    {
+      "id": "move_common_rice_17",
+      "name": "大豊作",
+      "system": "rice",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP22 / 命中85%"
+    },
+    {
+      "id": "move_common_rice_18",
+      "name": "炊き出し",
+      "system": "rice",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 12,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP12 / 味方全体HP1/3回復"
+    },
+    {
+      "id": "move_common_rice_19",
+      "name": "同じ釜の飯",
+      "system": "rice",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "buff",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP10 / 味方全体防御↑1"
+    },
+    {
+      "id": "move_common_rice_20",
+      "name": "米一粒の恩",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "heal",
+      "spCost": 5,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP5 / 味方1体HP1/3回復"
+    },
+    {
+      "id": "move_common_rice_21",
+      "name": "豊作祈願",
+      "system": "rice",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "buff",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP10 / 味方全体攻撃↑1"
+    },
+    {
+      "id": "move_common_rice_22",
+      "name": "米どころ",
+      "system": "rice",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "regeneration",
+          "target": "self",
+          "hpRatio": 0.1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP7 / 3ターン継続回復"
+    },
+    {
+      "id": "move_common_rice_23",
+      "name": "冷や飯",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "debuff",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP4 / 敵攻撃↓1"
+    },
+    {
+      "id": "move_common_rice_24",
+      "name": "古米",
+      "system": "rice",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "debuff",
+      "spCost": 9,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP9 / 敵攻撃↓1・防御↓1"
+    },
+    {
+      "id": "move_common_noodle_01",
+      "name": "麺ビンタ",
+      "system": "noodle",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 2,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP2 / 命中100% / 攻撃↓1（30%）"
+    },
+    {
+      "id": "move_common_noodle_02",
+      "name": "麺棒アタック",
+      "system": "noodle",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.4
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.4倍 / SP3 / 命中100%"
+    },
+    {
+      "id": "move_common_noodle_03",
+      "name": "麺投げ",
+      "system": "noodle",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP3 / 命中100%"
+    },
+    {
+      "id": "move_common_noodle_04",
+      "name": "麺しばり",
+      "system": "noodle",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.6
+        },
+        {
+          "type": "evasionModifier",
+          "target": "singleEnemy",
+          "evasionChance": -40,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.6倍 / SP4 / 命中95% / 回避率低下（40%）"
+    },
+    {
+      "id": "move_common_noodle_05",
+      "name": "麺スラッシュ",
+      "system": "noodle",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP5 / 命中95%"
+    },
+    {
+      "id": "move_common_noodle_06",
+      "name": "一本麺",
+      "system": "noodle",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP5 / 命中100%"
+    },
+    {
+      "id": "move_common_noodle_07",
+      "name": "麺つゆショット",
+      "system": "noodle",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP4 / 命中100% / 攻撃↓1（20%）"
+    },
+    {
+      "id": "move_common_noodle_08",
+      "name": "湯切りスラッシュ",
+      "system": "noodle",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.1
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.1倍 / SP6 / 命中95%"
+    },
+    {
+      "id": "move_common_noodle_09",
+      "name": "ちゅるちゅるラッシュ",
+      "system": "noodle",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.3倍 / SP7 / 命中90%"
+    },
+    {
+      "id": "move_common_noodle_10",
+      "name": "やばいクレーマーアタック",
+      "system": "noodle",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP8 / 命中85% / 50%で攻撃↓1"
+    },
+    {
+      "id": "move_common_noodle_11",
+      "name": "豪快湯切り",
+      "system": "noodle",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.0倍 / SP10 / 命中95%"
+    },
+    {
+      "id": "move_common_noodle_12",
+      "name": "天空落とし",
+      "system": "noodle",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 13,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.7
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.7倍 / SP13 / 命中90%"
+    },
+    {
+      "id": "move_common_noodle_13",
+      "name": "超極太麺",
+      "system": "noodle",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 15,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.0倍 / SP15 / 命中90%"
+    },
+    {
+      "id": "move_common_noodle_14",
+      "name": "麺圧プレス",
+      "system": "noodle",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 18,
+      "accuracy": 80,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.5倍 / SP18 / 命中80%"
+    },
+    {
+      "id": "move_common_noodle_15",
+      "name": "ｱｰｰｰｰｰｰｲ!!!!!!",
+      "system": "noodle",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 24,
+      "accuracy": 70,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5
+        }
+      ],
+      "isExclusive": false,
+      "description": "5.0倍 / SP24 / 命中70%"
+    },
+    {
+      "id": "move_common_noodle_16",
+      "name": "流し麺",
+      "system": "noodle",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP7 / 命中100%"
+    },
+    {
+      "id": "move_common_noodle_17",
+      "name": "湯切りシャワー",
+      "system": "noodle",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.4,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.4倍 / SP8 / 命中95% / 防御↓1（20%）"
+    },
+    {
+      "id": "move_common_noodle_18",
+      "name": "麺乱舞",
+      "system": "noodle",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.6,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.6倍 / SP10 / 命中95%"
+    },
+    {
+      "id": "move_common_noodle_19",
+      "name": "熱湯注意",
+      "system": "noodle",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP12 / 命中90% / 攻撃↓1（20%）"
+    },
+    {
+      "id": "move_common_noodle_20",
+      "name": "替え玉ラッシュ",
+      "system": "noodle",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 80,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP22 / 命中80%"
+    },
+    {
+      "id": "move_common_noodle_21",
+      "name": "替え玉",
+      "system": "noodle",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 0,
+      "accuracy": 100,
+      "cooldownTurns": 3,
+      "effects": [
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.25
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP0 / 自身のSPを最大SPの1/4回復 ※再使用3ターン"
+    },
+    {
+      "id": "move_common_noodle_22",
+      "name": "バリカタ",
+      "system": "noodle",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 防御↑2"
+    },
+    {
+      "id": "move_common_noodle_23",
+      "name": "無限つるつる",
+      "system": "noodle",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "evasionModifier",
+          "target": "self",
+          "evasionChance": 70,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP10 / 回避率大アップ・3ターン"
+    },
+    {
+      "id": "move_common_noodle_24",
+      "name": "湯切りの達人",
+      "system": "noodle",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "accuracyModifier",
+          "target": "self",
+          "accuracyDelta": 20,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 攻撃↑1＋命中率上昇"
+    },
+    {
+      "id": "move_common_noodle_25",
+      "name": "長いものには巻かれろ",
+      "system": "noodle",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "support",
+      "spCost": 12,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "copyBuffs",
+          "target": "singleEnemy",
+          "stats": [
+            "attack",
+            "defense"
+          ]
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP12 / 敵の能力上昇をコピー"
+    },
+    {
+      "id": "move_common_vegetable_01",
+      "name": "根っこパンチ",
+      "system": "vegetable",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 2,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP2 / 命中100% / 防御↓1（30%）"
+    },
+    {
+      "id": "move_common_vegetable_02",
+      "name": "青汁ショット",
+      "system": "vegetable",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.4
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.4倍 / SP3 / 命中100% / 攻撃↓1（30%）"
+    },
+    {
+      "id": "move_common_vegetable_03",
+      "name": "野菜スティック",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP3 / 命中100%"
+    },
+    {
+      "id": "move_common_vegetable_04",
+      "name": "千切り",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.7
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.7倍 / SP4 / 命中100% / 防御↓1（20%）"
+    },
+    {
+      "id": "move_common_vegetable_05",
+      "name": "みじん切り",
+      "system": "vegetable",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.9
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.9倍 / SP5 / 命中95% / 防御↓1（30%）"
+    },
+    {
+      "id": "move_common_vegetable_06",
+      "name": "ベジタブルアタック",
+      "system": "vegetable",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP5 / 命中100%"
+    },
+    {
+      "id": "move_common_vegetable_07",
+      "name": "泥つきタックル",
+      "system": "vegetable",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.2倍 / SP6 / 命中90% / 攻撃↓1（30%）"
+    },
+    {
+      "id": "move_common_vegetable_08",
+      "name": "菜っ葉ビンタ",
+      "system": "vegetable",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP8 / 命中90%"
+    },
+    {
+      "id": "move_common_vegetable_09",
+      "name": "ガーリック砲",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.0倍 / SP10 / 命中95% / 防御↓1（20%）"
+    },
+    {
+      "id": "move_common_vegetable_10",
+      "name": "収穫祭",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.5倍 / SP12 / 命中90%"
+    },
+    {
+      "id": "move_common_vegetable_11",
+      "name": "大地の恵み",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 14,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.8
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.8倍 / SP14 / 命中90% / 使用者HP1/4回復"
+    },
+    {
+      "id": "move_common_vegetable_12",
+      "name": "産地直送",
+      "system": "vegetable",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 17,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.3倍 / SP17 / 命中85%"
+    },
+    {
+      "id": "move_common_vegetable_13",
+      "name": "野菜盛り",
+      "system": "vegetable",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 23,
+      "accuracy": 75,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5
+        }
+      ],
+      "isExclusive": false,
+      "description": "5.0倍 / SP23 / 命中75%"
+    },
+    {
+      "id": "move_common_vegetable_14",
+      "name": "種まき",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.0倍 / SP6 / 命中100% / 敵防御↓1（20%）"
+    },
+    {
+      "id": "move_common_vegetable_15",
+      "name": "野菜炒め",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP7 / 命中100%"
+    },
+    {
+      "id": "move_common_vegetable_16",
+      "name": "葉っぱ乱舞",
+      "system": "vegetable",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 9,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP9 / 命中95%"
+    },
+    {
+      "id": "move_common_vegetable_17",
+      "name": "豊作",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP12 / 命中95% / 使用者HP1/4回復"
+    },
+    {
+      "id": "move_common_vegetable_18",
+      "name": "畑荒らし",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 14,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP14 / 命中90% / 敵防御↓1（20%）"
+    },
+    {
+      "id": "move_common_vegetable_19",
+      "name": "ベジタブルシャワー",
+      "system": "vegetable",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 17,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.2倍 / SP17 / 命中90%"
+    },
+    {
+      "id": "move_common_vegetable_20",
+      "name": "大収穫",
+      "system": "vegetable",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP22 / 命中85%"
+    },
+    {
+      "id": "move_common_vegetable_21",
+      "name": "光合成",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 5,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP5 / HP1/3回復"
+    },
+    {
+      "id": "move_common_vegetable_22",
+      "name": "食物繊維",
+      "system": "vegetable",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 防御↑2"
+    },
+    {
+      "id": "move_common_vegetable_23",
+      "name": "ビタミン補給",
+      "system": "vegetable",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        },
+        {
+          "type": "cleanse",
+          "mode": "one"
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP7 / HP1/4回復＋弱体効果1つ解除"
+    },
+    {
+      "id": "move_common_vegetable_24",
+      "name": "無農薬の祈り",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "support",
+      "spCost": 11,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "cleanse",
+          "mode": "one"
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP11 / 味方全体の弱体効果解除"
+    },
+    {
+      "id": "move_common_vegetable_25",
+      "name": "産地偽装",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "changeAttribute",
+          "target": "self",
+          "selection": "runtimeChoice",
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP8 / 3ターン、自身の属性を任意変更"
+    },
+    {
+      "id": "move_common_vegetable_26",
+      "name": "ヴィーガンマシンガン",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP10 / 攻撃↑2・防御↓1"
+    },
+    {
+      "id": "move_common_vegetable_27",
+      "name": "緑黄色砲",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 9,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "nextAttackBoost",
+          "target": "self",
+          "multiplier": 1.75,
+          "untilUsed": true
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP9 / 次の攻撃威力1.75倍"
+    },
+    {
+      "id": "move_common_vegetable_28",
+      "name": "地産地消",
+      "system": "vegetable",
+      "rank": "S",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 14,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.25
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP14 / HP1/2＋SP1/4回復"
+    },
+    {
+      "id": "move_common_vegetable_29",
+      "name": "野菜は美味しいから食べるんだよ",
+      "system": "vegetable",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 16,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP16 / 味方全体攻撃↑1・防御↑1＋HP1/4回復"
+    },
+    {
+      "id": "move_common_dairy_01",
+      "name": "ミルクショット",
+      "system": "dairy",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 2,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP2 / 命中100% / 攻撃↓1（30%）"
+    },
+    {
+      "id": "move_common_dairy_02",
+      "name": "ミルクスプラッシュ",
+      "system": "dairy",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.4
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.4倍 / SP3 / 命中100%"
+    },
+    {
+      "id": "move_common_dairy_03",
+      "name": "牛乳ビンタ",
+      "system": "dairy",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP3 / 命中100% / 防御↓1（20%）"
+    },
+    {
+      "id": "move_common_dairy_04",
+      "name": "チーズカッター",
+      "system": "dairy",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.7
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.7倍 / SP4 / 命中100%"
+    },
+    {
+      "id": "move_common_dairy_05",
+      "name": "バターナイフ",
+      "system": "dairy",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP4 / 命中95%"
+    },
+    {
+      "id": "move_common_dairy_06",
+      "name": "クリームパンチ",
+      "system": "dairy",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.9
+        },
+        {
+          "type": "drain",
+          "ratio": 0.1,
+          "trigger": "afterDamage"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.9倍 / SP5 / 命中100% / HPを与ダメージの10%回復"
+    },
+    {
+      "id": "move_common_dairy_07",
+      "name": "乳酸菌アタック",
+      "system": "dairy",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP5 / 命中95% / 攻撃↓1（30%）"
+    },
+    {
+      "id": "move_common_dairy_08",
+      "name": "カルシウムパンチ",
+      "system": "dairy",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.1
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.1倍 / SP6 / 命中95% / 使用者防御↑1（30%）"
+    },
+    {
+      "id": "move_common_dairy_09",
+      "name": "ミルクキャノン",
+      "system": "dairy",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.3倍 / SP7 / 命中95%"
+    },
+    {
+      "id": "move_common_dairy_10",
+      "name": "チーズ投げ",
+      "system": "dairy",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP8 / 命中90%"
+    },
+    {
+      "id": "move_common_dairy_11",
+      "name": "牛乳瓶バズーカ",
+      "system": "dairy",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.0倍 / SP10 / 命中95%"
+    },
+    {
+      "id": "move_common_dairy_12",
+      "name": "チーズプレス",
+      "system": "dairy",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.5倍 / SP12 / 命中90% / 防御↓1（20%）"
+    },
+    {
+      "id": "move_common_dairy_13",
+      "name": "濃厚ミルク砲",
+      "system": "dairy",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 15,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.0倍 / SP15 / 命中90%"
+    },
+    {
+      "id": "move_common_dairy_14",
+      "name": "カルシウムクラッシャー",
+      "system": "dairy",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 18,
+      "accuracy": 80,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.5倍 / SP18 / 命中80%"
+    },
+    {
+      "id": "move_common_dairy_15",
+      "name": "乳牛突撃",
+      "system": "dairy",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 23,
+      "accuracy": 75,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5
+        }
+      ],
+      "isExclusive": false,
+      "description": "5.0倍 / SP23 / 命中75%"
+    },
+    {
+      "id": "move_common_dairy_16",
+      "name": "ミルクシャワー",
+      "system": "dairy",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "singleAlly",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.125
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP7 / 命中100% / 味方HPを1/8回復"
+    },
+    {
+      "id": "move_common_dairy_17",
+      "name": "チーズフォンデュ",
+      "system": "dairy",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP10 / 命中95%"
+    },
+    {
+      "id": "move_common_dairy_18",
+      "name": "バタースコール",
+      "system": "dairy",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP12 / 命中90%"
+    },
+    {
+      "id": "move_common_dairy_19",
+      "name": "乳酸菌祭り",
+      "system": "dairy",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 14,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP14 / 命中90% / 使用者HP1/4回復"
+    },
+    {
+      "id": "move_common_dairy_20",
+      "name": "無限生クリーム",
+      "system": "dairy",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 18,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.2倍 / SP18 / 命中85%"
+    },
+    {
+      "id": "move_common_dairy_21",
+      "name": "ミルクフェスティバル",
+      "system": "dairy",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP22 / 命中85%"
+    },
+    {
+      "id": "move_common_dairy_22",
+      "name": "中身、骨太",
+      "system": "dairy",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 9,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP9 / 防御↑2"
+    },
+    {
+      "id": "move_common_dairy_23",
+      "name": "カルシウム補給",
+      "system": "dairy",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP4 / 防御↑1"
+    },
+    {
+      "id": "move_common_dairy_24",
+      "name": "乳酸菌パワー",
+      "system": "dairy",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "cleanse",
+          "mode": "one"
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP7 / HP1/3回復＋弱体1つ解除"
+    },
+    {
+      "id": "move_common_dairy_25",
+      "name": "低脂肪パワー",
+      "system": "dairy",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "evasionModifier",
+          "target": "self",
+          "evasionChance": 50,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 回避率アップ"
+    },
+    {
+      "id": "move_common_dairy_26",
+      "name": "搾りたて",
+      "system": "dairy",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP8 / HP1/2回復"
+    },
+    {
+      "id": "move_common_dairy_27",
+      "name": "ホッとミルク",
+      "system": "dairy",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.25
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP10 / HP1/3＋SP1/4回復"
+    },
+    {
+      "id": "move_common_egg_01",
+      "name": "たまご投げ",
+      "system": "egg",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 2,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP2 / 命中100% / 防御↓1（30%）"
+    },
+    {
+      "id": "move_common_egg_02",
+      "name": "エッグショット",
+      "system": "egg",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.4
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.4倍 / SP3 / 命中100%"
+    },
+    {
+      "id": "move_common_egg_03",
+      "name": "黄身ショット",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP3 / 命中100% / 攻撃↓1（20%）"
+    },
+    {
+      "id": "move_common_egg_04",
+      "name": "白身スプラッシュ",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.6
+        },
+        {
+          "type": "evasionModifier",
+          "target": "singleEnemy",
+          "evasionChance": -30,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.6倍 / SP4 / 命中100% / 回避率低下（30%）"
+    },
+    {
+      "id": "move_common_egg_05",
+      "name": "karaza",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP4 / 命中95% / 防御↓1（30%）"
+    },
+    {
+      "id": "move_common_egg_06",
+      "name": "たまごビンタ",
+      "system": "egg",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.9
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.9倍 / SP5 / 命中100%"
+    },
+    {
+      "id": "move_common_egg_07",
+      "name": "エッグボム",
+      "system": "egg",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP5 / 命中95%"
+    },
+    {
+      "id": "move_common_egg_08",
+      "name": "殻スラッシュ",
+      "system": "egg",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.1
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.1倍 / SP6 / 命中95% / 防御↓1（20%）"
+    },
+    {
+      "id": "move_common_egg_09",
+      "name": "黄身キャノン",
+      "system": "egg",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.3倍 / SP7 / 命中95%"
+    },
+    {
+      "id": "move_common_egg_10",
+      "name": "白身ビーム",
+      "system": "egg",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP8 / 命中90%"
+    },
+    {
+      "id": "move_common_egg_11",
+      "name": "エッグバズーカ",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.0倍 / SP10 / 命中95%"
+    },
+    {
+      "id": "move_common_egg_12",
+      "name": "黄身爆弾",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.5倍 / SP12 / 命中90%"
+    },
+    {
+      "id": "move_common_egg_13",
+      "name": "殻ごとプレス",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 15,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.0倍 / SP15 / 命中90%"
+    },
+    {
+      "id": "move_common_egg_14",
+      "name": "エッグクラッシャー",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 18,
+      "accuracy": 80,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "4.5倍 / SP18 / 命中80%"
+    },
+    {
+      "id": "move_common_egg_15",
+      "name": "完全栄養砲",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 23,
+      "accuracy": 75,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5
+        }
+      ],
+      "isExclusive": false,
+      "description": "5.0倍 / SP23 / 命中75%"
+    },
+    {
+      "id": "move_common_egg_16",
+      "name": "たまご乱舞",
+      "system": "egg",
+      "rank": "B",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.4,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.4倍 / SP8 / 命中100%"
+    },
+    {
+      "id": "move_common_egg_17",
+      "name": "黄身の大洪水",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP12 / 命中95% / 攻撃↓1（20%）"
+    },
+    {
+      "id": "move_common_egg_18",
+      "name": "白身の大波",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP12 / 命中95% / 防御↓1（20%）"
+    },
+    {
+      "id": "move_common_egg_19",
+      "name": "たまご祭り",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 14,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP14 / 命中90%"
+    },
+    {
+      "id": "move_common_egg_20",
+      "name": "産卵ラッシュ",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 17,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.2倍 / SP17 / 命中90%"
+    },
+    {
+      "id": "move_common_egg_21",
+      "name": "味たま天国",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 19,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.3,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.3倍 / SP19 / 命中85% / 使用者HP1/4回復"
+    },
+    {
+      "id": "move_common_egg_22",
+      "name": "エッグストーム",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 80,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP22 / 命中80%"
+    },
+    {
+      "id": "move_common_egg_23",
+      "name": "孵化",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP10 / HP1/2回復＋攻撃↑1"
+    },
+    {
+      "id": "move_common_egg_24",
+      "name": "半熟",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP4 / 攻撃↑1"
+    },
+    {
+      "id": "move_common_egg_25",
+      "name": "固ゆで",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP4 / 防御↑1"
+    },
+    {
+      "id": "move_common_egg_26",
+      "name": "産みたてホヤホヤ",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.6666666666666666
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP10 / HP2/3回復"
+    },
+    {
+      "id": "move_common_egg_27",
+      "name": "卵が先か鶏が先か",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "randomChoice",
+          "target": "self",
+          "choices": [
+            [
+              {
+                "type": "statStage",
+                "stat": "attack",
+                "stages": 2,
+                "durationTurns": 3
+              }
+            ],
+            [
+              {
+                "type": "statStage",
+                "stat": "defense",
+                "stages": 2,
+                "durationTurns": 3
+              }
+            ]
+          ]
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP7 / 攻撃または防御がランダムで↑2"
+    },
+    {
+      "id": "move_common_egg_28",
+      "name": "金のたまご",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 18,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP18 / HP全回復"
+    },
+    {
+      "id": "move_common_sweet_01",
+      "name": "糖分補給",
+      "system": "sweet",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP3 / HP1/4回復"
+    },
+    {
+      "id": "move_common_sweet_02",
+      "name": "甘いひととき",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 5,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP5 / HP1/3回復"
+    },
+    {
+      "id": "move_common_sweet_03",
+      "name": "3時のおやつ",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 5,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "flat",
+          "amount": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP5 / HP1/3回復＋SP少量回復"
+    },
+    {
+      "id": "move_common_sweet_04",
+      "name": "至福のモグモグ",
+      "system": "sweet",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP8 / HP1/2回復"
+    },
+    {
+      "id": "move_common_sweet_05",
+      "name": "ご褒美タイム",
+      "system": "sweet",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 11,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.6666666666666666
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP11 / HP2/3回復"
+    },
+    {
+      "id": "move_common_sweet_06",
+      "name": "ひとくちどうぞ",
+      "system": "sweet",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "heal",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        },
+        {
+          "type": "cleanse",
+          "mode": "one"
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP4 / 味方1体HP1/4回復＋弱体1つ解除"
+    },
+    {
+      "id": "move_common_sweet_07",
+      "name": "おすそわけ",
+      "system": "sweet",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "heal",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP8 / 味方1体HP1/2回復"
+    },
+    {
+      "id": "move_common_sweet_08",
+      "name": "食後のデザート",
+      "system": "sweet",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "heal",
+      "spCost": 18,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP18 / 味方1体HP全回復"
+    },
+    {
+      "id": "move_common_sweet_09",
+      "name": "スイーツパーティー",
+      "system": "sweet",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 13,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP13 / 味方全体HP1/3回復"
+    },
+    {
+      "id": "move_common_sweet_10",
+      "name": "デザートビュッフェ",
+      "system": "sweet",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 19,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP19 / 味方全体HP1/2回復"
+    },
+    {
+      "id": "move_common_sweet_11",
+      "name": "ティータイム",
+      "system": "sweet",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 14,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "flat",
+          "amount": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP14 / 味方全体HP1/4＋SP少量回復"
+    },
+    {
+      "id": "move_common_sweet_12",
+      "name": "別腹",
+      "system": "sweet",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 15,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "target": "self",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "cleanse",
+          "mode": "all"
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP15 / 自身HP全回復＋弱体解除"
+    },
+    {
+      "id": "move_common_sweet_13",
+      "name": "甘い誘惑",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "debuff",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP4 / 命中100% / 敵攻撃↓1"
+    },
+    {
+      "id": "move_common_sweet_14",
+      "name": "糖分ブースト",
+      "system": "sweet",
+      "rank": "B",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 6,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP6 / 攻撃↑2"
+    },
+    {
+      "id": "move_common_sweet_15",
+      "name": "ご褒美効果",
+      "system": "sweet",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP10 / 攻撃↑1・防御↑1"
+    },
+    {
+      "id": "move_common_sweet_16",
+      "name": "ほっぺが落ちる",
+      "system": "sweet",
+      "rank": "S",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 14,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.6666666666666666
+          }
+        },
+        {
+          "type": "cleanse",
+          "mode": "all"
+        }
+      ],
+      "isExclusive": false,
+      "description": "SP14 / HP2/3回復＋弱体効果すべて解除"
+    },
+    {
+      "id": "move_common_sweet_17",
+      "name": "シュガーショット",
+      "system": "sweet",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 2,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.2倍 / SP2 / 命中100% / 攻撃↓1（30%）"
+    },
+    {
+      "id": "move_common_sweet_18",
+      "name": "キャンディボム",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 3,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.5倍 / SP3 / 命中100% / 防御↓1（20%）"
+    },
+    {
+      "id": "move_common_sweet_19",
+      "name": "クリムパンチ",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.6
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.125
+          }
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.6倍 / SP4 / 命中100% / 使用者HP1/8回復"
+    },
+    {
+      "id": "move_common_sweet_20",
+      "name": "シロップショット",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 4,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8
+        },
+        {
+          "type": "evasionModifier",
+          "target": "singleEnemy",
+          "evasionChance": -30,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": false,
+      "description": "1.8倍 / SP4 / 命中95% / 回避率低下（30%）"
+    },
+    {
+      "id": "move_common_sweet_21",
+      "name": "キャラメルキャノン",
+      "system": "sweet",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 5,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.0倍 / SP5 / 命中95%"
+    },
+    {
+      "id": "move_common_sweet_22",
+      "name": "シュガー連打",
+      "system": "sweet",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 6,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.2倍 / SP6 / 命中90%"
+    },
+    {
+      "id": "move_common_sweet_23",
+      "name": "糖分アタック",
+      "system": "sweet",
+      "rank": "B",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        }
+      ],
+      "isExclusive": false,
+      "description": "2.5倍 / SP8 / 命中90%"
+    },
+    {
+      "id": "move_common_sweet_24",
+      "name": "虫歯注意！",
+      "system": "sweet",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 85,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": false,
+      "description": "3.5倍 / SP12 / 命中85% / 防御↓1（30%）"
+    }
+  ]
+}

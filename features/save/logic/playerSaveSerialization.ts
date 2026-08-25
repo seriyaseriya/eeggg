@@ -1,5 +1,7 @@
 import type { FoodInstance, FoodStats } from "@/features/food/types";
-import type { PlayerSaveData, RecipeMapProgress, SavedStageExplorationState, SavedWorldLocation, StoryProgress } from "@/features/save/types";
+import { createInitialAdventureDiaryProgress } from "@/features/adventure-diary/logic/adventureDiary";
+import { normalizeModifierIds } from "@/features/food/logic/modifier";
+import type { PlayerSaveData, PresentationProgress, RecipeMapProgress, SavedFoodTownStoryProgress, SavedStageExplorationState, SavedWorldLocation, StoryProgress, TutorialProgress } from "@/features/save/types";
 import { createInitialRecipeMapProgress } from "@/features/save/logic/recipeMapProgress";
 
 export const SUPPORTED_PLAYER_SAVE_VERSION = 2;
@@ -8,6 +10,33 @@ type JsonRecord = Record<string, unknown>;
 
 const isoUtcDateTimePattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const statKeys = ["hp", "attack", "defense", "sp"] as const;
+const tutorialIds = [
+  "basic-movement",
+  "mayor-travel-preparation",
+  "menu",
+  "formation",
+  "save",
+  "first-battle",
+  "first-recipe-guidance",
+  "normal-cooking",
+  "miracle-cooking",
+  "first-level-up",
+] as const;
+const areaIntroPresentationIds = [
+  "presentation.areaIntro.foodTown",
+  "presentation.areaIntro.sakuraRoad",
+  "presentation.areaIntro.sakuraTown",
+] as const;
+const openingPresentationIds = [
+  "presentation.opening.chapter1",
+] as const;
+
+const zeroFoodStats = (): FoodStats => ({
+  hp: 0,
+  attack: 0,
+  defense: 0,
+  sp: 0,
+});
 
 function isRecord(value: unknown): value is JsonRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -85,6 +114,63 @@ function assertRecipeMapProgress(value: unknown, path: string): asserts value is
   assertStringArray(value.unlockedLocationIds, `${path}.unlockedLocationIds`);
 }
 
+const foodTownStoryProgressValues = ["talk-to-mother", "talk-to-mayor", "ready-to-depart"] as const;
+
+function assertSavedFoodTownStoryProgress(value: unknown, path: string): asserts value is SavedFoodTownStoryProgress {
+  assertString(value, path);
+  if (!(foodTownStoryProgressValues as readonly string[]).includes(value)) {
+    throw new RangeError(`${path} must be a known Food Town story progress.`);
+  }
+}
+
+function assertTutorialProgress(value: unknown, path: string): asserts value is TutorialProgress {
+  assertRecord(value, path);
+  assertStringArray(value.completedIds, `${path}.completedIds`);
+
+  for (const tutorialId of value.completedIds) {
+    if (!(tutorialIds as readonly string[]).includes(tutorialId)) {
+      throw new RangeError(`${path}.completedIds contains unknown tutorial id: ${tutorialId}.`);
+    }
+  }
+}
+
+const createCompletedTutorialProgress = (): TutorialProgress => ({
+  completedIds: [...tutorialIds],
+});
+
+function assertPresentationProgress(value: unknown, path: string): asserts value is PresentationProgress {
+  assertRecord(value, path);
+  assertStringArray(value.completedAreaIntroIds, `${path}.completedAreaIntroIds`);
+  assertStringArray(value.completedOpeningIds, `${path}.completedOpeningIds`);
+
+  for (const areaIntroId of value.completedAreaIntroIds) {
+    if (!(areaIntroPresentationIds as readonly string[]).includes(areaIntroId)) {
+      throw new RangeError(`${path}.completedAreaIntroIds contains unknown area intro id: ${areaIntroId}.`);
+    }
+  }
+  for (const openingId of value.completedOpeningIds) {
+    if (!(openingPresentationIds as readonly string[]).includes(openingId)) {
+      throw new RangeError(`${path}.completedOpeningIds contains unknown opening id: ${openingId}.`);
+    }
+  }
+}
+
+const createCompletedPresentationProgress = (): PresentationProgress => ({
+  completedAreaIntroIds: [...areaIntroPresentationIds],
+  completedOpeningIds: [...openingPresentationIds],
+});
+
+const addBackwardCompatiblePresentationProgressDefaults = (value: unknown): unknown => {
+  if (!isRecord(value)) return value;
+  return {
+    ...value,
+    completedOpeningIds:
+      value.completedOpeningIds === undefined
+        ? [...openingPresentationIds]
+        : value.completedOpeningIds,
+  };
+};
+
 function assertSavedWorldLocation(value: unknown, path: string): asserts value is SavedWorldLocation {
   assertRecord(value, path);
   assertString(value.destination, `${path}.destination`);
@@ -133,6 +219,51 @@ const createInitialWorldLocation = (): SavedWorldLocation => ({
   position: { x: 0, y: 0, z: 4.8 },
 });
 
+const addBackwardCompatibleFoodInstanceDefaults = (foodInstance: unknown): unknown => {
+  if (!isRecord(foodInstance)) return foodInstance;
+
+  return {
+    ...foodInstance,
+    progressionStatBonuses:
+      foodInstance.progressionStatBonuses === undefined
+        ? zeroFoodStats()
+        : foodInstance.progressionStatBonuses,
+    inheritedStatBonuses:
+      foodInstance.inheritedStatBonuses === undefined
+        ? zeroFoodStats()
+        : foodInstance.inheritedStatBonuses,
+    foodSystemStatBonuses:
+      foodInstance.foodSystemStatBonuses === undefined
+        ? zeroFoodStats()
+        : foodInstance.foodSystemStatBonuses,
+    modifierIds: normalizeModifierIds(
+      Array.isArray(foodInstance.modifierIds)
+        ? foodInstance.modifierIds
+        : [],
+    ),
+    miracleCookingCount:
+      foodInstance.miracleCookingCount === undefined
+        ? 0
+        : foodInstance.miracleCookingCount,
+    parentInstanceIds:
+      foodInstance.parentInstanceIds === undefined
+        ? []
+        : foodInstance.parentInstanceIds,
+    knownBenefitIds:
+      foodInstance.knownBenefitIds === undefined
+        ? []
+        : foodInstance.knownBenefitIds,
+    equippedSkillIds:
+      foodInstance.equippedSkillIds === undefined
+        ? []
+        : foodInstance.equippedSkillIds,
+    nickname:
+      typeof foodInstance.nickname === "string"
+        ? foodInstance.nickname
+        : undefined,
+  };
+};
+
 const addBackwardCompatibleSaveDefaults = (value: unknown): unknown => {
   if (!isRecord(value)) return value;
 
@@ -158,6 +289,26 @@ const addBackwardCompatibleSaveDefaults = (value: unknown): unknown => {
       value.stageExplorationStates === undefined
         ? []
         : value.stageExplorationStates,
+    foodTownStoryProgress:
+      value.foodTownStoryProgress === undefined
+        ? "ready-to-depart"
+        : value.foodTownStoryProgress,
+    tutorialProgress:
+      value.tutorialProgress === undefined
+        ? createCompletedTutorialProgress()
+        : value.tutorialProgress,
+    presentationProgress:
+      value.presentationProgress === undefined
+        ? createCompletedPresentationProgress()
+        : addBackwardCompatiblePresentationProgressDefaults(value.presentationProgress),
+    adventureDiaryProgress:
+      value.adventureDiaryProgress === undefined
+        ? createInitialAdventureDiaryProgress()
+        : value.adventureDiaryProgress,
+    ownedFoods:
+      Array.isArray(value.ownedFoods)
+        ? value.ownedFoods.map(addBackwardCompatibleFoodInstanceDefaults)
+        : value.ownedFoods,
   };
 };
 
@@ -165,12 +316,16 @@ function assertFoodInstance(value: unknown, path: string): asserts value is Food
   assertRecord(value, path);
   assertString(value.instanceId, `${path}.instanceId`);
   assertString(value.foodId, `${path}.foodId`);
+  if (value.nickname !== undefined) assertString(value.nickname, `${path}.nickname`);
   assertNumber(value.level, `${path}.level`);
   assertNumber(value.experience, `${path}.experience`);
   assertFoodStats(value.stats, `${path}.stats`);
   assertFoodStats(value.progressionStatBonuses, `${path}.progressionStatBonuses`);
   assertFoodStats(value.inheritedStatBonuses, `${path}.inheritedStatBonuses`);
+  assertFoodStats(value.foodSystemStatBonuses, `${path}.foodSystemStatBonuses`);
   assertStringArray(value.knownMoveIds, `${path}.knownMoveIds`);
+  assertStringArray(value.knownBenefitIds, `${path}.knownBenefitIds`);
+  assertStringArray(value.equippedSkillIds, `${path}.equippedSkillIds`);
   assertStringArray(value.modifierIds, `${path}.modifierIds`);
   assertNumber(value.miracleCookingCount, `${path}.miracleCookingCount`);
   assertStringArray(value.parentInstanceIds, `${path}.parentInstanceIds`);
@@ -214,6 +369,9 @@ function assertPlayerSaveData(value: unknown): asserts value is PlayerSaveData {
   assertRecipeMapProgress(value.recipeMapProgress, "saveData.recipeMapProgress");
   assertSavedWorldLocation(value.currentWorldLocation, "saveData.currentWorldLocation");
   assertSavedStageExplorationStates(value.stageExplorationStates, "saveData.stageExplorationStates");
+  assertSavedFoodTownStoryProgress(value.foodTownStoryProgress, "saveData.foodTownStoryProgress");
+  assertTutorialProgress(value.tutorialProgress, "saveData.tutorialProgress");
+  assertPresentationProgress(value.presentationProgress, "saveData.presentationProgress");
   assertIsoUtcTimestamp(value.createdAt, "saveData.createdAt");
   assertIsoUtcTimestamp(value.updatedAt, "saveData.updatedAt");
 

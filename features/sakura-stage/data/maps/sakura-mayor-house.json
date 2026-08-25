@@ -1,0 +1,85 @@
+{
+  "mapId": "sakura-mayor-house",
+  "background": {
+    "src": "/images/maps/sakura-town/sakura-mayor-house/Background.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/sakura-town/sakura-mayor-house/WalkMask.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "foreground": null,
+  "dialogueOverrides": {
+    "sakura-town-mayor-request": {
+      "speakerName": "サクラ町長",
+      "lines": [
+        "よく来てくれたね、タマゴゥ。",
+        "サクラの町の御神木が、近ごろ元気を失っている。",
+        "町のみんなも心配していてね。",
+        "まずは御神木の広場へ行き、その様子を調べてくれないか。"
+      ]
+    }
+  },
+  "playerSpawn": {
+    "x": 1390.8901018582446,
+    "y": 879.8044698580425,
+    "facing": "right"
+  },
+  "playerScale": 1.3,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 1024,
+    "farScale": 0.65,
+    "nearScale": 1
+  },
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "sakura-mayor-house-player-spawn",
+      "position": {
+        "x": 1390.8901018582446,
+        "y": 879.8044698580425
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "sakura-town-mayor",
+      "foodId": "food_matsutake_soup",
+      "position": {
+        "x": 655.6344633852747,
+        "y": 777.5064687895654
+      },
+      "displayName": "サクラ町長",
+      "dialogueId": "sakura-town-mayor-request",
+      "interactionRadius": 96,
+      "storyEventIds": [
+        "sakura-town-mayor-request",
+        "sakura-town-mayor-castle-call"
+      ]
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "exit-01",
+      "bounds": {
+        "x": 0,
+        "y": 960.0767725706789,
+        "width": 1536,
+        "height": 63.92322742932106
+      },
+      "destinationMapId": "sakura-residential-area",
+      "destinationSpawnId": "from-sakura-mayor-house"
+    }
+  ],
+  "eventPoints": [],
+  "safeAreas": []
+}

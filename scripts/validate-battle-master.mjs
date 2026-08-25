@@ -5,6 +5,8 @@ import ts from "typescript";
 
 const root = process.cwd();
 
+const countMatches = (source, pattern) => [...source.matchAll(pattern)].length;
+
 const loadTypeScriptModule = (relativePath, prelude = "", contextValues = {}) => {
   const source = readFileSync(resolve(root, relativePath), "utf8").replace(
     /import[\s\S]*?from\s+"[^"]+";\r?\n/g,
@@ -25,6 +27,7 @@ const loadTypeScriptModule = (relativePath, prelude = "", contextValues = {}) =>
     Math,
     module: commonJsModule,
     Number,
+    Object,
     RangeError,
     Set,
     String,
@@ -38,6 +41,7 @@ const idPrelude = `
 const foodId = (value) => value;
 const foodInstanceId = (value) => value;
 const moveId = (value) => value;
+const modifierId = (value) => value;
 const recipeId = (value) => value;
 const experienceTableId = (value) => value;
 const growthCurveId = (value) => value;
@@ -65,24 +69,77 @@ const asJson = (value) => JSON.stringify(value);
 
 const experienceModule = loadTypeScriptModule("features/food/logic/experience.ts");
 const levelRewardsModule = loadTypeScriptModule("features/food/logic/levelRewards.ts");
+const modifiersModule = loadTypeScriptModule("features/food/data/modifiers.ts", idPrelude);
+const modifierLogicModule = loadTypeScriptModule("features/food/logic/modifier.ts", "", {
+  addFoodStats: levelRewardsModule.addFoodStats,
+  modifierId: (value) => value,
+  sampleModifierDefinitions: modifiersModule.sampleModifierDefinitions,
+  zeroFoodStats: levelRewardsModule.zeroFoodStats,
+});
+const foodSystemBonusesModule = loadTypeScriptModule("features/food/data/foodSystemBonuses.ts");
+const miracleGenerationBonusesModule = loadTypeScriptModule("features/food/data/miracleGenerationBonuses.ts");
+const statBonusMastersModule = loadTypeScriptModule("features/food/logic/statBonusMasters.ts", "", {
+  addFoodStats: levelRewardsModule.addFoodStats,
+  foodSystemBonusBySystem: foodSystemBonusesModule.foodSystemBonusBySystem,
+  miracleGenerationBonusDefinitions: miracleGenerationBonusesModule.miracleGenerationBonusDefinitions,
+  zeroFoodStats: levelRewardsModule.zeroFoodStats,
+});
 const growthModule = loadTypeScriptModule("features/food/logic/growth.ts", "", {
   addFoodStats: levelRewardsModule.addFoodStats,
   getEarnedLevelRewardSummary: levelRewardsModule.getEarnedLevelRewardSummary,
   getLevelFromExperience: experienceModule.getLevelFromExperience,
+  getMiracleGenerationStatBonus: statBonusMastersModule.getMiracleGenerationStatBonus,
+  getModifierStatBonuses: modifierLogicModule.getModifierStatBonuses,
 });
 const foodsModule = loadTypeScriptModule("features/food/data/foods.ts", idPrelude);
 const dungeonEncountersModule = loadTypeScriptModule("features/dungeon/data/dungeonEncounters.ts", idPrelude);
 const experienceTablesModule = loadTypeScriptModule("features/food/data/experienceTables.ts", idPrelude);
 const growthCurvesModule = loadTypeScriptModule("features/food/data/growthCurves.ts", idPrelude);
+const generatedCommonMoves = JSON.parse(
+  readFileSync(resolve(root, "features/battle/data/generated/commonMoves.json"), "utf8"),
+);
+const generatedUniqueMoves = JSON.parse(
+  readFileSync(resolve(root, "features/battle/data/generated/uniqueMoves.json"), "utf8"),
+);
+const moveBalanceOverrides = JSON.parse(
+  readFileSync(resolve(root, "features/battle/data/moveBalanceOverrides.json"), "utf8"),
+);
+const generatedBattleVfxRegistry = JSON.parse(
+  readFileSync(resolve(root, "features/battle-vfx/data/generated/battleVfxRegistry.json"), "utf8"),
+);
+const generatedMoveVfxAssignments = JSON.parse(
+  readFileSync(resolve(root, "features/battle-vfx/data/generated/moveVfxAssignments.json"), "utf8"),
+);
+const battleVfxDefinitionIds = (generatedBattleVfxRegistry.definitions ?? []).map((definition) => definition.id);
+const applyBaseMoveVfxAssignments = (moves) =>
+  moves.map((move) => ({
+    ...move,
+    visualEffects: (generatedMoveVfxAssignments.assignments?.[move.id] ?? []).map((binding) => ({ ...binding })),
+  }));
+const moveBalanceOverridesModule = loadTypeScriptModule("features/battle/logic/moveBalanceOverrides.ts", "", {
+  battleVfxDefinitionIds,
+});
 const movesModule = loadTypeScriptModule("features/battle/data/moves.ts", idPrelude, {
+  applyBaseMoveVfxAssignments,
+  applyMoveBalanceOverrides: moveBalanceOverridesModule.applyMoveBalanceOverrides,
   foodCatalog: foodsModule.foodCatalog,
+  generatedCommonMoves,
+  generatedUniqueMoves,
+  moveBalanceOverrides,
 });
 const createBattleStateModule = loadTypeScriptModule("features/battle/logic/createBattleState.ts", "", {
+  formatFoodInstanceName: modifierLogicModule.formatFoodInstanceName,
   getCurrentFoodStats: growthModule.getCurrentFoodStats,
   getLevelFromExperience: experienceModule.getLevelFromExperience,
+  sampleModifierDefinitions: modifiersModule.sampleModifierDefinitions,
 });
 const battleLogModule = loadTypeScriptModule("features/battle/logic/battleLog.ts");
-const actionSelectionModule = loadTypeScriptModule("features/battle/logic/battleActionSelection.ts");
+const moveEffectsModule = loadTypeScriptModule("features/battle/logic/moveEffects.ts");
+const moveRuntimeModule = loadTypeScriptModule("features/battle/logic/moveRuntime.ts");
+const actionSelectionModule = loadTypeScriptModule("features/battle/logic/battleActionSelection.ts", "", {
+  getMoveUnavailableReason: moveRuntimeModule.getMoveUnavailableReason,
+  normalizeMoveEffects: moveEffectsModule.normalizeMoveEffects,
+});
 const actionQueueModule = loadTypeScriptModule("features/battle/logic/createBattleActionQueue.ts");
 const beginActionResolutionModule = loadTypeScriptModule("features/battle/logic/beginBattleActionResolution.ts", "", {
   areAllPlayerActionsSelected: actionSelectionModule.areAllPlayerActionsSelected,
@@ -101,27 +158,42 @@ const normalAttackModule = loadTypeScriptModule("features/battle/logic/calculate
 });
 const battleRestModule = loadTypeScriptModule("features/battle/logic/battleRest.ts");
 const { BATTLE_REST_DURATION_TURNS } = battleRestModule;
+const battleStatusesModule = loadTypeScriptModule("features/battle/logic/battleStatuses.ts");
 const applyNormalAttackResultModule = loadTypeScriptModule("features/battle/logic/applyNormalAttackResult.ts", "", {
   BATTLE_REST_DURATION_TURNS,
 });
 const applyGuardActionModule = loadTypeScriptModule("features/battle/logic/applyGuardAction.ts");
-const applyMoveSpCostModule = loadTypeScriptModule("features/battle/logic/applyMoveSpCost.ts");
-const moveEffectCategoryModule = loadTypeScriptModule("features/battle/logic/getMoveEffectCategory.ts");
+const applyMoveSpCostModule = loadTypeScriptModule("features/battle/logic/applyMoveSpCost.ts", "", {
+  getMoveUnavailableReason: moveRuntimeModule.getMoveUnavailableReason,
+});
+const moveEffectCategoryModule = loadTypeScriptModule("features/battle/logic/getMoveEffectCategory.ts", "", {
+  normalizeMoveEffects: moveEffectsModule.normalizeMoveEffects,
+});
 const moveDamageModule = loadTypeScriptModule("features/battle/logic/calculateMoveDamage.ts", "", {
+  applyDamageMitigation: battleStatusesModule.applyDamageMitigation,
+  BATTLE_EVASION_CHANCE: normalAttackModule.BATTLE_EVASION_CHANCE,
   calculateBattleDamage: normalAttackModule.calculateBattleDamage,
+  getAccuracyDelta: battleStatusesModule.getAccuracyDelta,
+  getEvasionChanceDelta: battleStatusesModule.getEvasionChanceDelta,
+  getNextAccuracyOverride: battleStatusesModule.getNextAccuracyOverride,
+  getNextAttackBoostMultiplier: battleStatusesModule.getNextAttackBoostMultiplier,
   getTypeEffectiveness: typeEffectivenessModule.getTypeEffectiveness,
   getMoveEffectCategory: moveEffectCategoryModule.getMoveEffectCategory,
+  getSingleNormalizedMoveEffect: moveEffectsModule.getSingleNormalizedMoveEffect,
 });
 const moveHealModule = loadTypeScriptModule("features/battle/logic/calculateMoveHeal.ts", "", {
   getMoveEffectCategory: moveEffectCategoryModule.getMoveEffectCategory,
+  getSingleNormalizedMoveEffect: moveEffectsModule.getSingleNormalizedMoveEffect,
 });
 const moveStatStageModule = loadTypeScriptModule("features/battle/logic/calculateMoveStatStage.ts", "", {
   getMoveEffectCategory: moveEffectCategoryModule.getMoveEffectCategory,
 });
 const moveSupportModule = loadTypeScriptModule("features/battle/logic/calculateMoveSupport.ts", "", {
   getMoveEffectCategory: moveEffectCategoryModule.getMoveEffectCategory,
+  normalizeMoveEffects: moveEffectsModule.normalizeMoveEffects,
 });
 const enemyActionsModule = loadTypeScriptModule("features/battle/logic/createEnemyBattleActions.ts", "", {
+  canUseMove: moveRuntimeModule.canUseMove,
   getMoveEffectCategory: moveEffectCategoryModule.getMoveEffectCategory,
 });
 const roundActionQueueModule = loadTypeScriptModule("features/battle/logic/createRoundActionQueue.ts");
@@ -132,11 +204,67 @@ const applyMoveHealResultModule = loadTypeScriptModule("features/battle/logic/ap
 const applyMoveStatStageResultModule = loadTypeScriptModule("features/battle/logic/applyMoveStatStageResult.ts");
 const applyMoveSupportResultModule = loadTypeScriptModule("features/battle/logic/applyMoveSupportResult.ts");
 const applyBattleSurrenderResultModule = loadTypeScriptModule("features/battle/logic/applyBattleSurrenderResult.ts");
-const endBattleTurnModule = loadTypeScriptModule("features/battle/logic/endBattleTurn.ts");
+const resolveMoveEffectsModule = loadTypeScriptModule("features/battle/logic/resolveMoveEffects.ts", "", {
+  BATTLE_REST_DURATION_TURNS,
+  applyMoveDamageResult: applyMoveDamageResultModule.applyMoveDamageResult,
+  applyMoveHealResult: applyMoveHealResultModule.applyMoveHealResult,
+  applyMoveStatStageResult: applyMoveStatStageResultModule.applyMoveStatStageResult,
+  applyMoveSupportResult: applyMoveSupportResultModule.applyMoveSupportResult,
+  cleanseBattleCombatant: battleStatusesModule.cleanseBattleCombatant,
+  consumeNextAccuracyBoostStatuses: battleStatusesModule.consumeNextAccuracyBoostStatuses,
+  consumeNextAttackBoostStatuses: battleStatusesModule.consumeNextAttackBoostStatuses,
+  createAccuracyModifierStatus: battleStatusesModule.createAccuracyModifierStatus,
+  createBarrierStatus: battleStatusesModule.createBarrierStatus,
+  createAttributeChangeStatus: battleStatusesModule.createAttributeChangeStatus,
+  createDamageReductionStatus: battleStatusesModule.createDamageReductionStatus,
+  createEvasionModifierStatus: battleStatusesModule.createEvasionModifierStatus,
+  createNextAccuracyBoostStatus: battleStatusesModule.createNextAccuracyBoostStatus,
+  createNextAttackBoostStatus: battleStatusesModule.createNextAttackBoostStatus,
+  createReactiveMoveEffectStatus: battleStatusesModule.createReactiveMoveEffectStatus,
+  createRegenerationStatus: battleStatusesModule.createRegenerationStatus,
+  reviveCombatant: battleStatusesModule.reviveCombatant,
+  upsertBattleStatus: battleStatusesModule.upsertBattleStatus,
+  calculateMoveDamage: moveDamageModule.calculateMoveDamage,
+  calculateMoveHeal: moveHealModule.calculateMoveHeal,
+  calculateMoveStatStage: moveStatStageModule.calculateMoveStatStage,
+  calculateMoveSupport: moveSupportModule.calculateMoveSupport,
+  createMoveDamageBattleLogEntries: battleLogModule.createMoveDamageBattleLogEntries,
+  createMoveEvasionUpBattleLogEntries: battleLogModule.createMoveEvasionUpBattleLogEntries,
+  createMoveHealBattleLogEntries: battleLogModule.createMoveHealBattleLogEntries,
+  createMoveSpRecoveryBattleLogEntries: battleLogModule.createMoveSpRecoveryBattleLogEntries,
+  createMoveStatStageBattleLogEntries: battleLogModule.createMoveStatStageBattleLogEntries,
+  createBarrierStartedBattleLogEntry: battleLogModule.createBarrierStartedBattleLogEntry,
+  createCleansedBattleLogEntry: battleLogModule.createCleansedBattleLogEntry,
+  createDamageBattleLogEntry: battleLogModule.createDamageBattleLogEntry,
+  createHealBattleLogEntry: battleLogModule.createHealBattleLogEntry,
+  createHpDrainedBattleLogEntry: battleLogModule.createHpDrainedBattleLogEntry,
+  createMoveUsedBattleLogEntry: battleLogModule.createMoveUsedBattleLogEntry,
+  createRecoilDamageBattleLogEntry: battleLogModule.createRecoilDamageBattleLogEntry,
+  createRestStartedBattleLogEntry: battleLogModule.createRestStartedBattleLogEntry,
+  createRevivedBattleLogEntry: battleLogModule.createRevivedBattleLogEntry,
+  getEffectiveAttributes: battleStatusesModule.getEffectiveAttributes,
+  getReactiveStatuses: battleStatusesModule.getReactiveStatuses,
+  getTypeEffectivenessAgainstAttributes: typeEffectivenessAgainstAttributesModule.getTypeEffectivenessAgainstAttributes,
+  getUsageScaledDamageMultiplier: moveRuntimeModule.getUsageScaledDamageMultiplier,
+  normalizeMoveEffects: moveEffectsModule.normalizeMoveEffects,
+  recordMoveUse: moveRuntimeModule.recordMoveUse,
+  removeBattleCombatantBuffs: battleStatusesModule.removeBattleCombatantBuffs,
+  shouldApplyMoveEffect: moveEffectsModule.shouldApplyMoveEffect,
+});
+const endBattleTurnModule = loadTypeScriptModule("features/battle/logic/endBattleTurn.ts", "", {
+  decrementMoveCooldowns: moveRuntimeModule.decrementMoveCooldowns,
+  updateCombatantStatusesForTurnEnd: battleStatusesModule.updateCombatantStatusesForTurnEnd,
+});
 const battleResultModule = loadTypeScriptModule("features/battle/logic/evaluateBattleResult.ts");
 const battleDefeatPenaltyModule = loadTypeScriptModule("features/battle/logic/calculateBattleDefeatPenalty.ts");
 const battleRewardSummaryModule = loadTypeScriptModule("features/battle/logic/createBattleRewardSummary.ts");
-const battleGrowthResultViewModelModule = loadTypeScriptModule("features/battle/logic/createBattleGrowthResultViewModel.ts");
+const battleGrowthResultViewModelModule = loadTypeScriptModule("features/battle/logic/createBattleGrowthResultViewModel.ts", "", {
+  resolveFoodPortrait: (targetFoodId, fallbackDisplayName = "Food") => ({
+    foodId: targetFoodId,
+    displayName: fallbackDisplayName,
+    portraitSrc: `/images/characters/foods/${String(targetFoodId).replace(/^food_/, "")}.png`,
+  }),
+});
 const battleRewardViewModelModule = loadTypeScriptModule("features/battle/logic/createBattleRewardViewModel.ts");
 const resolveNextBattleActionModule = loadTypeScriptModule("features/battle/logic/resolveNextBattleAction.ts", "", {
   applyGuardAction: applyGuardActionModule.applyGuardAction,
@@ -161,7 +289,10 @@ const resolveNextBattleActionModule = loadTypeScriptModule("features/battle/logi
   createMoveSpRecoveryBattleLogEntries: battleLogModule.createMoveSpRecoveryBattleLogEntries,
   createMoveStatStageBattleLogEntries: battleLogModule.createMoveStatStageBattleLogEntries,
   createNormalAttackBattleLogEntries: battleLogModule.createNormalAttackBattleLogEntries,
+  getEffectiveAttributes: battleStatusesModule.getEffectiveAttributes,
   getMoveEffectCategory: moveEffectCategoryModule.getMoveEffectCategory,
+  getReactiveStatuses: battleStatusesModule.getReactiveStatuses,
+  resolveMoveEffects: resolveMoveEffectsModule.resolveMoveEffects,
   getTypeEffectivenessAgainstAttributes: typeEffectivenessAgainstAttributesModule.getTypeEffectivenessAgainstAttributes,
 });
 const advanceBattleActionResolutionModule = loadTypeScriptModule(
@@ -172,6 +303,7 @@ const advanceBattleActionResolutionModule = loadTypeScriptModule(
     createBattleResultBattleLogEntries: battleLogModule.createBattleResultBattleLogEntries,
     createExpiredEvasionUpBattleLogEntries: battleLogModule.createExpiredEvasionUpBattleLogEntries,
     createExpiredStatStageBattleLogEntries: battleLogModule.createExpiredStatStageBattleLogEntries,
+    createRegenerationBattleLogEntries: battleLogModule.createRegenerationBattleLogEntries,
     createRestRecoveredBattleLogEntries: battleLogModule.createRestRecoveredBattleLogEntries,
     endBattleTurn: endBattleTurnModule.endBattleTurn,
     evaluateAndApplyBattleResult: battleResultModule.evaluateAndApplyBattleResult,
@@ -183,10 +315,11 @@ const runBattleTurnModule = loadTypeScriptModule("features/battle/logic/runBattl
   createBattleResultBattleLogEntries: battleLogModule.createBattleResultBattleLogEntries,
   createExpiredEvasionUpBattleLogEntries: battleLogModule.createExpiredEvasionUpBattleLogEntries,
   createExpiredStatStageBattleLogEntries: battleLogModule.createExpiredStatStageBattleLogEntries,
+  createRegenerationBattleLogEntries: battleLogModule.createRegenerationBattleLogEntries,
   createRestRecoveredBattleLogEntries: battleLogModule.createRestRecoveredBattleLogEntries,
   endBattleTurn: endBattleTurnModule.endBattleTurn,
   evaluateAndApplyBattleResult: battleResultModule.evaluateAndApplyBattleResult,
-  getMoveEffectCategory: moveEffectCategoryModule.getMoveEffectCategory,
+  normalizeMoveEffects: moveEffectsModule.normalizeMoveEffects,
   resolveNextBattleAction: resolveNextBattleActionModule.resolveNextBattleAction,
 });
 const runBattleRoundModule = loadTypeScriptModule("features/battle/logic/runBattleRound.ts", "", {
@@ -201,6 +334,11 @@ const battleLogViewModelModule = loadTypeScriptModule("features/battle/logic/cre
 });
 const viewModelModule = loadTypeScriptModule("features/battle/logic/getBattleViewModel.ts", "", {
   createBattleLogViewModelEntries: battleLogViewModelModule.createBattleLogViewModelEntries,
+  getMoveRuntimeState: moveRuntimeModule.getMoveRuntimeState,
+  getMoveUnavailableReason: moveRuntimeModule.getMoveUnavailableReason,
+  getSingleNormalizedMoveEffect: moveEffectsModule.getSingleNormalizedMoveEffect,
+  getUsageScaledDamageMultiplier: moveRuntimeModule.getUsageScaledDamageMultiplier,
+  normalizeMoveEffects: moveEffectsModule.normalizeMoveEffects,
 });
 const battleAdvanceKindModule = loadTypeScriptModule("features/battle/components/getBattleAdvanceKind.ts");
 const damageNumberPresentationModule = loadTypeScriptModule("features/battle/components/getDamageNumberPresentation.ts");
@@ -210,9 +348,58 @@ const battleCameraPresentationModule = loadTypeScriptModule("features/battle/com
 const battleResultPresentationModule = loadTypeScriptModule("features/battle/components/getBattleResultPresentation.ts");
 const visibleBattleLogsModule = loadTypeScriptModule("features/battle/components/getVisibleBattleLogs.ts");
 const selectableTargetsModule = loadTypeScriptModule("features/battle/logic/getSelectableTargets.ts");
+const bgmDefinitionsModule = loadTypeScriptModule("features/audio/data/bgmDefinitions.ts");
+const bgmResolverModule = loadTypeScriptModule("features/audio/logic/resolveBgmIdForGameState.ts");
 const foodTownMovementModule = loadTypeScriptModule("features/food-town/logic/foodTownMovement.ts");
+const foodTownStoryModule = loadTypeScriptModule("features/food-town/logic/foodTownStory.ts", "", {
+  applyDialogueOverride: (dialogue) => dialogue,
+});
+const foodDisplayLabelsModule = loadTypeScriptModule("features/food/logic/foodDisplayLabels.ts");
+const ownedFoodViewModelModule = loadTypeScriptModule(
+  "features/owned-food/logic/createOwnedFoodViewModel.ts",
+  "",
+  {
+    getCurrentFoodStats: growthModule.getCurrentFoodStats,
+    formatFoodInstanceName: modifierLogicModule.formatFoodInstanceName,
+    normalizeModifierIds: modifierLogicModule.normalizeModifierIds,
+    getFoodLayerLabel: foodDisplayLabelsModule.getFoodLayerLabel,
+    getFoodRankLabel: foodDisplayLabelsModule.getFoodRankLabel,
+    getFoodSystemLabel: foodDisplayLabelsModule.getFoodSystemLabel,
+    resolveFoodPortrait: (targetFoodId, fallbackDisplayName = "Food") => ({
+      foodId: targetFoodId,
+      displayName: fallbackDisplayName,
+      portraitAlt: `${fallbackDisplayName} portrait`,
+      portraitSrc: `/images/characters/foods/${targetFoodId}.png`,
+    }),
+    resolveOwnedFoodDisplayName: ({ foodDefinition, foodInstance, modifierDefinitions = [] }) =>
+      modifierLogicModule.formatFoodInstanceName({
+        baseName: foodInstance.nickname ?? (foodInstance.isHero && foodInstance.heroName ? foodInstance.heroName : foodDefinition.name),
+        modifierDefinitions,
+        modifierIds: foodInstance.modifierIds,
+      }),
+    getSkillDefinition: (skillId) => moveDefinitions.find((move) => move.id === skillId) ?? null,
+    getLevelFromExperience: experienceModule.getLevelFromExperience,
+  },
+);
+const encyclopediaViewModelModule = loadTypeScriptModule(
+  "features/encyclopedia/logic/createEncyclopediaViewModel.ts",
+  "",
+  {
+    getFoodRankLabel: foodDisplayLabelsModule.getFoodRankLabel,
+    getFoodSystemLabel: foodDisplayLabelsModule.getFoodSystemLabel,
+    resolveFoodPortrait: (targetFoodId, fallbackDisplayName = "Food") => ({
+      foodId: targetFoodId,
+      displayName: fallbackDisplayName,
+      portraitAlt: `${fallbackDisplayName} portrait`,
+      portraitSrc: `/images/characters/foods/${targetFoodId}.png`,
+    }),
+  },
+);
 
 const { foodCatalog } = foodsModule;
+const { bgmDefinitions } = bgmDefinitionsModule;
+const { resolveBgmIdForGameState } = bgmResolverModule;
+const modifierDefinitions = modifiersModule.sampleModifierDefinitions;
 const { experienceTables } = experienceTablesModule;
 const { growthCurves } = growthCurvesModule;
 const moveDefinitions = movesModule.sampleMoveDefinitions;
@@ -272,6 +459,14 @@ const { calculateNormalAttack, getBattleStatStageMultiplier } = normalAttackModu
 const { applyNormalAttackResult } = applyNormalAttackResultModule;
 const { applyGuardAction } = applyGuardActionModule;
 const { applyMoveSpCost } = applyMoveSpCostModule;
+const { normalizeMoveEffects, shouldApplyMoveEffect } = moveEffectsModule;
+const {
+  decrementMoveCooldowns,
+  getMoveRuntimeState,
+  getMoveUnavailableReason,
+  getUsageScaledDamageMultiplier,
+  recordMoveUse,
+} = moveRuntimeModule;
 const { getMoveEffectCategory } = moveEffectCategoryModule;
 const { getTypeEffectiveness } = typeEffectivenessModule;
 const { getTypeEffectivenessAgainstAttributes } = typeEffectivenessAgainstAttributesModule;
@@ -279,6 +474,7 @@ const { calculateMoveDamage } = moveDamageModule;
 const { calculateMoveHeal } = moveHealModule;
 const { calculateMoveStatStage } = moveStatStageModule;
 const { calculateMoveSupport } = moveSupportModule;
+const { resolveMoveEffects } = resolveMoveEffectsModule;
 const { createEnemyBattleActions } = enemyActionsModule;
 const { createEnemyBattleActionQueue, createRoundActionQueue, mergeBattleActionQueues } = roundActionQueueModule;
 const { applyMoveDamageResult } = applyMoveDamageResultModule;
@@ -648,6 +844,7 @@ const growthResultViewModels = createBattleGrowthResultViewModels({
   foodInstances: growthFoodInstances,
   rewardResult: growthRewardResult,
   foodDefinitions: [growthViewFoodA, growthViewFoodB, growthViewFoodC],
+  experienceTables,
   moveDefinitions: [growthViewMoveA, growthViewMoveB],
   partyInstanceIds: [growthFoodInstances[0].instanceId, growthFoodInstances[1].instanceId],
 });
@@ -700,6 +897,7 @@ expectThrows("battle growth result ViewModel should reject missing food instance
     foodInstances: growthFoodInstances.slice(1),
     rewardResult: growthRewardResult,
     foodDefinitions: [growthViewFoodA, growthViewFoodB],
+    experienceTables,
     moveDefinitions: [growthViewMoveA, growthViewMoveB],
     partyInstanceIds: [growthFoodInstances[0].instanceId],
   }),
@@ -709,6 +907,7 @@ expectThrows("battle growth result ViewModel should reject missing move definiti
     foodInstances: growthFoodInstances,
     rewardResult: growthRewardResult,
     foodDefinitions: [growthViewFoodA, growthViewFoodB],
+    experienceTables,
     moveDefinitions: [growthViewMoveA],
     partyInstanceIds: [growthFoodInstances[0].instanceId],
   }),
@@ -718,6 +917,7 @@ expectThrows("battle growth result ViewModel should reject reward and instance m
     foodInstances: [{ ...growthFoodInstances[0], level: 3 }, growthFoodInstances[1]],
     rewardResult: growthRewardResult,
     foodDefinitions: [growthViewFoodA, growthViewFoodB],
+    experienceTables,
     moveDefinitions: [growthViewMoveA, growthViewMoveB],
     partyInstanceIds: [growthFoodInstances[0].instanceId],
   }),
@@ -1344,6 +1544,8 @@ expectThrows("BattleLog playback should reject fractional total count", () => ha
 const battleLogPanelSource = readFileSync(resolve(root, "features/battle/components/BattleLogPanel.tsx"), "utf8");
 const battleScreenSource = readFileSync(resolve(root, "features/battle/components/BattleScreen.tsx"), "utf8");
 const battleScreenStylesSource = readFileSync(resolve(root, "features/battle/components/BattleScreen.module.css"), "utf8");
+const battleBackgroundDefinitionsSource = readFileSync(resolve(root, "features/battle/data/battleBackgroundDefinitions.ts"), "utf8");
+const battleBackgroundDefinitionsModule = loadTypeScriptModule("features/battle/data/battleBackgroundDefinitions.ts");
 const battleDamageNumberSource = readFileSync(resolve(root, "features/battle/components/BattleDamageNumber.tsx"), "utf8");
 const battleHealNumberSource = readFileSync(resolve(root, "features/battle/components/BattleHealNumber.tsx"), "utf8");
 const battleSpRecoveryNumberSource = readFileSync(resolve(root, "features/battle/components/BattleSpRecoveryNumber.tsx"), "utf8");
@@ -1355,7 +1557,22 @@ const healNumberPresentationSource = readFileSync(resolve(root, "features/battle
 const spRecoveryNumberPresentationSource = readFileSync(resolve(root, "features/battle/components/getSpRecoveryNumberPresentation.ts"), "utf8");
 const battleCameraPresentationSource = readFileSync(resolve(root, "features/battle/components/getBattleCameraPresentation.ts"), "utf8");
 const battleResultPresentationSource = readFileSync(resolve(root, "features/battle/components/getBattleResultPresentation.ts"), "utf8");
+const battleTypesSource = readFileSync(resolve(root, "features/battle/types.ts"), "utf8");
+const moveEffectsSource = readFileSync(resolve(root, "features/battle/logic/moveEffects.ts"), "utf8");
+const resolveMoveEffectsSource = readFileSync(resolve(root, "features/battle/logic/resolveMoveEffects.ts"), "utf8");
 const appPageSource = readFileSync(resolve(root, "app/page.tsx"), "utf8");
+const bgmControllerSource = readFileSync(resolve(root, "features/audio/components/BgmController.tsx"), "utf8");
+const bgmDefinitionsSource = readFileSync(resolve(root, "features/audio/data/bgmDefinitions.ts"), "utf8");
+const bgmResolverSource = readFileSync(resolve(root, "features/audio/logic/resolveBgmIdForGameState.ts"), "utf8");
+const bgmTypesSource = readFileSync(resolve(root, "features/audio/logic/bgmTypes.ts"), "utf8");
+const titleSceneSource = readFileSync(resolve(root, "features/title/components/TitleScene.tsx"), "utf8");
+const titleMenuSource = readFileSync(resolve(root, "features/title/components/TitleMenu.tsx"), "utf8");
+const saveSelectionSource = readFileSync(resolve(root, "features/title/components/SaveSelection.tsx"), "utf8");
+const titleDialogsSource = readFileSync(resolve(root, "features/title/components/TitleDialogs.tsx"), "utf8");
+const openingControllerSource = readFileSync(resolve(root, "features/title/components/OpeningController.tsx"), "utf8");
+const titleImageDefinitionsSource = readFileSync(resolve(root, "features/title/data/titleImageDefinitions.ts"), "utf8");
+const titleSoundEffectsSource = readFileSync(resolve(root, "features/title/data/titleSoundEffects.ts"), "utf8");
+const titleSoundEffectsHookSource = readFileSync(resolve(root, "features/title/hooks/useTitleSoundEffects.ts"), "utf8");
 const miracleCookingContainerSource = readFileSync(resolve(root, "features/cooking/components/MiracleCookingContainer.tsx"), "utf8");
 const miracleCookingPreviewPanelSource = readFileSync(resolve(root, "features/cooking/components/MiracleCookingPreviewPanel.tsx"), "utf8");
 const gameViewportSource = readFileSync(resolve(root, "features/game-shell/components/GameViewport.tsx"), "utf8");
@@ -1367,10 +1584,56 @@ const foodTownSceneSource = readFileSync(resolve(root, "features/food-town/compo
 const foodTownPlayerSource = readFileSync(resolve(root, "features/food-town/components/FoodTownPlayer.tsx"), "utf8");
 const foodTownCameraSource = readFileSync(resolve(root, "features/food-town/components/FoodTownCamera.tsx"), "utf8");
 const foodTownEnvironmentSource = readFileSync(resolve(root, "features/food-town/components/FoodTownEnvironment.tsx"), "utf8");
+const foodTownDecorationObjectSource = readFileSync(resolve(root, "features/food-town/components/FoodTownDecorationObject.tsx"), "utf8");
+const foodTownGroundSource = readFileSync(resolve(root, "features/food-town/components/FoodTownGround.tsx"), "utf8");
+const foodTownNpcObjectSource = readFileSync(resolve(root, "features/food-town/components/FoodTownNpcObject.tsx"), "utf8");
+const foodTownInteriorSceneSource = readFileSync(resolve(root, "features/food-town/components/FoodTownInteriorScene.tsx"), "utf8");
+const foodTownEnvironmentDefinitionsSource = readFileSync(resolve(root, "features/food-town/logic/foodTownEnvironmentDefinitions.ts"), "utf8");
+const foodTownEnvironmentDefinitionsModule = loadTypeScriptModule("features/food-town/logic/foodTownEnvironmentDefinitions.ts", "", {
+  foodId: (value) => value,
+});
+const foodTownInteriorDefinitionsModule = loadTypeScriptModule("features/food-town/logic/foodTownInteriorDefinitions.ts", "", {
+  foodId: (value) => value,
+});
+const foodTownStorySource = readFileSync(resolve(root, "features/food-town/logic/foodTownStory.ts"), "utf8");
+const foodTownDialoguesSource = readFileSync(resolve(root, "features/food-town/logic/foodTownDialogues.ts"), "utf8");
+const foodTownDialoguesModule = loadTypeScriptModule("features/food-town/logic/foodTownDialogues.ts", "", {
+  applyDialogueOverride: (dialogue) => dialogue,
+});
+const dialogueOverlaySource = readFileSync(resolve(root, "features/dialogue/components/DialogueOverlay.tsx"), "utf8");
+const foodPortraitDefinitionsSource = readFileSync(resolve(root, "features/portraits/data/foodPortraitDefinitions.ts"), "utf8");
+const foodPortraitResolverSource = readFileSync(resolve(root, "features/portraits/logic/resolveFoodPortrait.ts"), "utf8");
+const foodPortraitDataModule = loadTypeScriptModule("features/portraits/data/foodPortraitDefinitions.ts", "", {
+  foodId: (value) => value,
+});
+const foodPortraitDefinitionsModule = {
+  ...foodPortraitDataModule,
+  ...loadTypeScriptModule("features/portraits/logic/resolveFoodPortrait.ts", "", {
+    DIALOGUE_CHARACTER_FOOD_IDS: foodPortraitDataModule.DIALOGUE_CHARACTER_FOOD_IDS,
+    FOOD_PORTRAIT_DEFINITIONS: foodPortraitDataModule.FOOD_PORTRAIT_DEFINITIONS,
+    FOOD_PORTRAIT_FALLBACK_SRC: foodPortraitDataModule.FOOD_PORTRAIT_FALLBACK_SRC,
+  }),
+};
+const dialoguePortraitDefinitionsSource = readFileSync(resolve(root, "features/dialogue/data/dialoguePortraitDefinitions.ts"), "utf8");
+const dialoguePortraitDefinitionsModule = loadTypeScriptModule("features/dialogue/data/dialoguePortraitDefinitions.ts", "", {
+  COMMON_DIALOGUE_PORTRAIT_DEFINITIONS: foodPortraitDefinitionsModule.DIALOGUE_PORTRAIT_DEFINITIONS,
+  resolveDialoguePortrait: foodPortraitDefinitionsModule.resolveDialoguePortrait,
+});
+const foodTownGroundDefinitionsSource = readFileSync(resolve(root, "features/food-town/logic/foodTownGroundDefinitions.ts"), "utf8");
+const foodTownGroundDefinitionsModule = loadTypeScriptModule("features/food-town/logic/foodTownGroundDefinitions.ts", "", {
+  FOOD_TOWN_OUTER_RADIUS: foodTownMovementModule.FOOD_TOWN_OUTER_RADIUS,
+});
 const worldIllustrationObjectSource = readFileSync(resolve(root, "features/world/components/WorldIllustrationObject.tsx"), "utf8");
 const foodTownIllustrationObjectExists = existsSync(resolve(root, "features/food-town/components/FoodTownIllustrationObject.tsx"));
 const foodTownMovementSource = readFileSync(resolve(root, "features/food-town/logic/foodTownMovement.ts"), "utf8");
 const recipeMapSceneSource = readFileSync(resolve(root, "features/recipe-map/components/RecipeMapScene.tsx"), "utf8");
+const recipeBookMapSource = readFileSync(resolve(root, "features/recipe-map/components/RecipeBookMap.tsx"), "utf8");
+const recipeMapNodeSource = readFileSync(resolve(root, "features/recipe-map/components/RecipeMapNode.tsx"), "utf8");
+const recipeMapRouteSource = readFileSync(resolve(root, "features/recipe-map/components/RecipeMapRoute.tsx"), "utf8");
+const recipeMapDefinitionsSource = readFileSync(resolve(root, "features/recipe-map/data/recipeMapDefinitions.ts"), "utf8");
+const recipeMapProgressSource = readFileSync(resolve(root, "features/recipe-map/logic/recipeMapProgress.ts"), "utf8");
+const recipeMapNavigationSource = readFileSync(resolve(root, "features/recipe-map/logic/recipeMapNavigation.ts"), "utf8");
+const recipeMapViewModelSource = readFileSync(resolve(root, "features/recipe-map/logic/recipeMapViewModel.ts"), "utf8");
 const recipeMapLandmarkObjectExists = existsSync(resolve(root, "features/recipe-map/components/RecipeMapLandmarkObject.tsx"));
 const recipeMapDefinitionSource = readFileSync(resolve(root, "features/recipe-map/logic/recipeMapDefinition.ts"), "utf8");
 const dungeonSceneSource = readFileSync(resolve(root, "features/dungeon/components/DungeonScene.tsx"), "utf8");
@@ -1379,6 +1642,7 @@ const dungeonDefinitionSource = readFileSync(resolve(root, "features/dungeon/log
 const dungeonEncountersSource = readFileSync(resolve(root, "features/dungeon/data/dungeonEncounters.ts"), "utf8");
 const sakuraRoadSceneSource = readFileSync(resolve(root, "features/sakura-road/components/SakuraRoadScene.tsx"), "utf8");
 const sakuraRoadDefinitionSource = readFileSync(resolve(root, "features/sakura-road/logic/sakuraRoadDefinition.ts"), "utf8");
+const sakuraStageSceneSource = readFileSync(resolve(root, "features/sakura-stage/components/SakuraStageScene.tsx"), "utf8");
 const worldWalkingPlayerSource = readFileSync(resolve(root, "features/world/components/WorldWalkingPlayer.tsx"), "utf8");
 const worldFollowCameraSource = readFileSync(resolve(root, "features/world/components/WorldFollowCamera.tsx"), "utf8");
 const worldMovementSource = readFileSync(resolve(root, "features/world/logic/worldMovement.ts"), "utf8");
@@ -1412,13 +1676,109 @@ const foodTownSceneryDefinitionsSource =
 const foodTownSceneryTexturePaths = [
   ...foodTownSceneryDefinitionsSource.matchAll(/texturePath:\s+"([^"]+)"/g),
 ].map((match) => match[1]);
+const foodTownNpcDefinitions = foodTownEnvironmentDefinitionsModule.FOOD_TOWN_NPC_DEFINITIONS;
+const foodTownInteriorDefinitions = foodTownInteriorDefinitionsModule.FOOD_TOWN_INTERIOR_DEFINITIONS;
+const foodTownDialogueDefinitions = Object.values(foodTownDialoguesModule.FOOD_TOWN_DIALOGUES);
+const dialoguePortraitDefinitions = dialoguePortraitDefinitionsModule.DIALOGUE_PORTRAIT_DEFINITIONS;
+const battleBackgroundDefinition = battleBackgroundDefinitionsModule.BATTLE_BACKGROUND_DEFINITION;
+const explorationBattleAttackByFoodId = new Map(
+  ["food_egg", "food_white_rice", "food_fish", "food_udon", "food_vegetables", "food_chikuzenni"].map((foodId) => {
+    const foodDefinition = foodCatalog.find((food) => food.id === foodId);
+    return [foodId, foodDefinition?.baseStats.attack];
+  }),
+);
+const foodTownDecorationDefinitions = foodTownEnvironmentDefinitionsModule.FOOD_TOWN_DECORATION_DEFINITIONS;
+const foodTownRoadDefinitions = foodTownEnvironmentDefinitionsModule.FOOD_TOWN_ROAD_DEFINITIONS;
+const foodTownNpcIds = foodTownNpcDefinitions.map((npc) => npc.id);
+const foodTownDialogueIds = foodTownDialogueDefinitions.map((dialogue) => dialogue.id);
+const dialoguePortraitCharacterIds = dialoguePortraitDefinitions.map((portrait) => portrait.characterId);
+const foodTownDecorationIds = foodTownDecorationDefinitions.map((decoration) => decoration.id);
+const foodTownRoadIds = foodTownRoadDefinitions.map((road) => road.id);
+const foodTownGroundDefinition = foodTownGroundDefinitionsModule.FOOD_TOWN_GROUND_DEFINITION;
 for (const texturePath of foodTownSceneryTexturePaths) {
   readFileSync(resolve(root, texturePath.startsWith("/images/") ? `public${texturePath}` : texturePath));
 }
+const discoveredEncyclopediaFoodIds = ["food_egg", "food_bread"];
+const hiddenEncyclopediaViewModel = encyclopediaViewModelModule.createEncyclopediaPageViewModel({
+  foodDefinitions: foodCatalog,
+  discoveredFoodIds: discoveredEncyclopediaFoodIds,
+  selectedFoodId: "food_chicken",
+  cursorIndex: 1,
+  moveDefinitions,
+  modifierDefinitions,
+});
+const discoveredEncyclopediaViewModel = encyclopediaViewModelModule.createEncyclopediaPageViewModel({
+  foodDefinitions: foodCatalog,
+  discoveredFoodIds: discoveredEncyclopediaFoodIds,
+  selectedFoodId: "food_egg",
+  cursorIndex: 0,
+  moveDefinitions,
+  modifierDefinitions,
+});
+const hiddenFoodListItem = hiddenEncyclopediaViewModel.foods.find((food) => food.foodId === "food_chicken");
+const discoveredFoodListItem = discoveredEncyclopediaViewModel.foods.find((food) => food.foodId === "food_egg");
+const hiddenFoodDetail = hiddenEncyclopediaViewModel.detail;
+const discoveredFoodDetail = discoveredEncyclopediaViewModel.detail;
+const eggDefinitionForEncyclopedia = foodCatalog.find((food) => food.id === "food_egg");
+const eggEncyclopediaDescription =
+  eggDefinitionForEncyclopedia?.encyclopediaText ??
+  `${eggDefinitionForEncyclopedia?.name}はタマゴ系統の基本ランクフードです。`;
+const ownedFoodViewModel = ownedFoodViewModelModule.createOwnedFoodListViewModel({
+  ownedFoods: [
+    {
+      ...createFoodInstance(foodCatalog.find((food) => food.id === "food_egg"), "owned_hero_egg", 0),
+      knownMoveIds: ["move_common_egg_01"],
+      modifierIds: [],
+      isHero: true,
+      heroName: "タマゴゥ！",
+      heroBonus: {},
+    },
+    {
+      ...createFoodInstance(foodCatalog.find((food) => food.id === "food_bread"), "owned_bread_party", 0),
+      knownMoveIds: ["move_common_bread_01"],
+      modifierIds: ["modifier_spicy"],
+      inheritedStatBonuses: { hp: 4, attack: 2, defense: 1, sp: 3 },
+    },
+    {
+      ...createFoodInstance(foodCatalog.find((food) => food.id === "food_bread"), "owned_bread_waiting", 0),
+      knownMoveIds: ["move_common_bread_02"],
+      modifierIds: ["modifier_sparkling"],
+      inheritedStatBonuses: { hp: 1, attack: 1, defense: 1, sp: 1 },
+    },
+  ],
+  partyInstanceIds: ["owned_bread_party"],
+  heroInstanceId: "owned_hero_egg",
+  foodDefinitions: foodCatalog,
+  moveDefinitions,
+  modifierDefinitions,
+  experienceTables,
+  growthCurves,
+  selectedFoodInstanceId: "owned_bread_party",
+  cursorIndex: 1,
+});
+const ownedHeroItem = ownedFoodViewModel.foods.find((food) => food.instanceId === "owned_hero_egg");
+const ownedPartyBreadItem = ownedFoodViewModel.foods.find((food) => food.instanceId === "owned_bread_party");
+const ownedWaitingBreadItem = ownedFoodViewModel.foods.find((food) => food.instanceId === "owned_bread_waiting");
+const ownedFoodDetail = ownedFoodViewModel.detail;
+const ownedBreadDefinition = foodCatalog.find((food) => food.id === "food_bread");
+const ownedBreadExperienceTable = experienceTables.find((table) => table.id === ownedBreadDefinition?.experienceTableId);
+const ownedBreadGrowthCurve = growthCurves.find((curve) => curve.id === ownedBreadDefinition?.growthCurveId);
+const spicyModifierDefinition = modifierDefinitions.find((modifier) => modifier.id === "modifier_spicy");
+const breadMoveDefinition = moveDefinitions.find((move) => move.id === "move_common_bread_01");
+const expectedOwnedBreadStats = growthModule.getCurrentFoodStats(
+  ownedBreadDefinition,
+  { experience: 0, inheritedStatBonuses: { hp: 4, attack: 2, defense: 1, sp: 3 } },
+  ownedBreadExperienceTable,
+  ownedBreadGrowthCurve,
+);
 const menuContainerSource = readFileSync(resolve(root, "features/menu/components/MenuContainer.tsx"), "utf8");
 const menuBookSource = readFileSync(resolve(root, "features/menu/components/MenuBook.tsx"), "utf8");
 const menuTabsSource = readFileSync(resolve(root, "features/menu/components/MenuTabs.tsx"), "utf8");
 const menuPageSource = readFileSync(resolve(root, "features/menu/components/MenuPage.tsx"), "utf8");
+const encyclopediaPageSource = readFileSync(resolve(root, "features/encyclopedia/components/EncyclopediaPage.tsx"), "utf8");
+const encyclopediaViewModelSource = readFileSync(resolve(root, "features/encyclopedia/logic/createEncyclopediaViewModel.ts"), "utf8");
+const ownedFoodPageSource = readFileSync(resolve(root, "features/owned-food/components/OwnedFoodPage.tsx"), "utf8");
+const ownedFoodViewModelSource = readFileSync(resolve(root, "features/owned-food/logic/createOwnedFoodViewModel.ts"), "utf8");
 const foodDisplayLabelsSource = readFileSync(resolve(root, "features/food/logic/foodDisplayLabels.ts"), "utf8");
 const applyBattleSurrenderResultSource = readFileSync(resolve(root, "features/battle/logic/applyBattleSurrenderResult.ts"), "utf8");
 const battleRestSource = readFileSync(resolve(root, "features/battle/logic/battleRest.ts"), "utf8");
@@ -1562,7 +1922,17 @@ assertScenario("BattleScreen should not own save or reward application responsib
 assertScenario("BattleScreen should map WASD and arrow keys to the same movement actions", battleScreenSource.includes('key === "ArrowUp"') && battleScreenSource.includes('key.toLowerCase() === "w"') && battleScreenSource.includes('key === "ArrowDown"') && battleScreenSource.includes('key.toLowerCase() === "s"') && battleScreenSource.includes('key === "ArrowLeft"') && battleScreenSource.includes('key.toLowerCase() === "a"') && battleScreenSource.includes('key === "ArrowRight"') && battleScreenSource.includes('key.toLowerCase() === "d"'));
 assertScenario("BattleScreen should map Enter and Space to confirm", battleScreenSource.includes('key === "Enter"') && battleScreenSource.includes('key === " "') && battleScreenSource.includes('key === "Spacebar"') && battleScreenSource.includes('keyboardAction === "confirm"'));
 assertScenario("BattleScreen should show explicit surrender confirmation choices", battleScreenSource.includes("onSurrender") && battleScreenSource.includes('uiState.command === "surrender"') && battleScreenSource.includes("confirmButtonRow") && battleScreenSource.includes("selectedConfirmIndex"));
-assertScenario("BattleScreen should prevent default scrolling and stop duplicate key propagation", battleScreenSource.includes("event.preventDefault()") && battleScreenSource.includes("event.stopPropagation()") && battleScreenSource.includes("onKeyDownCapture={handleKeyDown}"));
+assertScenario("Battle and dialogue should share FoodId based portrait definitions", foodPortraitDefinitionsSource.includes("FOOD_PORTRAIT_DEFINITIONS") && foodPortraitResolverSource.includes("resolveFoodPortrait") && foodPortraitResolverSource.includes("getFoodPortraitImagePath") && dialoguePortraitDefinitionsSource.includes("COMMON_DIALOGUE_PORTRAIT_DEFINITIONS") && dialoguePortraitDefinitionsSource.includes("resolveDialoguePortrait") && battleScreenSource.includes("resolveFoodPortrait(combatant.foodId"));
+assertScenario("Exploration battle foods should resolve through common portraits with safe fallback", ["food_egg", "food_white_rice", "food_fish", "food_udon", "food_vegetables", "food_chikuzenni"].every((id) => typeof foodPortraitDefinitionsModule.resolveFoodPortrait(id).portraitSrc === "string" && foodPortraitDefinitionsModule.resolveFoodPortrait(id).portraitSrc.length > 0) && foodPortraitDefinitionsModule.resolveFoodPortrait("food_fish").displayName === "おさかな" && foodPortraitDefinitionsModule.resolveFoodPortrait("food_udon").displayName === "うどん");
+assertScenario("Food portraits should use the common character image directory and keep exploration hero sprites separate", foodPortraitDefinitionsModule.FOOD_PORTRAIT_IMAGE_BASE_PATH === "/images/characters/foods" && foodPortraitDefinitionsModule.resolveFoodPortrait("food_egg").portraitSrc === "/images/characters/foods/tamagou.png" && foodPortraitDefinitionsModule.HERO_FOOD_PORTRAIT_SRC === "/images/characters/foods/tamagou.png" && existsSync(resolve(root, "public/images/characters/foods/tamagou.png")) && existsSync(resolve(root, "public/images/characters/foods/food_egg/idle-front.png")) && !battleScreenSource.includes("/images/characters/foods/food_egg/idle-front.png") && ["food_white_rice", "food_milk", "food_pudding", "food_ramen", "food_simmered_flounder", "food_tomato", "food_fish", "food_udon", "food_vegetables", "food_chikuzenni", "food_vinegared_rice", "food_conveyor_belt_sushi"].every((id) => foodPortraitDefinitionsModule.resolveFoodPortrait(id).portraitSrc.startsWith("/images/characters/foods/")) && ["food_white_rice", "food_milk", "food_pudding", "food_ramen", "food_simmered_flounder", "food_tomato", "food_fish", "food_udon", "food_vegetables", "food_chikuzenni", "food_vinegared_rice", "food_conveyor_belt_sushi"].every((id) => existsSync(resolve(root, `public${foodPortraitDefinitionsModule.resolveFoodPortrait(id).portraitSrc}`))) && ["food_white_rice", "food_fish", "food_udon", "food_vegetables", "food_chikuzenni", "food_vinegared_rice", "food_conveyor_belt_sushi"].every((id) => foodPortraitDefinitionsModule.resolveFoodPortrait(id).portraitSrc !== foodPortraitDefinitionsModule.FOOD_PORTRAIT_FALLBACK_SRC) && foodPortraitDefinitionsModule.resolveFoodPortrait("food_vinegared_rice").portraitSrc === "/images/characters/foods/vinegared_rice.png" && foodPortraitDefinitionsModule.resolveFoodPortrait("food_conveyor_belt_sushi").portraitSrc === "/images/characters/foods/conveyor_sushi.png" && !foodPortraitDefinitionsSource.includes("/images/dialogue/portraits/") && !foodPortraitDefinitionsSource.includes("/images/food-town/npcs/") && !foodPortraitDefinitionsSource.includes("food_white_rice.png"));
+assertScenario("Battle combatant ViewModel should carry FoodId for portrait resolution", readFileSync(resolve(root, "features/battle/types.ts"), "utf8").includes("foodId: FoodId") && readFileSync(resolve(root, "features/battle/logic/getBattleViewModel.ts"), "utf8").includes("foodId: combatant.foodId"));
+assertScenario("Exploration battle test foods should use tuned attack values without changing BattleEngine", explorationBattleAttackByFoodId.get("food_egg") === 33 && explorationBattleAttackByFoodId.get("food_white_rice") === 22 && explorationBattleAttackByFoodId.get("food_fish") === 28 && explorationBattleAttackByFoodId.get("food_udon") === 24 && explorationBattleAttackByFoodId.get("food_vegetables") === 18 && explorationBattleAttackByFoodId.get("food_chikuzenni") === 32 && foodCatalog.find((food) => food.id === "food_egg")?.maxStats.attack === 117 && !battleContainerSource.includes("baseStats.attack *") && !battleScreenSource.includes("baseStats.attack"));
+assertScenario("Battle background should use official battle image path with an existing fallback", battleBackgroundDefinitionsSource.includes("BATTLE_BACKGROUND_DEFINITION") && battleBackgroundDefinition.imagePath === "/images/battle/grassland.png" && battleBackgroundDefinition.fallbackImagePath === "/images/exploration/backgrounds/area-1-sunny-grassland.png" && battleScreenSource.includes("BATTLE_BACKGROUND_DEFINITION.imagePath") && battleScreenSource.includes("BATTLE_BACKGROUND_DEFINITION.fallbackImagePath") && battleScreenStylesSource.includes("var(--battle-background-image)") && battleScreenStylesSource.includes("var(--battle-background-fallback-image)") && battleScreenStylesSource.includes("background-size:") && battleScreenStylesSource.includes("cover") && existsSync(resolve(root, `public${battleBackgroundDefinition.imagePath}`)) && existsSync(resolve(root, `public${battleBackgroundDefinition.fallbackImagePath}`)));
+assertScenario("Battle character portraits should be scaled up through CSS only", battleScreenStylesSource.includes("--battle-character-size: clamp(9.8rem, 17.5vw, 15rem)") && battleScreenStylesSource.includes("--battle-character-image-scale: 132%") && battleScreenStylesSource.includes(".count3") && battleScreenStylesSource.includes("width: var(--battle-character-size)") && !battleScreenStylesSource.includes("width: 5.9rem"));
+assertScenario("Battle character portraits should shift right without moving party containers or status boards", battleScreenSource.includes("styles.characterPortraitLayer") && battleScreenStylesSource.includes("--battle-character-horizontal-shift: clamp(5.4rem, 8vw, 8.4rem)") && battleScreenStylesSource.includes(".characterPortraitLayer") && battleScreenStylesSource.includes("transform: translateX(var(--battle-character-horizontal-shift))") && battleScreenStylesSource.includes("left: clamp(0.75rem, 3vw, 3rem)") && battleScreenStylesSource.includes("right: clamp(0.75rem, 3vw, 3rem)") && !battleScreenStylesSource.includes("--battle-party-horizontal-shift") && !battleScreenStylesSource.includes("var(--battle-party-horizontal-shift)") && !/\.statusBoard\s*\{[^}]*translateX/.test(battleScreenStylesSource) && battleScreenStylesSource.includes(".player.slot1") && battleScreenStylesSource.includes("right: 34%") && battleScreenStylesSource.includes(".enemy.slot1") && battleScreenStylesSource.includes("left: 34%"));
+assertScenario("Battle character portraits should not render old oval placeholder bodies shadows or mojibake labels", !battleScreenSource.includes("combatantInitial") && !battleScreenSource.includes("styles.characterFace") && !battleScreenSource.includes("styles.actorCursor") && !battleScreenSource.includes("styles.characterShadow") && !battleScreenStylesSource.includes(".characterFace") && !battleScreenStylesSource.includes(".actorCursor") && !battleScreenStylesSource.includes(".characterShadow") && !battleScreenStylesSource.includes(".resting .characterToken::after") && !battleScreenStylesSource.includes("radial-gradient(circle at 50% 68%, #e6a13c"));
+assertScenario("Battle development UI should be gated from production builds", battleScreenSource.includes('process.env.NODE_ENV === "development"') && battleScreenSource.includes("isBattleDevelopmentUiEnabled ? (") && battleScreenSource.includes("BattleActionOrderIndicator") && battleScreenSource.includes("debugBadge"));
+assertScenario("BattleScreen should prevent default scrolling and stop duplicate key propagation", battleScreenSource.includes("event.preventDefault()") && battleScreenSource.includes("event.stopPropagation()") && battleScreenSource.includes('window.addEventListener("keydown", handleKeyDown, { capture: true })') && battleScreenSource.includes('window.removeEventListener("keydown", handleKeyDown, { capture: true })') && !battleScreenSource.includes("onKeyDownCapture={handleKeyDown}"));
 assertScenario("BattleScreen should ignore repeated keyboard events", battleScreenSource.includes("event.repeat"));
 assertScenario("BattleScreen should ignore typing targets", battleScreenSource.includes("isBattleKeyboardInputTarget") && battleScreenSource.includes('tagName === "input"') && battleScreenSource.includes('tagName === "textarea"') && battleScreenSource.includes('tagName === "select"') && battleScreenSource.includes("isContentEditable"));
 assertScenario("BattleScreen keyboard confirm should prioritize post battle panels before logs and actions", battleScreenKeyboardSource.indexOf('postBattleView === "completed"') < battleScreenKeyboardSource.indexOf("if (canAdvanceBattle)") && battleScreenKeyboardSource.indexOf('postBattleView === "result"') < battleScreenKeyboardSource.indexOf("if (canAdvanceBattle)") && battleScreenKeyboardSource.indexOf('postBattleView === "outcome"') < battleScreenKeyboardSource.indexOf("if (canAdvanceBattle)"));
@@ -1592,13 +1962,27 @@ assertScenario("BattleDevClient should delegate battle operations to BattleConta
 assertScenario("BattleDevClient should keep development-only reward definition outside BattleContainer", battleDevClientSource.includes("DEV_BATTLE_REWARD_DEFINITION") && !battleContainerSource.includes("partyExperience: 120") && !battleContainerSource.includes("earnedFe: 80"));
 assertScenario("Recipe Map definition should own walking map locations as data", recipeMapDefinitionSource.includes("type RecipeMapLandmarkDefinition") && recipeMapDefinitionSource.includes("RECIPE_MAP_DEFINITION") && recipeMapDefinitionSource.includes("landmarks:") && recipeMapDefinitionSource.includes('id: "food-town"') && recipeMapDefinitionSource.includes('id: "sakura-road"'));
 assertScenario("App page should define Sakura Road as a three-stage dungeon", appPageSource.includes("const sakuraRoadDungeon") && appPageSource.includes("sakura_road_stage_1") && appPageSource.includes("sakura_road_stage_2") && appPageSource.includes("sakura_road_stage_3") && appPageSource.includes("isBoss: true"));
-assertScenario("App page should use GameView for title, food town, map, Sakura Road, Sakura stage, dungeon, and battle", appPageSource.includes('type GameView') && appPageSource.includes('{ type: "title" }') && appPageSource.includes('{ type: "food-town" }') && appPageSource.includes('{ type: "recipe-map" }') && appPageSource.includes('{ type: "sakura-road"; returnState?: DungeonReturnState }') && appPageSource.includes('{ type: "sakura-stage"; returnState?: SakuraStageReturnState }') && appPageSource.includes('{ type: "dungeon"; dungeonId: DungeonId }') && appPageSource.includes('{ type: "battle"; battleInput: BattleInput }') && !appPageSource.includes('type: "battle-transition"'));
-assertScenario("App page should start from title and use a single begin action", appPageSource.includes('useState<GameView>({ type: "title" })') && appPageSource.includes("handleBeginGame") && appPageSource.includes("はじめる"));
-assertScenario("App page should load or create save data before entering saved exploration", appPageSource.includes("hasLoadablePlayerSave") && appPageSource.includes("continuePlayerSave") && appPageSource.includes("startNewPlayerSave") && appPageSource.includes("enterSavedGame(saveData)") && appPageSource.includes("restoreGameViewFromSaveData"));
+assertScenario("App page should use GameView for title, food town, map, exploration, Sakura Road, Sakura stage, dungeon, and battle", appPageSource.includes('type GameView') && appPageSource.includes('{ type: "title" }') && appPageSource.includes('{ type: "food-town" }') && appPageSource.includes('{ type: "recipe-map" }') && appPageSource.includes('{ type: "exploration"; areaId: ExplorationAreaId; runKind: ExplorationRunKind; returnState?: ExplorationState }') && appPageSource.includes('{ type: "sakura-road"; returnState?: DungeonReturnState }') && appPageSource.includes('{ type: "sakura-stage"; returnState?: SakuraStageReturnState }') && appPageSource.includes('{ type: "dungeon"; dungeonId: DungeonId }') && appPageSource.includes('{ type: "battle"; battleInput: BattleInput }') && !appPageSource.includes('type: "battle-transition"'));
+assertScenario("BGM ids should be defined as stable identifiers", bgmTypesSource.includes('export type BgmId') && bgmTypesSource.includes('"title"') && bgmTypesSource.includes('"foodTown"') && bgmTypesSource.includes('"worldMap"') && bgmTypesSource.includes('"miracleCooking"') && bgmTypesSource.includes('"sakuraRoad"') && bgmTypesSource.includes('"sakuraTown"') && bgmTypesSource.includes('"battle"'));
+assertScenario("BGM master should define all requested looped tracks in one place", bgmDefinitions.length === 8 && bgmDefinitions.every((definition) => definition.loop === true && definition.volume >= 0 && definition.volume <= 1) && bgmDefinitions.map((definition) => definition.id).join(",") === "title,opening,foodTown,worldMap,miracleCooking,sakuraRoad,sakuraTown,battle" && bgmDefinitions.map((definition) => definition.src).join(",") === "/audio/bgm/title.mp3,/audio/bgm/opening.mp3,/audio/bgm/food-town.mp3,/audio/bgm/world-map.mp3,/audio/bgm/miracle-cooking.mp3,/audio/bgm/sakura-road.mp3,/audio/bgm/sakura-town.mp3,/audio/bgm/battle.mp3");
+assertScenario("BGM assets directory should exist without requiring dummy mp3 files", existsSync(resolve(root, "public/audio/bgm")) && existsSync(resolve(root, "public/audio/bgm/README.md")));
+assertScenario("BGM resolver should map game views without Audio API access", resolveBgmIdForGameState({ gameView: { type: "title" }, isMiracleCookingOpen: false }) === "title" && resolveBgmIdForGameState({ gameView: { type: "food-town" }, isMiracleCookingOpen: false }) === "foodTown" && resolveBgmIdForGameState({ gameView: { type: "recipe-map" }, isMiracleCookingOpen: false }) === "worldMap" && resolveBgmIdForGameState({ gameView: { type: "exploration" }, isMiracleCookingOpen: false }) === "worldMap" && resolveBgmIdForGameState({ gameView: { type: "dungeon" }, isMiracleCookingOpen: false }) === "worldMap" && resolveBgmIdForGameState({ gameView: { type: "food-town" }, isMiracleCookingOpen: true }) === "miracleCooking" && resolveBgmIdForGameState({ gameView: { type: "sakura-road" }, isMiracleCookingOpen: true }) === "sakuraRoad" && resolveBgmIdForGameState({ gameView: { type: "sakura-stage" }, isMiracleCookingOpen: false }) === "sakuraTown" && resolveBgmIdForGameState({ gameView: { type: "battle" }, isMiracleCookingOpen: false }) === "battle" && !bgmResolverSource.includes("new Audio") && !bgmResolverSource.includes(".play("));
+assertScenario("App page should request BGM through resolver and a single controller responsibility", appPageSource.includes("resolveBgmIdForGameState") && appPageSource.includes("currentBgmId") && appPageSource.includes("<BgmController bgmId={currentBgmId}") && !appPageSource.includes("/audio/bgm/") && !appPageSource.includes("new Audio") && !appPageSource.includes(".play()") && !appPageSource.includes(".pause()"));
+assertScenario("Menu overlays should keep the current location BGM", appPageSource.includes("resolveBgmIdForGameState({") && appPageSource.includes("gameView,") && appPageSource.includes("isMiracleCookingOpen,") && !bgmResolverSource.includes("isMenuOpen"));
+assertScenario("BGM controller should own HTMLAudioElement playback safely", bgmControllerSource.includes('"use client"') && bgmControllerSource.includes("new Audio()") && bgmControllerSource.includes("audioRef") && bgmControllerSource.includes("currentBgmIdRef.current !== bgmId") && bgmControllerSource.includes("audioElement.loop = definition.loop") && bgmControllerSource.includes("audioElement.play()") && bgmControllerSource.includes(".catch(") && bgmControllerSource.includes('addEventListener("error"') && bgmControllerSource.includes('window.addEventListener("pointerdown"') && bgmControllerSource.includes('window.addEventListener("keydown"') && bgmControllerSource.includes("setInterval") && bgmControllerSource.includes("clearInterval"));
+assertScenario("BGM controller should be the only BGM audio API owner while title sound effects own SE playback", !battleContainerSource.includes("new Audio") && !battleScreenSource.includes("new Audio") && !foodTownSceneSource.includes("new Audio") && !recipeMapSceneSource.includes("new Audio") && !sakuraRoadSceneSource.includes("new Audio") && !sakuraStageSceneSource.includes("new Audio") && bgmDefinitionsSource.includes("getBgmDefinition") && titleSoundEffectsHookSource.includes("new Audio(definition.src)") && titleSoundEffectsHookSource.includes("play().catch"));
+assertScenario("App page should start from the formal title scene and expose separate title actions", appPageSource.includes('useState<GameView>({ type: "title" })') && appPageSource.includes("<TitleScene") && appPageSource.includes("handleStartNewGame") && appPageSource.includes("handleContinueGame") && appPageSource.includes("handleDeleteSaveData") && appPageSource.includes("removePlayerSaveData({ storage: localStorageAdapter })"));
+assertScenario("App page should load or create save data before entering saved exploration", appPageSource.includes("hasLoadablePlayerSave") && appPageSource.includes("continuePlayerSave") && appPageSource.includes("startNewPlayerSave") && appPageSource.includes("enterSavedGame(saveData") && appPageSource.includes("restoreGameViewFromSaveData"));
+assertScenario("Title scene should implement opening flow skipable menu and the requested title menu items", titleSceneSource.includes("OpeningController") && titleSceneSource.includes("SaveSelection") && openingControllerSource.includes("openingTimeline") && openingControllerSource.includes("delayMs: 5800") && titleSceneSource.includes("openingSeenStorageKey") && titleSceneSource.includes("skipOpening") && saveSelectionSource.includes("はじめから") && saveSelectionSource.includes("つづきから") && saveSelectionSource.includes("データ削除") && saveSelectionSource.includes("オプション"));
+assertScenario("Title images should be centralized and rendered through the formal title scene", titleImageDefinitionsSource.includes("TITLE_IMAGE_DEFINITIONS") && titleImageDefinitionsSource.includes('logo: "/images/title/tamagou-logo.png"') && titleImageDefinitionsSource.includes('background: "/images/title/title-background.png"') && existsSync(resolve(root, "public/images/title/tamagou-logo.png")) && existsSync(resolve(root, "public/images/title/title-background.png")) && titleSceneSource.includes("TITLE_IMAGE_DEFINITIONS.logo") && titleSceneSource.includes("TITLE_IMAGE_DEFINITIONS.background") && !titleSceneSource.includes('src="/images/title/tamagou-logo.png"') && !titleSceneSource.includes('src="/images/title/title-background.png"'));
+assertScenario("Title scene should replace provisional CSS book and background with image layout fallbacks", titleSceneSource.includes("TitleBackgroundImage") && titleSceneSource.includes("object-cover object-center") && titleSceneSource.includes("hasBackgroundImageError") && titleSceneSource.includes("hasLogoImageError") && !titleSceneSource.includes("scale-x-110 bg-[#f5dfac]") && !titleSceneSource.includes("rounded-[34px] border-[8px]"));
+assertScenario("Title menu should support keyboard mouse and gamepad cursor selection", titleMenuSource.includes("ArrowUp") && titleMenuSource.includes("ArrowDown") && titleMenuSource.includes("onMouseEnter") && titleMenuSource.includes("navigator.getGamepads") && titleMenuSource.includes("scale-[1.035]") && titleMenuSource.includes("brightness-110"));
+assertScenario("Title dialogs should provide start overwrite delete confirmation and option placeholders", titleDialogsSource.includes("StartNewConfirmDialog") && titleDialogsSource.includes("DeleteSaveDialog") && titleDialogsSource.includes("confirmStep: 1 | 2") && titleDialogsSource.includes("OptionDialog") && titleDialogsSource.includes("AudioOptionsPanel"));
+assertScenario("Title sound effects should be centralized and safe for missing files", titleSoundEffectsSource.includes("/audio/se/title-open.mp3") && titleSoundEffectsSource.includes("/audio/se/page-open.mp3") && titleSoundEffectsSource.includes("/audio/se/cursor.mp3") && titleSoundEffectsSource.includes("/audio/se/confirm.mp3") && titleSoundEffectsSource.includes("/audio/se/cancel.mp3") && titleSoundEffectsHookSource.includes("catch") && titleSoundEffectsHookSource.includes("Missing files"));
 assertScenario("App page should define Food Town facilities as data", appPageSource.includes("type FoodTownFacilityDefinition") && appPageSource.includes("const foodTownFacilities") && appPageSource.includes("hero_home") && appPageSource.includes("mayor_house") && appPageSource.includes("miracle_pot") && appPageSource.includes("recipe_map_exit"));
 assertScenario("App page should define Food Town facility positions and interaction radii", appPageSource.includes("interactionRadius") && appPageSource.includes("position: { x:") && appPageSource.includes("onInteractFacility={handleFoodTownFacilityInteract}"));
 assertScenario("App page should show party, levels, and FE in Food Town", appPageSource.includes("FoodTownView") && appPageSource.includes("partyFoods.map") && appPageSource.includes("food.level") && appPageSource.includes("activeSaveData.fe"));
-assertScenario("App page should allow Food Town and recipe map round trips through world routes and facility exit", appPageSource.includes("handleOpenRecipeMap") && appPageSource.includes('setGameView({ type: "recipe-map" })') && recipeMapDefinitionSource.includes('destinationId: "food-town"') && appPageSource.includes('setGameView({ type: "food-town" })') && appPageSource.includes('facility.id === "recipe_map_exit"'));
+assertScenario("App page should keep RecipeMapScene available while Food Town south exit starts exploration directly", appPageSource.includes("handleStartExploration") && appPageSource.includes('handleStartExploration("exploration-area-1")') && appPageSource.includes('setGameView({ type: "exploration", areaId, runKind })') && appPageSource.includes('setGameView({ type: "recipe-map" })') && recipeMapDefinitionSource.includes('destinationId: "food-town"') && appPageSource.includes('setGameView({ type: "food-town" })') && appPageSource.includes('facility.id === "recipe_map_exit"'));
 assertScenario("Exploration screens should render inside the shared 16:9 GameViewport", gameViewportSource.includes("width: \"min(100vw, calc(100vh * 16 / 9))\"") && gameViewportSource.includes("height: \"min(100vh, calc(100vw * 9 / 16))\"") && gameViewportSource.includes("overflow-hidden bg-black") && appPageSource.includes("<GameViewport>") && appPageSource.includes("</GameViewport>"));
 assertScenario("App page should keep menu state in React only", appPageSource.includes("isMenuOpen") && appPageSource.includes("currentMenuTab") && appPageSource.includes("useState<MenuTabId>") && !battleContainerSource.includes("MenuContainer") && !battleContainerSource.includes("currentMenuTab"));
 assertScenario("App page should allow menu only outside battle exploration scenes", appPageSource.includes('gameView.type === "food-town"') && appPageSource.includes('gameView.type === "recipe-map"') && appPageSource.includes('gameView.type === "sakura-road"') && appPageSource.includes('gameView.type === "sakura-stage"') && appPageSource.includes('gameView.type === "battle"') && appPageSource.includes("canOpenMenu") && appPageSource.includes("<BattleContainer"));
@@ -1608,31 +1992,46 @@ assertScenario("App page should prevent menu keyboard repeats and typing target 
 assertScenario("Menu components should render a two page cooking book with bookmarks", menuBookSource.includes("MenuPage") && menuBookSource.includes("lg:grid-cols-2") && menuBookSource.includes("bg-[#815126]") && menuBookSource.includes("MenuTabs") && menuTabsSource.includes("menuTabDefinitions"));
 assertScenario("Menu tabs should include all requested pages and click selection", menuTabsSource.includes('"formation"') && menuTabsSource.includes('"foods"') && menuTabsSource.includes('"encyclopedia"') && menuTabsSource.includes('"adventure-log"') && menuTabsSource.includes('"recipe-map"') && menuTabsSource.includes('"memos"') && menuTabsSource.includes('"save"') && menuTabsSource.includes('"options"') && menuTabsSource.includes("onClick={() => onSelectTab(tab.id)}"));
 assertScenario("Menu page should implement formation page and keep placeholders for other tabs", menuPageSource.includes('tab.id === "formation"') && menuPageSource.includes("FormationPage") && menuPageSource.includes("FoodSummaryCard") && menuPageSource.includes("formation.onSave") && menuPageSource.includes('tab.label') && !menuPageSource.includes("PlayerSaveData") && !menuPageSource.includes("BattleState"));
-assertScenario("Menu page should implement food list and detail page", menuPageSource.includes('tab.id === "foods"') && menuPageSource.includes("FoodListPage") && menuPageSource.includes("knownMoveNames") && menuPageSource.includes("miracleCookingCount") && menuPageSource.includes("isPartyMember"));
-assertScenario("Menu page should implement encyclopedia list and registered detail page", menuPageSource.includes('tab.id === "encyclopedia"') && menuPageSource.includes("EncyclopediaPage") && menuPageSource.includes("normalRecipeName") && menuPageSource.includes("No.{food.encyclopediaNo}"));
+assertScenario("Menu page should delegate owned food list rendering to the owned food page component", menuPageSource.includes('tab.id === "foods"') && menuPageSource.includes("OwnedFoodPage") && menuPageSource.includes("pageClassName={pageClassName}") && !menuPageSource.includes("knownMoveNames") && !menuPageSource.includes("getCurrentFoodStats") && !menuPageSource.includes("FoodDefinition"));
+assertScenario("Menu page should delegate encyclopedia rendering to the encyclopedia page component", menuPageSource.includes('tab.id === "encyclopedia"') && menuPageSource.includes("EncyclopediaPage") && menuPageSource.includes("pageClassName={pageClassName}") && !menuPageSource.includes("normalRecipeName") && !menuPageSource.includes("isDiscovered"));
 assertScenario("Menu components should not own battle save or engine responsibilities", !menuContainerSource.includes("BattleContainer") && !menuBookSource.includes("BattleState") && !menuTabsSource.includes("PlayerSaveData") && !menuPageSource.includes("savePlayerSaveData"));
 assertScenario("Menu display source should not contain unicode escape text", !/\\u[0-9a-fA-F]{4}/.test(menuBookSource) && !/\\u[0-9a-fA-F]{4}/.test(menuTabsSource) && !/\\u[0-9a-fA-F]{4}/.test(menuPageSource));
 assertScenario("Food display labels should provide Japanese rank and system labels outside MenuPage", foodDisplayLabelsSource.includes("getFoodRankLabel") && foodDisplayLabelsSource.includes("getFoodSystemLabel") && foodDisplayLabelsSource.includes("基本") && foodDisplayLabelsSource.includes("タマゴ") && appPageSource.includes("getFoodRankLabel(definition.rank)") && appPageSource.includes("getFoodSystemLabel(definition.system)") && !menuPageSource.includes('rank === "basic"') && !menuPageSource.includes('system === "egg"'));
+assertScenario("Food display labels should provide Japanese layer labels outside MenuPage", foodDisplayLabelsSource.includes("getFoodLayerLabel") && foodDisplayLabelsSource.includes("最下層") && foodDisplayLabelsSource.includes("中層") && !ownedFoodPageSource.includes('layer === "popularLowest"'));
 assertScenario("App page should provide party formation through the menu page", appPageSource.includes("MenuFormationPageData") && appPageSource.includes("menuFormationData") && appPageSource.includes("draftPartyInstanceIds") && appPageSource.includes("handleTogglePartyFormationFood") && appPageSource.includes("handleSavePartyFormation") && appPageSource.includes("formation={menuFormationData}"));
 assertScenario("App page should save party formation through save pure function and storage", appPageSource.includes("applyPartyFormationToPlayerSaveData") && appPageSource.includes("savePlayerSaveData") && appPageSource.indexOf("savePlayerSaveData({") < appPageSource.indexOf("setActiveSaveData(savedSaveData)"));
 assertScenario("App page should support party formation keyboard controls without BattleEngine changes", appPageSource.includes("event.repeat") && appPageSource.includes("event.preventDefault()") && appPageSource.includes("handleMenuKeyDown") && appPageSource.includes("activeSaveData.ownedFoods[partyFormationCursorIndex]"));
-assertScenario("App page should provide food list data from save data and masters", appPageSource.includes("MenuFoodListPageData") && appPageSource.includes("menuFoodListData") && appPageSource.includes("activeSaveData.ownedFoods.map") && appPageSource.includes("definition.spritePath") && appPageSource.includes("partyInstanceIds.has(food.instanceId)"));
-assertScenario("App page should resolve food detail moves from MoveDefinition", appPageSource.includes("getMoveDefinition") && appPageSource.includes("food.knownMoveIds.map") && appPageSource.includes("getMoveDefinition(moveIdValue).name"));
+assertScenario("App page should provide owned food list data through the ViewModel pure function", appPageSource.includes("MenuFoodListPageData") && appPageSource.includes("menuFoodListData") && appPageSource.includes("createOwnedFoodListViewModel") && appPageSource.includes("ownedFoods: activeSaveData.ownedFoods") && appPageSource.includes("heroInstanceId: activeSaveData.heroInstanceId") && !appPageSource.includes("menuFoodListItems") && !appPageSource.includes("selectedFoodListDetail") && !appPageSource.includes("getMoveDefinition"));
+assertScenario("Owned food UI should render ViewModel data without direct master lookups or stat calculation", ownedFoodPageSource.includes("OwnedFoodPageData") && ownedFoodPageSource.includes("displayName") && ownedFoodPageSource.includes("修飾詞") && ownedFoodPageSource.includes("主人公") && ownedFoodPageSource.includes("編成中") && ownedFoodPageSource.includes("FoodDetailModal") && !ownedFoodPageSource.includes("foodCatalog") && !ownedFoodPageSource.includes("FoodDefinition") && !ownedFoodPageSource.includes("getCurrentFoodStats") && !ownedFoodPageSource.includes("getLevelFromExperience"));
 assertScenario("App page should manage food detail state inside menu only", appPageSource.includes("selectedFoodListInstanceId") && appPageSource.includes("isFoodDetailOpen") && appPageSource.includes('currentMenuTab === "foods"') && appPageSource.includes("setIsFoodDetailOpen(false)") && !battleContainerSource.includes("selectedFoodListInstanceId") && !battleContainerSource.includes("isFoodDetailOpen"));
-assertScenario("App page should build encyclopedia from foodCatalog and discoveredFoodIds", appPageSource.includes("MenuEncyclopediaPageData") && appPageSource.includes("menuEncyclopediaData") && appPageSource.includes("activeSaveData.discoveredFoodIds") && appPageSource.includes(".sort((a, b) => a.encyclopediaNo - b.encyclopediaNo)") && appPageSource.includes("totalCount: foodCatalog.length"));
-assertScenario("App page should show encyclopedia detail only for discovered foods", appPageSource.includes("selectedEncyclopediaFoodId") && appPageSource.includes("isEncyclopediaDetailOpen") && appPageSource.includes("!activeSaveData.discoveredFoodIds.includes(selectedEncyclopediaFoodId)") && appPageSource.includes("normalRecipeName") && appPageSource.includes("foodDefinition.name"));
+assertScenario("Owned food ViewModel should list every owned FoodInstance including duplicate FoodIds separately", ownedFoodViewModel.foods.length === 3 && ownedFoodViewModel.foods.filter((food) => food.foodName === "ぱん").length === 2 && ownedPartyBreadItem?.instanceId !== ownedWaitingBreadItem?.instanceId);
+assertScenario("Owned food ViewModel should expose per-instance level modifier inherited stats and known moves", ownedPartyBreadItem?.level === 1 && ownedPartyBreadItem?.modifierName === spicyModifierDefinition?.name && ownedFoodDetail?.modifier.name === spicyModifierDefinition?.name && ownedFoodDetail?.inheritedStatBonuses.attack === 2 && ownedFoodDetail?.moves.map((move) => move.name).join(",") === breadMoveDefinition?.name);
+assertScenario("Owned food ViewModel should distinguish hero and party by FoodInstanceId not FoodId", ownedHeroItem?.isHero === true && ownedHeroItem?.displayName === "タマゴゥ！" && ownedPartyBreadItem?.isInParty === true && ownedWaitingBreadItem?.isInParty === false);
+assertScenario("Owned food ViewModel should calculate final stats and experience progress with existing growth functions", ownedFoodDetail?.finalStats.hp === expectedOwnedBreadStats.hp && ownedFoodDetail?.experienceProgress.current === 0 && ownedFoodDetail?.experienceProgress.nextLevelExperience !== null);
+assertScenario("Owned food ViewModel should keep selection state and use display names without changing FoodDefinition names", ownedPartyBreadItem?.isSelected === true && foodCatalog.find((food) => food.id === "food_bread")?.name === "ぱん" && ownedPartyBreadItem?.displayName !== foodCatalog.find((food) => food.id === "food_bread")?.name);
+assertScenario("Owned food ViewModel should own instance definition modifier move and party conversion logic", ownedFoodViewModelSource.includes("createOwnedFoodListViewModel") && ownedFoodViewModelSource.includes("getCurrentFoodStats") && ownedFoodViewModelSource.includes("getLevelFromExperience") && ownedFoodViewModelSource.includes("createModifierViewModel") && ownedFoodViewModelSource.includes("resolveOwnedFoodDisplayName") && ownedFoodViewModelSource.includes("partyInstanceIdSet.has(foodInstance.instanceId)") && ownedFoodViewModelSource.includes("foodInstance.instanceId === heroInstanceId"));
+assertScenario("App page should build encyclopedia through the ViewModel pure function", appPageSource.includes("createEncyclopediaPageViewModel") && appPageSource.includes("activeSaveData.discoveredFoodIds") && appPageSource.includes("selectedFoodId: isEncyclopediaDetailOpen ? selectedEncyclopediaFoodId : null") && !appPageSource.includes(".sort((a, b) => a.encyclopediaNo - b.encyclopediaNo)") && !appPageSource.includes("!activeSaveData.discoveredFoodIds.includes(selectedEncyclopediaFoodId)") && !appPageSource.includes("normalRecipeName"));
+assertScenario("Encyclopedia UI should render ViewModel data without owning discovery judgement", encyclopediaPageSource.includes("EncyclopediaPageData") && encyclopediaPageSource.includes("isSilhouette") && encyclopediaPageSource.includes("brightness-0") && encyclopediaPageSource.includes("習得可能Skill") && encyclopediaPageSource.includes("修飾詞") && !encyclopediaPageSource.includes("discoveredFoodIds") && !encyclopediaPageSource.includes("FoodDefinition") && !encyclopediaPageSource.includes("foodCatalog"));
+assertScenario("Encyclopedia ViewModel should display every FoodDefinition in encyclopedia number order", hiddenEncyclopediaViewModel.foods.length === foodCatalog.length && hiddenEncyclopediaViewModel.totalCount === foodCatalog.length && hiddenEncyclopediaViewModel.foods.every((food, index, foods) => index === 0 || foods[index - 1].encyclopediaNo < food.encyclopediaNo));
+assertScenario("Encyclopedia ViewModel should reveal discovered list item name and image", discoveredFoodListItem?.name === "タマゴ" && discoveredFoodListItem?.portraitSrc === "/images/characters/foods/food_egg.png" && discoveredFoodListItem?.isSilhouette === false);
+assertScenario("Encyclopedia ViewModel should mask undiscovered list item as question marks and silhouette", hiddenFoodListItem?.name === "？？？" && hiddenFoodListItem?.portraitSrc === "/images/characters/foods/food_chicken.png" && hiddenFoodListItem?.isSilhouette === true);
+assertScenario("Encyclopedia ViewModel should mask undiscovered detail fields", hiddenFoodDetail?.name === "？？？" && hiddenFoodDetail?.description === "？？？" && hiddenFoodDetail?.rank === "？？？" && hiddenFoodDetail?.system === "？？？" && hiddenFoodDetail?.stats === "？？？" && hiddenFoodDetail?.moveNames === "？？？" && hiddenFoodDetail?.modifierNames === "？？？" && hiddenFoodDetail?.isSilhouette === true);
+assertScenario("Encyclopedia ViewModel should reveal discovered detail fields from FoodDefinition and masters", discoveredFoodDetail?.name === "タマゴ" && discoveredFoodDetail?.description === eggEncyclopediaDescription && discoveredFoodDetail?.rank === "基本" && discoveredFoodDetail?.system === "タマゴ" && discoveredFoodDetail?.stats !== "？？？" && discoveredFoodDetail?.stats.hp === eggDefinitionForEncyclopedia?.baseStats.hp && Array.isArray(discoveredFoodDetail?.moveNames) && discoveredFoodDetail.moveNames.length > 0 && Array.isArray(discoveredFoodDetail?.modifierNames) && discoveredFoodDetail.modifierNames.length === modifierDefinitions.length);
+assertScenario("Encyclopedia ViewModel should calculate discovered count and completion rate", discoveredEncyclopediaViewModel.discoveredCount === 2 && discoveredEncyclopediaViewModel.totalCount === 123 && discoveredEncyclopediaViewModel.completionRate === 2 / 123);
+assertScenario("Encyclopedia ViewModel should own discovery masking achievement and silhouette logic", encyclopediaViewModelSource.includes("createEncyclopediaPageViewModel") && encyclopediaViewModelSource.includes("createDiscoveredFoodIdSet") && encyclopediaViewModelSource.includes("UNKNOWN_TEXT") && encyclopediaViewModelSource.includes("isSilhouette") && encyclopediaViewModelSource.includes("completionRate") && encyclopediaViewModelSource.includes("sortByEncyclopediaNo"));
 assertScenario("App page should support encyclopedia keyboard detail return without save mutation", appPageSource.includes('currentMenuTab === "encyclopedia"') && appPageSource.includes("setIsEncyclopediaDetailOpen(false)") && appPageSource.includes("handleOpenEncyclopediaDetail") && !battleContainerSource.includes("selectedEncyclopediaFoodId") && !battleContainerSource.includes("isEncyclopediaDetailOpen"));
-assertScenario("Hero home should no longer own party formation UI", !appPageSource.includes("PartyFormationPanel") && !appPageSource.includes("onOpenPartyFormation") && appPageSource.includes("パーティ変更はメニューの「編成」から行えます。"));
+assertScenario("Hero home should no longer own party formation UI", !appPageSource.includes("PartyFormationPanel") && appPageSource.includes("パーティ変更はメニューの「編成」から行えます。"));
 assertScenario("App page should keep recipe map progress outside BattleState", appPageSource.includes("RecipeMapProgress") && appPageSource.includes("recipeMapProgress") && appPageSource.includes("setRecipeMapProgress") && !appPageSource.includes("BattleState &"));
-assertScenario("App page should render recipe map through the 3D walking scene", appPageSource.includes("RecipeMapScene") && appPageSource.includes("openedRecipeMapLandmarkId") && appPageSource.includes("handleRecipeMapLandmarkInteract") && !appPageSource.includes("onSelectLocation={handleLocationSelect}"));
-assertScenario("Recipe Map scene should use shared walking player and camera", recipeMapSceneSource.includes("<Canvas") && recipeMapSceneSource.includes("WorldWalkingPlayer") && recipeMapSceneSource.includes("WorldFollowCamera") && recipeMapSceneSource.includes("RecipeMapEnvironment"));
+assertScenario("App page should render recipe map through the recipe book scene and exploration through ExplorationScene", appPageSource.includes("RecipeMapScene") && appPageSource.includes("handleStartRecipeMapTravel") && appPageSource.includes('type: "exploration"') && appPageSource.includes("<ExplorationScene") && !appPageSource.includes("openedRecipeMapLandmarkId") && !appPageSource.includes("handleRecipeMapLandmarkInteract"));
+assertScenario("Recipe Map scene should use recipe book components instead of 3D walking", recipeMapSceneSource.includes("RecipeBookMap") && !recipeMapSceneSource.includes("<Canvas") && !recipeMapSceneSource.includes("WorldWalkingPlayer") && !recipeMapSceneSource.includes("WorldFollowCamera"));
 assertScenario("World illustration object should render fixed transparent planes without billboards", worldIllustrationObjectSource.includes("WorldIllustrationObjectProps") && worldIllustrationObjectSource.includes("useTexture") && worldIllustrationObjectSource.includes("<planeGeometry") && worldIllustrationObjectSource.includes("meshBasicMaterial") && worldIllustrationObjectSource.includes("transparent") && !worldIllustrationObjectSource.includes("Billboard"));
 assertScenario("World navigation should map destination ids to world scenes", worldNavigationSource.includes("export type WorldDestinationId") && worldNavigationSource.includes('"recipe-map"') && worldNavigationSource.includes('"food-town"') && worldNavigationSource.includes('"sakura-road"') && worldNavigationSource.includes('"sakura-stage"') && worldNavigationSource.includes("getWorldSceneRoute") && worldNavigationSource.includes('{ type: "recipe-map" }') && worldNavigationSource.includes('{ type: "food-town" }') && worldNavigationSource.includes('{ type: "sakura-road" }') && worldNavigationSource.includes('{ type: "sakura-stage" }'));
 assertScenario("Recipe Map definition should collect scene layout data and destination ids", recipeMapDefinitionSource.includes("export const RECIPE_MAP_DEFINITION") && recipeMapDefinitionSource.includes("playerSpawn") && recipeMapDefinitionSource.includes("roads") && recipeMapDefinitionSource.includes("landmarks") && recipeMapDefinitionSource.includes("colliders") && recipeMapDefinitionSource.includes('id: "food-town"') && recipeMapDefinitionSource.includes('id: "sakura-road"') && recipeMapDefinitionSource.includes('name: "サクラ街道"') && recipeMapDefinitionSource.includes('confirmMessage: "サクラ街道へ行きますか？"') && recipeMapDefinitionSource.includes('destinationId: "food-town"') && recipeMapDefinitionSource.includes('destinationId: "sakura-road"') && recipeMapDefinitionSource.includes("/images/world/recipe-map/food-town.png") && recipeMapDefinitionSource.includes("/images/world/recipe-map/sakura-town.png") && recipeMapDefinitionSource.includes("interactionRadius"));
-assertScenario("Recipe Map scene should render definition data full-frame and remove placeholder entrance boxes", recipeMapSceneSource.includes("RECIPE_MAP_DEFINITION.landmarks.map") && recipeMapSceneSource.includes("RECIPE_MAP_DEFINITION.roads.map") && recipeMapSceneSource.includes("RECIPE_MAP_DEFINITION.playerSpawn") && recipeMapSceneSource.includes("<WorldIllustrationObject") && recipeMapSceneSource.includes("className=\"h-full w-full\"") && !recipeMapSceneSource.includes("<boxGeometry") && !recipeMapSceneSource.includes("WASD / 矢印キーで移動"));
-assertScenario("Recipe Map scene should inspect landmarks without battle responsibility", recipeMapSceneSource.includes("E しらべる") && recipeMapDefinitionSource.includes("confirmMessage") && !recipeMapSceneSource.includes("BattleContainer") && !recipeMapSceneSource.includes("createBattleState"));
-assertScenario("Recipe Map landmark panel should confirm with yes or no and navigate through world routes", appPageSource.includes("onConfirmLandmark") && appPageSource.includes("はい") && appPageSource.includes("いいえ") && appPageSource.includes("getWorldSceneRoute") && appPageSource.includes("setGameView(route)") && !appPageSource.includes("ダンジョンはまだ未実装です"));
-assertScenario("Recipe Map landmark panel should lock movement and close with Escape", appPageSource.includes("isInteractionLocked={isMenuOpen || openedRecipeMapLandmarkId !== null}") && appPageSource.includes('gameView.type === "recipe-map" && openedRecipeMapLandmarkId !== null') && appPageSource.includes("setOpenedRecipeMapLandmarkId(null)"));
+assertScenario("Recipe Map book definition should include chapter 1 nodes and route data", recipeMapDefinitionsSource.includes('id: "food-town"') && recipeMapDefinitionsSource.includes('id: "exploration-area-1"') && recipeMapDefinitionsSource.includes('id: "sakura-branch"') && recipeMapDefinitionsSource.includes('id: "mozzarella-town"') && recipeMapDefinitionsSource.includes("mainRouteNodeIds") && recipeMapDefinitionsSource.includes("routes:") && recipeMapDefinitionsSource.includes('routeType: "side"'));
+assertScenario("Recipe Map progress and ViewModel should own node state and locked masking", recipeMapProgressSource.includes("resolveRecipeMapNodeState") && recipeMapProgressSource.includes("canSelectRecipeMapNode") && recipeMapProgressSource.includes("canTravelToRecipeMapNode") && recipeMapProgressSource.includes("canWarpToRecipeMapNode") && recipeMapViewModelSource.includes("createRecipeMapViewModel") && recipeMapViewModelSource.includes("？？？") && recipeMapViewModelSource.includes("isSelectable") && recipeMapViewModelSource.includes("isTravelable"));
+assertScenario("Recipe Map book UI should render nodes routes marker details and controls from ViewModel", recipeBookMapSource.includes("createRecipeMapViewModel") && recipeBookMapSource.includes("RecipeMapRoute") && recipeBookMapSource.includes("RecipeMapNode") && recipeBookMapSource.includes("RecipeMapNodeDetails") && recipeBookMapSource.includes("RecipeMapControls") && recipeMapNodeSource.includes("RecipeMapPlayerMarker") && recipeMapRouteSource.includes("<path"));
+assertScenario("Recipe Map input and travel should be handled without battle responsibility", recipeBookMapSource.includes("findNextRecipeMapNodeByDirection") && recipeBookMapSource.includes("navigator.getGamepads") && recipeBookMapSource.includes("startRecipeMapTravel") && recipeMapNavigationSource.includes("RecipeMapTravelRequest") && appPageSource.includes("ExplorationScene") && !appPageSource.includes("RecipeExplorationPlaceholder") && !recipeBookMapSource.includes("BattleContainer") && !recipeBookMapSource.includes("createBattleState") && !appPageSource.includes("alert("));
+assertScenario("Recipe Map should support returning to Food Town before departure", appPageSource.includes("handleBackFromRecipeMap") && appPageSource.includes('setGameView({ type: "food-town" })') && recipeBookMapSource.includes("onBack") && recipeBookMapSource.includes('event.key === "Escape"'));
 assertScenario("Dungeon definition should describe common multi-map dungeon scene data", dungeonDefinitionSource.includes("export type DungeonMapDefinition") && dungeonDefinitionSource.includes("export type DungeonDefinition") && dungeonDefinitionSource.includes("initialMapId") && dungeonDefinitionSource.includes("maps: readonly DungeonMapDefinition[]") && dungeonDefinitionSource.includes("export type DungeonExitDestination") && dungeonDefinitionSource.includes('type: "world"') && dungeonDefinitionSource.includes('type: "dungeon-map"') && dungeonDefinitionSource.includes('type: "message"'));
 assertScenario("Dungeon definition should allow enemy symbols per map", dungeonDefinitionSource.includes("export type DungeonEnemySymbolDefinition") && dungeonDefinitionSource.includes("encounterId") && dungeonDefinitionSource.includes("radius") && dungeonDefinitionSource.includes("enemySymbols: readonly DungeonEnemySymbolDefinition[]"));
 const dungeonEncounterDefinitions = dungeonEncountersModule.dungeonEncounterDefinitions;
@@ -1642,34 +2041,36 @@ const dungeonEncounterEnemyFoodIds = dungeonEncounterDefinitions.flatMap((defini
 const foodIdSet = new Set(foodsModule.foodCatalog.map((food) => food.id));
 const sakuraRoadReferencedEncounterIds = [...sakuraRoadDefinitionSource.matchAll(/encounterId: "([^"]+)"/g)].map((match) => match[1]);
 assertScenario("Dungeon encounters should define unique non-empty Sakura Road encounter masters", dungeonEncountersSource.includes("export type DungeonEncounterDefinition") && dungeonEncountersSource.includes("DungeonEncounterEnemyDefinition") && dungeonEncountersSource.includes("rewardDefinition") && dungeonEncountersSource.includes("battleStateType") && dungeonEncounterIds.length === dungeonEncounterIdSet.size && dungeonEncounterDefinitions.every((definition) => definition.enemies.length >= 1 && definition.enemies.length <= 3));
-assertScenario("Dungeon encounters should include all Sakura Road encounter ids", ["sakura-road-normal-1", "sakura-road-normal-2", "sakura-road-normal-3"].every((encounterId) => dungeonEncounterIdSet.has(encounterId)) && sakuraRoadReferencedEncounterIds.every((encounterId) => dungeonEncounterIdSet.has(encounterId)));
+assertScenario("Dungeon encounters should include all Sakura Road encounter ids", ["sakura-road-normal-1", "sakura-road-normal-2", "sakura-road-midboss-conveyor-sushi"].every((encounterId) => dungeonEncounterIdSet.has(encounterId)) && sakuraRoadReferencedEncounterIds.every((encounterId) => dungeonEncounterIdSet.has(encounterId)));
 assertScenario("Dungeon encounters should reference known FoodIds", dungeonEncounterEnemyFoodIds.length > 0 && dungeonEncounterEnemyFoodIds.every((enemyFoodId) => foodIdSet.has(enemyFoodId)));
 assertScenario("Sakura stage boss encounter should be defined as a boss premium sushi battle", dungeonEncounterIdSet.has("sakura-stage-boss-premium-sushi") && dungeonEncountersSource.includes('id: "sakura-stage-boss-premium-sushi"') && dungeonEncountersSource.includes('battleStateType: "boss"') && dungeonEncountersSource.includes('foodId("food_premium_sushi")'));
 expectThrows("Dungeon encounter resolver should reject unknown encounter ids", () => dungeonEncountersModule.getDungeonEncounterDefinition("missing-encounter"));
-assertScenario("Dungeon enemy symbol should be display-only and battle-free", dungeonEnemySymbolSource.includes("DungeonEnemySymbol") && dungeonEnemySymbolSource.includes("WorldIllustrationObject") && dungeonEnemySymbolSource.includes("<planeGeometry") && !dungeonEnemySymbolSource.includes("BattleContainer") && !dungeonEnemySymbolSource.includes("createBattleState"));
-assertScenario("Dungeon scene should render shared dungeon walking and exits without battle responsibility", dungeonSceneSource.includes("DungeonScene") && dungeonSceneSource.includes("WorldWalkingPlayer") && dungeonSceneSource.includes("WorldFollowCamera") && dungeonSceneSource.includes("currentMap.exits") && dungeonSceneSource.includes("E しらべる") && dungeonSceneSource.includes("はい") && dungeonSceneSource.includes("いいえ") && !dungeonSceneSource.includes("BattleContainer") && !dungeonSceneSource.includes("createBattleState"));
-assertScenario("Dungeon scene should move between maps and reset player position", dungeonSceneSource.includes("currentMapId") && dungeonSceneSource.includes("setCurrentMapId") && dungeonSceneSource.includes('case "dungeon-map"') && dungeonSceneSource.includes("playerPositionRef.current.set(...currentMap.playerSpawn)") && dungeonSceneSource.includes("key={currentMap.id}") && dungeonSceneSource.includes("messageText"));
+assertScenario("Dungeon enemy symbol should chase return with common FoodId portraits and stay battle-free", dungeonEnemySymbolSource.includes("DungeonEnemySymbol") && dungeonEnemySymbolSource.includes("resolveFoodPortrait") && dungeonEnemySymbolSource.includes('DungeonEnemySymbolAiState = "idle" | "chase" | "return"') && dungeonEnemySymbolSource.includes("chaseStartDistance") && dungeonEnemySymbolSource.includes("chaseDurationSeconds") && dungeonEnemySymbolSource.includes("returnSpeed") && dungeonEnemySymbolSource.includes("spawnPosition") && dungeonEnemySymbolSource.includes("clampWorldPointToMovementBounds") && !dungeonEnemySymbolSource.includes("BattleContainer") && !dungeonEnemySymbolSource.includes("createBattleState"));
+assertScenario("Dungeon scene should render shared dungeon walking exits NPCs and chests without battle responsibility", dungeonSceneSource.includes("DungeonScene") && dungeonSceneSource.includes("WorldWalkingPlayer") && dungeonSceneSource.includes("WorldFollowCamera") && dungeonSceneSource.includes("createDungeonInteractions") && dungeonSceneSource.includes("しらべる") && dungeonSceneSource.includes("はなす") && dungeonSceneSource.includes("DungeonChestObject") && dungeonSceneSource.includes("DungeonNpcObject") && dungeonSceneSource.includes("はい") && dungeonSceneSource.includes("いいえ") && !dungeonSceneSource.includes("BattleContainer") && !dungeonSceneSource.includes("createBattleState"));
+assertScenario("Dungeon scene should move between maps clamp positions and reset enemy runtimes", dungeonSceneSource.includes("currentMapId") && dungeonSceneSource.includes("setCurrentMapId") && dungeonSceneSource.includes('case "dungeon-map"') && dungeonSceneSource.includes("clampWorldPointToMovementBounds") && dungeonSceneSource.includes("movementBounds={currentMap.movementBounds}") && dungeonSceneSource.includes("setEnemySymbolRenderData(createEnemySymbolRenderData") && dungeonSceneSource.includes("key={currentMap.id}") && dungeonSceneSource.includes("messageText"));
 assertScenario("Battle navigation should only define dungeon battle requests", battleNavigationSource.includes("export type BattleRequest") && battleNavigationSource.includes("encounterId") && battleNavigationSource.includes('returnScene: "dungeon"') && battleNavigationSource.includes("dungeonId") && battleNavigationSource.includes("mapId") && battleNavigationSource.includes("enemySymbolId") && battleNavigationSource.includes("playerPosition") && battleNavigationSource.includes("createDungeonBattleRequest") && !battleNavigationSource.includes("BattleDefinition") && !battleNavigationSource.includes("createBattleSession") && !battleNavigationSource.includes("completeBattleNavigation"));
 assertScenario("Battle session should create BattleDefinition from BattleRequest and encounter data", battleSessionSource.includes("export type BattleDefinition") && battleSessionSource.includes('battleType: "dungeon"') && battleSessionSource.includes("battleStateType") && battleSessionSource.includes("enemyParty") && battleSessionSource.includes("rewardDefinition") && battleSessionSource.includes("returnContext") && battleSessionSource.includes('returnScene: "dungeon"') && battleSessionSource.includes("getDungeonEncounterDefinition") && battleSessionSource.includes("createEncounterEnemyParty") && battleSessionSource.includes("request.encounterId") && battleSessionSource.includes("request.playerPosition") && !battleSessionSource.includes("createBattleState") && !battleSessionSource.includes("BattleContainer"));
+assertScenario("Dungeon encounter random rolls should be fixed before contact and reused by BattleSession", dungeonEncountersSource.includes("resolveDungeonEncounterEnemies") && battleNavigationSource.includes("encounterRandomRolls") && battleSessionSource.includes("request.encounterRandomRolls") && dungeonSceneSource.includes("encounterRandomRolls={encounterRandomRolls}") && dungeonSceneSource.includes("encounterRandomRolls: runtime?.encounterRandomRolls"));
 assertScenario("Battle session should preserve stage boss gate return context", battleNavigationSource.includes('"boss-gate"') && battleNavigationSource.includes("bossGateId") && battleNavigationSource.includes("defeatedBossGateIds") && battleSessionSource.includes('"boss-gate"') && battleSessionSource.includes("bossGateId") && battleSessionSource.includes("defeatedBossGateIds"));
 assertScenario("Dungeon scene should detect enemy contact and notify battle requests without Battle UI", dungeonSceneSource.includes("DungeonEnemyContactWatcher") && dungeonSceneSource.includes("distance <= playerRadius + symbol.radius") && dungeonSceneSource.includes("ignoredEnemySymbolId") && dungeonSceneSource.includes("敵があらわれた！") && dungeonSceneSource.includes("戦う") && dungeonSceneSource.includes("戦わない") && dungeonSceneSource.includes("createDungeonBattleRequest") && dungeonSceneSource.includes("onBattleRequest") && !dungeonSceneSource.includes("BattleScreen") && !dungeonSceneSource.includes("BattleContainer"));
-assertScenario("Sakura Road should be a three-map definition plus a thin DungeonScene wrapper", sakuraRoadDefinitionSource.includes("SAKURA_ROAD_DEFINITION") && sakuraRoadDefinitionSource.includes('initialMapId: "sakura-road-1"') && sakuraRoadDefinitionSource.includes('title: "サクラ街道 1"') && sakuraRoadDefinitionSource.includes('title: "サクラ街道 2"') && sakuraRoadDefinitionSource.includes('title: "サクラ街道 3"') && sakuraRoadDefinitionSource.includes('mapId: "sakura-road-2"') && sakuraRoadDefinitionSource.includes('mapId: "sakura-road-3"') && sakuraRoadDefinitionSource.includes("sakura-road-1-enemy-1") && sakuraRoadDefinitionSource.includes("sakura-road-2-enemy-1") && sakuraRoadDefinitionSource.includes("sakura-road-2-enemy-2") && sakuraRoadDefinitionSource.includes("sakura-road-3-enemy-1") && sakuraRoadDefinitionSource.includes("sakura-road-normal-1") && sakuraRoadDefinitionSource.includes("sakura-road-normal-2") && sakuraRoadDefinitionSource.includes("sakura-road-normal-3") && sakuraRoadDefinitionSource.includes('destinationId: "sakura-stage"') && sakuraRoadDefinitionSource.includes("サクラの町へ進みますか？") && sakuraRoadSceneSource.includes("<DungeonScene") && sakuraRoadSceneSource.includes("SAKURA_ROAD_DEFINITION") && !sakuraRoadSceneSource.includes("WorldWalkingPlayer") && !sakuraRoadSceneSource.includes("WorldFollowCamera"));
-assertScenario("Sakura Road maps should share a closer camera offset", sakuraRoadDefinitionSource.includes("const SAKURA_ROAD_CAMERA") && sakuraRoadDefinitionSource.includes("position: [0, 4.4, 5.2]") && sakuraRoadDefinitionSource.includes("fov: 42") && sakuraRoadDefinitionSource.includes("followHeight: 4.4") && sakuraRoadDefinitionSource.includes("trailingZ: 5.2") && sakuraRoadDefinitionSource.includes("camera: SAKURA_ROAD_CAMERA") && !sakuraRoadDefinitionSource.includes("followHeight: 8.4") && !sakuraRoadDefinitionSource.includes("trailingZ: 9.4"));
+assertScenario("Sakura Road should be a three-map side dungeon plus a thin DungeonScene wrapper", sakuraRoadDefinitionSource.includes("SAKURA_ROAD_DEFINITION") && sakuraRoadDefinitionSource.includes('initialMapId: "sakura-road-1"') && sakuraRoadDefinitionSource.includes("SAKURA_ROAD_IMAGE_DEFINITIONS") && sakuraRoadDefinitionSource.includes("/images/sakura-road/backgrounds/sakura-road-street.png") && sakuraRoadDefinitionSource.includes("/images/sakura-road/grounds/sakura-road-sand.png") && sakuraRoadDefinitionSource.includes("/images/sakura-road/objects/sakura-road-lantern.png") && sakuraRoadDefinitionSource.includes('title: "サクラ街道 1"') && sakuraRoadDefinitionSource.includes('title: "サクラ街道 2"') && sakuraRoadDefinitionSource.includes('title: "サクラ街道 3"') && sakuraRoadDefinitionSource.includes("SAKURA_ROAD_MAP_WIDTH = 72") && sakuraRoadDefinitionSource.includes('mapId: "sakura-road-2"') && sakuraRoadDefinitionSource.includes('mapId: "sakura-road-3"') && countMatches(sakuraRoadDefinitionSource, /id: "sakura-road-1-enemy-[^"]+"/g) === 2 && countMatches(sakuraRoadDefinitionSource, /id: "sakura-road-2-enemy-[^"]+"/g) === 3 && !sakuraRoadDefinitionSource.includes("sakura-road-3-enemy-1") && sakuraRoadDefinitionSource.includes("sakura-road-2-white-rice-recipe-chest") && sakuraRoadDefinitionSource.includes('rewardRecipeId: recipeId("recipe_food_white-rice")') && sakuraRoadDefinitionSource.includes('battleEncounterId: "sakura-road-midboss-conveyor-sushi"') && sakuraRoadDefinitionSource.includes('declineDestination: { type: "warp", mapId: "sakura-road-1" }') && !sakuraRoadDefinitionSource.includes('destinationId: "sakura-stage"') && sakuraRoadSceneSource.includes("<DungeonScene") && sakuraRoadSceneSource.includes("SAKURA_ROAD_DEFINITION") && !sakuraRoadSceneSource.includes("WorldWalkingPlayer") && !sakuraRoadSceneSource.includes("WorldFollowCamera"));
+assertScenario("Sakura Road maps should share a shallow horizontal camera wider walkable bounds and gentler enemy AI", sakuraRoadDefinitionSource.includes("const SAKURA_ROAD_CAMERA") && sakuraRoadDefinitionSource.includes("position: [0, 2.35, 9.5]") && sakuraRoadDefinitionSource.includes("fov: 38") && sakuraRoadDefinitionSource.includes("fixedLookAtZ: 0.08") && sakuraRoadDefinitionSource.includes("fixedZ: 9.5") && sakuraRoadDefinitionSource.includes("followZStrength: 0") && sakuraRoadDefinitionSource.includes("lookAtHeight: 1.22") && sakuraRoadDefinitionSource.includes("horizontalClamp") && sakuraRoadDefinitionSource.includes("width: SAKURA_ROAD_MAP_WIDTH") && sakuraRoadDefinitionSource.includes("framingZ: SAKURA_ROAD_BACKGROUND_Z") && sakuraRoadDefinitionSource.includes("movementBounds: SAKURA_ROAD_MOVEMENT_BOUNDS") && sakuraRoadDefinitionSource.includes("minZ: -3.8") && sakuraRoadDefinitionSource.includes("maxZ: 3.8") && sakuraRoadDefinitionSource.includes("SAKURA_ROAD_ENEMY_SPEED_RATIO = 0.62") && sakuraRoadDefinitionSource.includes("SAKURA_ROAD_ENEMY_RETURN_SPEED_RATIO = 0.6") && sakuraRoadDefinitionSource.includes("chaseStartDistance: 9.6") && sakuraRoadDefinitionSource.includes("chaseStopDistance: 12") && sakuraRoadDefinitionSource.includes("chaseDurationSeconds: 3") && sakuraRoadDefinitionSource.includes("returnSpeed: DEFAULT_PLAYER_SPEED_UNITS_PER_SECOND * SAKURA_ROAD_ENEMY_SPEED_RATIO * SAKURA_ROAD_ENEMY_RETURN_SPEED_RATIO") && !sakuraRoadDefinitionSource.includes("SAKURA_ROAD_ENEMY_SPEED_RATIO = 0.75") && !sakuraRoadDefinitionSource.includes("chaseSpeed: 3.4") && !sakuraRoadDefinitionSource.includes("followHeight: 8.4") && !sakuraRoadDefinitionSource.includes("trailingZ: 9.4"));
+assertScenario("World follow camera should clamp horizontal movement and snap on map reset keys", worldFollowCameraSource.includes("WorldFollowCameraHorizontalClamp") && worldFollowCameraSource.includes("clampCameraXToContent") && worldFollowCameraSource.includes("visibleHalfWidth") && worldFollowCameraSource.includes("MathUtils.clamp") && worldFollowCameraSource.includes("resetKey") && worldFollowCameraSource.includes("camera.position.copy(desiredCameraPosition)") && dungeonSceneSource.includes("horizontalClamp={currentMap.camera.horizontalClamp}") && dungeonSceneSource.includes("resetKey={currentMap.id}"));
 assertScenario("App page should navigate between recipe map, food town, and Sakura Road without persistent exploration headers", appPageSource.includes('gameView.type === "sakura-road"') && appPageSource.includes("SakuraRoadScene") && appPageSource.includes("handleNavigateWorldDestination") && appPageSource.includes("setGameView(route)") && !appPageSource.includes("<h1 className=\"text-3xl font-black text-[#563018] sm:text-5xl\">サクラ街道</h1>"));
-assertScenario("App page should route dungeon BattleRequest through BattleSession into BattleContainer and return to dungeon", appPageSource.includes('source: "dungeon-encounter"') && appPageSource.includes("createBattleSession(request)") && appPageSource.includes("createBattleStateFromBattleDefinition") && appPageSource.includes("enemyParty: battleDefinition.enemyParty") && appPageSource.includes("rewardDefinition: battleDefinition.rewardDefinition") && appPageSource.includes("const { battleDefinition } = gameView.battleInput") && appPageSource.includes("const { returnContext } = battleDefinition") && appPageSource.includes("playerPosition: returnContext.playerPosition") && appPageSource.includes("ignoredEnemySymbolId: returnContext.enemySymbolId") && appPageSource.includes("onBattleRequest={handleDungeonBattleRequest}") && appPageSource.includes("BattleContainer") && !appPageSource.includes("BattleNavigationPanel") && !appPageSource.includes("Battle終了（仮）") && !appPageSource.includes("completeBattleNavigation") && !appPageSource.includes("battleRequest: BattleRequest"));
+assertScenario("App page should route dungeon BattleRequest through BattleSession into BattleContainer and return to dungeon", appPageSource.includes('source: "dungeon-encounter"') && appPageSource.includes("createBattleSession(request)") && appPageSource.includes("createBattleStateFromBattleDefinition") && appPageSource.includes("enemyParty: battleDefinition.enemyParty") && appPageSource.includes("rewardDefinition: battleDefinition.rewardDefinition") && appPageSource.includes("const { battleDefinition } = gameView.battleInput") && appPageSource.includes("const { returnContext } = battleDefinition") && appPageSource.includes("playerPosition: returnContext.playerPosition") && appPageSource.includes("defeatedEnemySymbolIds") && appPageSource.includes("firstVictoryRecipeId") && appPageSource.includes("SAKURA_ROAD_DEFINITION.initialMapId") && appPageSource.includes("onBattleRequest={handleDungeonBattleRequest}") && appPageSource.includes("BattleContainer") && !appPageSource.includes("BattleNavigationPanel") && !appPageSource.includes("Battle終了（仮）") && !appPageSource.includes("completeBattleNavigation") && !appPageSource.includes("battleRequest: BattleRequest"));
 assertScenario("Development world debug menu should be gated to development and opened with F2", worldDebugMenuSource.includes('process.env.NODE_ENV !== "development"') && worldDebugMenuSource.includes('event.key !== "F2"') && worldDebugMenuSource.includes("event.repeat") && worldDebugMenuSource.includes("TEST"));
-assertScenario("Development world debug menu should expose direct scene and encounter shortcuts", worldDebugMenuSource.includes("フードタウン") && worldDebugMenuSource.includes("レシピマップ") && worldDebugMenuSource.includes("サクラ街道 1") && worldDebugMenuSource.includes("サクラステージ") && worldDebugMenuSource.includes("sakuraStageMaps.map") && worldDebugMenuSource.includes("sakura-road-normal-1") && worldDebugMenuSource.includes("sakura-road-normal-2") && worldDebugMenuSource.includes("sakura-road-normal-3"));
+assertScenario("Development world debug menu should expose direct scene and encounter shortcuts", worldDebugMenuSource.includes("フードタウン") && worldDebugMenuSource.includes("レシピマップ") && worldDebugMenuSource.includes("サクラ街道 1") && worldDebugMenuSource.includes("サクラステージ") && worldDebugMenuSource.includes("sakuraStageMaps.map") && worldDebugMenuSource.includes("sakura-road-normal-1") && worldDebugMenuSource.includes("sakura-road-normal-2") && worldDebugMenuSource.includes("sakura-road-midboss-conveyor-sushi"));
 assertScenario("App page should wire debug shortcuts without creating BattleState in the debug menu", appPageSource.includes("<WorldDebugMenu") && appPageSource.includes("handleDebugGoFoodTown") && appPageSource.includes("handleDebugGoRecipeMap") && appPageSource.includes("handleDebugGoSakuraRoadMap") && appPageSource.includes("handleDebugStartEncounter") && appPageSource.includes("createDungeonBattleRequest({") && appPageSource.includes("handleDungeonBattleRequest(createDungeonBattleRequest") && !worldDebugMenuSource.includes("createBattleState") && !worldDebugMenuSource.includes("createBattleSession"));
 assertScenario("App page should start real battles through BattleContainer", appPageSource.includes("BattleContainer") && appPageSource.includes("initialBattleState={gameView.battleInput.battleState}") && appPageSource.includes("onBattleComplete={handleBattleComplete}"));
-assertScenario("App page should create fresh dungeon battle input with existing battle factories", appPageSource.includes("createBattleState") && appPageSource.includes("beginPlayerCommandSelection") && appPageSource.includes("createDungeonBattleState") && appPageSource.includes("getPlayerBattleParty(saveData)"));
+assertScenario("App page should create fresh dungeon stage realtime input with production battle data", appPageSource.includes('source: "dungeon-stage"') && appPageSource.includes('battleEngine: "realtime"') && appPageSource.includes("getPlayerBattleParty(activeSaveData)") && appPageSource.includes("createEnemyInput("));
 assertScenario("App page should pass BattleContainer dependencies from outside", appPageSource.includes("rewardDefinition={gameView.battleInput.rewardDefinition}") && appPageSource.includes("foodDefinitions={foodCatalog}") && appPageSource.includes("experienceTables={experienceTables}") && appPageSource.includes("evolutionRules={sampleEvolutionRules}") && appPageSource.includes("moveDefinitions={sampleMoveDefinitions}"));
 assertScenario("App page should reflect saved PlayerSaveData and persist map progress after victory", appPageSource.includes("setActiveSaveData(result.savedPlayerSaveData)") && appPageSource.includes("applyDungeonStageClearToRecipeMapProgress") && appPageSource.includes("applyRecipeMapProgressToPlayerSaveData") && appPageSource.includes("savePlayerSaveData") && appPageSource.includes('result.outcome === "victory"'));
 assertScenario("App page should define Sakura Road recipe rewards as stage data", appPageSource.includes("recipeRewardIds") && appPageSource.includes('recipeId("recipe_food_chocolate")') && appPageSource.includes('recipeId("recipe_food_fried-chicken")') && appPageSource.includes('recipeId("recipe_food_toast")'));
 const appVictoryBranchStartIndex = appPageSource.indexOf('if (result.outcome === "victory" && stage)');
-assertScenario("App page should add recipe rewards only after victory without reapplying battle rewards", appPageSource.includes("applyRecipeRewardsToPlayerSaveData") && appPageSource.includes("recipeIds: stage.recipeRewardIds") && appPageSource.indexOf("applyRecipeRewardsToPlayerSaveData", appVictoryBranchStartIndex) > appVictoryBranchStartIndex && !appPageSource.includes("applyBattleRewardSummaryToPlayerSaveData"));
-assertScenario("App page should save map progress and recipe rewards in one post battle save", appPageSource.includes("saveDataWithStageRewards") && appPageSource.includes("saveData: saveDataWithStageRewards") && appPageSource.includes("didSaveStageRewards"));
+assertScenario("App page should add recipe rewards from the victory Result reward draft without reapplying battle rewards", appPageSource.includes("resolveBattleVictoryRecipeRewards") && appPageSource.includes("applyBattleResultRecipeRewardsForPresentation") && appPageSource.includes("recipeIds: stage?.recipeRewardIds ?? []") && appPageSource.indexOf("applyRecipeRewardsToPlayerSaveData", appVictoryBranchStartIndex) < appVictoryBranchStartIndex && !appPageSource.includes("applyBattleRewardSummaryToPlayerSaveData"));
+assertScenario("App page should save map progress after Result completion without duplicating recipe rewards", appPageSource.includes("saveDataWithRecipeMapProgress") && appPageSource.includes("saveData: saveDataWithRecipeMapProgress") && appPageSource.includes("didSaveStageRewards") && !appPageSource.includes("saveDataWithStageRewards"));
 assertScenario("Food Town miracle pot should open the miracle cooking overlay by facility id", appPageSource.includes('facility.id === "miracle_pot"') && appPageSource.includes("setIsMiracleCookingOpen(true)") && appPageSource.includes("<MiracleCookingContainer") && appPageSource.includes("onCancel={handleCloseMiracleCooking}") && appPageSource.includes("onComplete={handleCompleteMiracleCooking}"));
-assertScenario("Food Town miracle cooking should lock exploration and menu while the overlay is open", appPageSource.includes("!isMiracleCookingOpen") && appPageSource.includes("isInteractionLocked={isMenuOpen || isFacilityPanelOpen || isMiracleCookingOpen}") && appPageSource.includes('key === "Escape" && gameView.type === "food-town" && isMiracleCookingOpen'));
+assertScenario("Food Town miracle cooking should lock exploration and menu while the overlay is open", appPageSource.includes("!isMiracleCookingOpen") && appPageSource.includes("isInteractionLocked={isMenuOpen || openedFacilityId !== null || isMiracleCookingOpen || storyEvent !== null || isExitChoiceOpen || isPresentationLocked}") && appPageSource.includes('key === "Escape" && gameView.type === "food-town" && isMiracleCookingOpen'));
 assertScenario("Food Town miracle cooking should use existing pure logic preview and execution service", miracleCookingContainerSource.includes("createMiracleCookingCandidates") && miracleCookingContainerSource.includes("createMiracleCookingPreview") && miracleCookingContainerSource.includes("executeMiracleCooking") && miracleCookingContainerSource.includes("doesMiracleCookingPreviewMatchExecution") && !miracleCookingContainerSource.includes("createMiracleCookingInheritanceResult"));
 assertScenario("Food Town miracle cooking should select parent FoodInstanceIds without duplicate or over-3 selection", miracleCookingContainerSource.includes("MAX_PARENT_COUNT = 3") && miracleCookingContainerSource.includes("selectedParentIds") && miracleCookingContainerSource.includes("FoodInstanceId") && miracleCookingContainerSource.includes("current.includes(instanceId)") && miracleCookingContainerSource.includes("current.length >= MAX_PARENT_COUNT"));
 assertScenario("Food Town miracle cooking should support two- and three-parent candidates without UI-side candidate branching", miracleCookingContainerSource.includes("parentInstances: selectedParents") && miracleCookingContainerSource.includes("sampleSpecialCookingRules") && miracleCookingContainerSource.includes("sampleGoldenCookingRules") && !miracleCookingContainerSource.includes('candidate.kind === "special"') && !miracleCookingContainerSource.includes('candidate.kind === "normal"'));
@@ -1681,28 +2082,57 @@ assertScenario("App page should unlock Sakura Town after final Sakura Road victo
 assertScenario("App page should keep battle-dev reward constants out of real connection", !appPageSource.includes("DEV_BATTLE_REWARD_DEFINITION"));
 assertScenario("App page should not own battle progression or reward save responsibility", !appPageSource.includes("advanceBattleActionResolution") && !appPageSource.includes("runBattleTurn") && !appPageSource.includes("runBattleRound") && !appPageSource.includes("applyBattleRewardSummaryToPlayerSaveData") && !appPageSource.includes("applyBattleDefeatPenaltyToPlayerSaveData"));
 assertScenario("App page should render Food Town through the 3D scene component", appPageSource.includes("FoodTownScene") && foodTownSceneSource.includes("<Canvas") && foodTownSceneSource.includes("FoodTownEnvironment") && foodTownSceneSource.includes("FoodTownPlayer") && foodTownSceneSource.includes("FoodTownCamera"));
-assertScenario("Shared world player should use the specified 2D character sprite as a billboard", worldWalkingPlayerSource.includes("/images/characters/foods/food_egg/idle-front.png") && worldWalkingPlayerSource.includes("<Billboard") && worldWalkingPlayerSource.includes("<planeGeometry"));
+assertScenario("Shared world player should use the formal Tamagou sprite as a billboard", worldWalkingPlayerSource.includes("HERO_PLAYER_SPRITE_SRC") && worldWalkingPlayerSource.includes("<Billboard") && worldWalkingPlayerSource.includes("<planeGeometry"));
 assertScenario("Shared world player movement should support WASD and arrow keys", worldWalkingPlayerSource.includes('"w"') && worldWalkingPlayerSource.includes('"a"') && worldWalkingPlayerSource.includes('"s"') && worldWalkingPlayerSource.includes('"d"') && worldWalkingPlayerSource.includes('"arrowup"') && worldWalkingPlayerSource.includes('"arrowdown"') && worldWalkingPlayerSource.includes('"arrowleft"') && worldWalkingPlayerSource.includes('"arrowright"'));
 assertScenario("Shared world player movement should prevent scrolling and ignore typing targets", worldWalkingPlayerSource.includes("event.preventDefault()") && worldWalkingPlayerSource.includes("isKeyboardInputTarget") && worldWalkingPlayerSource.includes("isContentEditable"));
 assertScenario("Shared world movement should normalize diagonal movement and resolve colliders", worldMovementSource.includes("normalizeWorldMovement") && worldMovementSource.includes("resolveWorldMovement") && worldMovementSource.includes("canOccupyWorldPoint") && worldMovementSource.includes("getNearestWorldInteractionTarget"));
-assertScenario("Food Town facilities should be inspected by E or Enter near the closest facility", worldWalkingPlayerSource.includes('key === "e"') && worldWalkingPlayerSource.includes('key === "enter"') && worldWalkingPlayerSource.includes("getNearestWorldInteractionTarget") && foodTownSceneSource.includes("E しらべる"));
+assertScenario("Shared world movement should allow escaping from an existing collider overlap", worldMovementSource.includes("isMovingAwayFromCurrentOverlaps") && worldMovementSource.includes("overlappingColliders") && worldMovementSource.includes("candidateDistance > currentDistance"));
+assertScenario("Food Town facilities should be entered or inspected by E or Enter near the closest target", worldWalkingPlayerSource.includes('key === "e"') && worldWalkingPlayerSource.includes('key === "enter"') && worldWalkingPlayerSource.includes("getNearestWorldInteractionTarget") && foodTownSceneSource.includes("getFoodTownFacilityPrompt") && foodTownSceneSource.includes("入る") && foodTownSceneSource.includes("調べる"));
 assertScenario("Food Town facility panel should open from interaction instead of facility click navigation", appPageSource.includes("openedFacilityId") && appPageSource.includes("isFacilityPanelOpen") && appPageSource.includes("handleFoodTownFacilityInteract") && !appPageSource.includes("onClick={() => facility.id"));
 assertScenario("Shared world player should expose motion state for future directional sprites", worldWalkingPlayerSource.includes("type WorldPlayerMotion") && worldWalkingPlayerSource.includes('facing: "up" | "down" | "left" | "right"') && worldWalkingPlayerSource.includes("isMoving"));
 assertScenario("Shared world walking animation should use delta time and only activate while moving", worldWalkingPlayerSource.includes("walkTimeRef.current += delta") && worldWalkingPlayerSource.includes("bounce") && worldWalkingPlayerSource.includes("rotation.z") && worldWalkingPlayerSource.includes("stretch"));
 assertScenario("Shared world player should render a local oval shadow that changes while walking", worldWalkingPlayerSource.includes("shadowRef") && worldWalkingPlayerSource.includes("<circleGeometry") && worldWalkingPlayerSource.includes("shadowScale"));
-assertScenario("Food Town facility panel should lock movement and further interactions", appPageSource.includes("isInteractionLocked={isMenuOpen || isFacilityPanelOpen || isMiracleCookingOpen}") && foodTownPlayerSource.includes("WorldWalkingPlayer") && worldWalkingPlayerSource.includes("pressedKeysRef.current.clear()") && worldWalkingPlayerSource.includes("nearestTargetId = isInteractionLocked"));
-assertScenario("Food Town facility panel should close with Escape before opening the menu", appPageSource.includes('key === "Escape" && gameView.type === "food-town" && openedFacilityId !== null') && appPageSource.includes("setOpenedFacilityId(null)"));
+assertScenario("Food Town facility panel should lock movement and further interactions", appPageSource.includes("isInteractionLocked={isMenuOpen || openedFacilityId !== null || isMiracleCookingOpen || storyEvent !== null || isExitChoiceOpen || isPresentationLocked}") && foodTownPlayerSource.includes("WorldWalkingPlayer") && worldWalkingPlayerSource.includes("pressedKeysRef.current.clear()") && worldWalkingPlayerSource.includes("nearestTargetId = isInteractionLocked"));
+assertScenario("Food Town indoor facilities should not exit with Escape", !appPageSource.includes('key === "Escape" && gameView.type === "food-town" && openedFacilityId !== null') && appPageSource.includes('key === "Escape" && gameView.type === "food-town" && isMiracleCookingOpen'));
 assertScenario("Old specific illustration objects should be removed", !foodTownIllustrationObjectExists && !recipeMapLandmarkObjectExists);
 assertScenario("Food Town mayor house should be defined as enlarged illustration data", foodTownEnvironmentSource.includes("FoodTownIllustrationDefinition") && foodTownEnvironmentSource.includes("FOOD_TOWN_ILLUSTRATION_DEFINITIONS") && foodTownEnvironmentSource.includes('id: "mayor-house"') && foodTownEnvironmentSource.includes("/images/world/food-town/mayor-house.png") && foodTownEnvironmentSource.includes("position: [0, 3.4, -7.15]") && foodTownEnvironmentSource.includes("rotationY: 0") && foodTownEnvironmentSource.includes("width: 9") && foodTownEnvironmentSource.includes("height: 6.8"));
-assertScenario("Food Town six facilities should be defined as enlarged illustration data", foodTownEnvironmentSource.includes('id: "hero-home"') && foodTownEnvironmentSource.includes("/images/world/food-town/player-house.png") && foodTownEnvironmentSource.includes("position: [-7.85, 3, 7.6]") && foodTownEnvironmentSource.includes("width: 6") && foodTownEnvironmentSource.includes('id: "inn"') && foodTownEnvironmentSource.includes("/images/world/food-town/inn.png") && foodTownEnvironmentSource.includes("width: 6.2") && foodTownEnvironmentSource.includes('id: "bakery"') && foodTownEnvironmentSource.includes("/images/world/food-town/bakery.png") && foodTownEnvironmentSource.includes("width: 5.2") && foodTownEnvironmentSource.includes('id: "researcher"') && foodTownEnvironmentSource.includes("/images/world/food-town/researcher-house.png") && foodTownEnvironmentSource.includes('id: "miracle-pot"') && foodTownEnvironmentSource.includes("/images/world/food-town/miracle-pot.png") && foodTownEnvironmentSource.includes("width: 4.2") && foodTownEnvironmentSource.includes("height: 4.2"));
+assertScenario("Food Town six facilities should be defined as enlarged illustration data", foodTownEnvironmentSource.includes('id: "hero-home"') && foodTownEnvironmentSource.includes("/images/world/food-town/player-house.png") && foodTownEnvironmentSource.includes("position: [-7.4, 3, 7.6]") && foodTownEnvironmentSource.includes("width: 6") && foodTownEnvironmentSource.includes('id: "inn"') && foodTownEnvironmentSource.includes("/images/world/food-town/inn.png") && foodTownEnvironmentSource.includes("position: [7.6, 3.1, 7.45]") && foodTownEnvironmentSource.includes("width: 6.2") && foodTownEnvironmentSource.includes('id: "bakery"') && foodTownEnvironmentSource.includes("/images/world/food-town/bakery.png") && foodTownEnvironmentSource.includes("width: 5.2") && foodTownEnvironmentSource.includes('id: "researcher"') && foodTownEnvironmentSource.includes("/images/world/food-town/researcher-house.png") && foodTownEnvironmentSource.includes('id: "miracle-pot"') && foodTownEnvironmentSource.includes("/images/world/food-town/miracle-pot.png") && foodTownEnvironmentSource.includes("width: 4.2") && foodTownEnvironmentSource.includes("height: 4.2"));
 assertScenario("Food Town scenery should have a separate data-driven illustration definition", foodTownEnvironmentSource.includes("export type FoodTownSceneryDefinition") && foodTownEnvironmentSource.includes("colliderId?: string") && foodTownEnvironmentSource.includes("export const FOOD_TOWN_SCENERY_DEFINITIONS: readonly FoodTownSceneryDefinition[]") && foodTownEnvironmentSource.includes("FOOD_TOWN_SCENERY_DEFINITIONS.map"));
 assertScenario("Food Town scenery should not mix unavailable scenery assets into building data", !foodTownEnvironmentSource.includes("/images/world/food-town/tree.png") && !foodTownEnvironmentSource.includes("/images/world/food-town/flower.png") && !foodTownEnvironmentSource.includes("/images/world/food-town/rock.png") && !foodTownEnvironmentSource.includes("/images/world/food-town/fence.png") && !foodTownEnvironmentSource.includes("/images/world/food-town/street-lamp.png") && !foodTownEnvironmentSource.includes("/images/world/food-town/sign.png") && !foodTownEnvironmentSource.includes("/images/world/food-town/bush.png"));
 assertScenario("Food Town registered scenery texture paths should be verified from definitions", foodTownSceneryDefinitionsSource.includes("FOOD_TOWN_SCENERY_DEFINITIONS") && Array.isArray(foodTownSceneryTexturePaths));
+assertScenario("Food Town ground texture paths should be centralized and asset placeholders documented", foodTownGroundDefinitionsSource.includes("FOOD_TOWN_GROUND_DEFINITION") && foodTownGroundDefinition.outsideGrass.texturePath === "/images/food-town/ground/outside-grass.png" && foodTownGroundDefinition.townSand.texturePath === "/images/food-town/ground/food-town-sand.png" && existsSync(resolve(root, "public/images/food-town/ground/README.md")));
+assertScenario("Food Town ground should render grass under circular sand with safe fallbacks", foodTownGroundSource.includes("FoodTownGround") && foodTownGroundSource.includes("TextureLoader") && foodTownGroundSource.includes("textureCache") && foodTownGroundSource.includes("RepeatWrapping") && foodTownGroundSource.includes("SRGBColorSpace") && foodTownGroundSource.includes("fallbackColor") && foodTownGroundSource.includes("<planeGeometry args={[outsideGrass.size[0], outsideGrass.size[1]]}") && foodTownGroundSource.includes("<circleGeometry args={[townSand.radius, 128]}") && foodTownGroundSource.includes("<ringGeometry args={[edgeRing.innerRadius, edgeRing.outerRadius, 128]}") && foodTownGroundDefinition.outsideGrass.size[0] >= 60 && foodTownGroundDefinition.outsideGrass.size[1] >= 60);
+assertScenario("Food Town ground should push loaded textures through React state into material maps", foodTownGroundSource.includes("type GroundTextureState") && foodTownGroundSource.includes("setTextureState({ status: \"loaded\", texture: nextTexture") && foodTownGroundSource.includes("const texture = textureState.status === \"loaded\" ? textureState.texture : null") && foodTownGroundSource.includes("material.map = texture") && foodTownGroundSource.includes("material.needsUpdate = true") && foodTownGroundSource.includes("map={texture ?? undefined}") && foodTownGroundSource.includes("key={texture ?"));
+assertScenario("Food Town ground should only cache successful textures and request redraws after loading", foodTownGroundSource.includes("const textureCache = new Map<string, Texture>()") && foodTownGroundSource.includes("useThree") && foodTownGroundSource.includes("invalidate()") && !foodTownGroundSource.includes("textureCache.set(definition.texturePath, null)") && !foodTownGroundSource.includes(".dispose()") && foodTownGroundSource.includes('color={texture ? "#ffffff" : definition.fallbackColor}'));
+assertScenario("Food Town environment should delegate ground rendering and keep old direct ground out", foodTownEnvironmentSource.includes("<FoodTownGround />") && !foodTownEnvironmentSource.includes("FOOD_TOWN_OUTER_RADIUS + 0.5") && !foodTownEnvironmentSource.includes("ringGeometry args={[FOOD_TOWN_OUTER_RADIUS"));
+assertScenario("Food Town entrance ground should bridge town sand into the outside grass", foodTownGroundDefinition.entranceBlend.position[2] > 12 && foodTownGroundDefinition.entranceBlend.length >= 5 && foodTownGroundDefinition.entranceBlend.position[1] > foodTownGroundDefinition.townSand.positionY && foodTownGroundDefinition.entranceBlend.position[1] > foodTownGroundDefinition.outsideGrass.positionY);
+assertScenario("Food Town town life should be data-driven outside the environment JSX", foodTownEnvironmentDefinitionsSource.includes("export const FOOD_TOWN_NPC_DEFINITIONS") && foodTownEnvironmentDefinitionsSource.includes("export const FOOD_TOWN_VISIBLE_NPC_DEFINITIONS") && foodTownEnvironmentDefinitionsSource.includes("export const FOOD_TOWN_DECORATION_DEFINITIONS") && foodTownEnvironmentDefinitionsSource.includes("export const FOOD_TOWN_ROAD_DEFINITIONS") && foodTownEnvironmentSource.includes("FOOD_TOWN_VISIBLE_NPC_DEFINITIONS.map") && foodTownEnvironmentSource.includes("FOOD_TOWN_DECORATION_DEFINITIONS.map") && foodTownEnvironmentSource.includes("FOOD_TOWN_ROAD_DEFINITIONS.map"));
+assertScenario("Food Town outdoor NPC definitions should keep facility owners indoors", foodTownNpcIds.length === new Set(foodTownNpcIds).size && ["mayor-boiled-flatfish", "clock-madam", "inn-egg-sandwich", "bakery-toast"].every((id) => !foodTownNpcIds.includes(id)) && ["唐揚げ", "白ご飯", "プリン", "牛乳", "チーズ", "トマト", "ラーメン", "目玉焼き", "ゼリー"].every((name) => foodTownNpcDefinitions.some((npc) => npc.name === name)));
+assertScenario("Food Town outdoor NPCs should define foot colliders dialogue FoodIds and safe waypoint walking", foodTownNpcDefinitions.every((npc) => Array.isArray(npc.colliderSize) && npc.colliderSize[0] <= 0.5 && npc.colliderSize[1] <= 0.4 && npc.interactionRadius <= 1.1 && npc.labelRadius >= npc.interactionRadius && typeof npc.characterId === "string" && typeof npc.foodId === "string" && !("texturePath" in npc) && typeof npc.dialogueId === "string" && foodTownDialogueIds.includes(npc.dialogueId) && dialoguePortraitCharacterIds.includes(npc.characterId) && npc.walk && npc.walk.waypoints.length >= 2 && npc.walk.moveSpeed > 0 && npc.walk.moveSpeed < 0.7));
+assertScenario("Food Town NPC visuals should be scaled separately from small foot colliders", foodTownNpcDefinitions.every((npc) => typeof npc.visualScale === "number" && npc.visualScale >= 2.2 && npc.visualScale <= 2.8 && Array.isArray(npc.colliderSize) && npc.colliderSize[0] <= 0.5 && npc.colliderSize[1] <= 0.4) && foodTownNpcObjectSource.includes("baseWidth * npc.visualScale") && foodTownNpcObjectSource.includes("baseHeight * npc.visualScale") && foodTownNpcObjectSource.includes("visualOffsetY"));
+assertScenario("Food Town NPC and dialogue portrait image files should resolve from common FoodIds", foodTownNpcDefinitions.every((npc) => existsSync(resolve(root, `public${foodPortraitDefinitionsModule.resolveFoodPortrait(npc.foodId, npc.name).portraitSrc}`))) && dialoguePortraitDefinitions.every((portrait) => existsSync(resolve(root, `public${portrait.portraitSrc}`)) || (portrait.characterId === "toast" && portrait.portraitSrc === foodPortraitDefinitionsModule.FOOD_PORTRAIT_FALLBACK_SRC && dialogueOverlaySource.includes("onError") && dialogueOverlaySource.includes("setHasImageError(true)"))));
+assertScenario("Food Town interiors should define five static NPC FoodIds and use the shared Stage2D indoor flow", foodTownInteriorDefinitions.length === 5 && foodTownInteriorDefinitions.map((definition) => definition.id).join(",") === "hero_home,mayor_house,bakery,researcher,inn" && foodTownInteriorDefinitions.every((definition) => definition.npc && typeof definition.npc.foodId === "string" && !("texturePath" in definition.npc) && definition.exit && definition.colliders.length >= 5) && foodTownInteriorSceneSource.includes("Stage2DScene") && foodTownInteriorSceneSource.includes("FOOD_TOWN_INTERIOR_2D_STAGE_DEFINITION") && foodTownInteriorSceneSource.includes("onStoryEventComplete"));
+assertScenario("Food Town story dialogues should include initial and repeat indoor conversations plus non-functional researcher and inn greetings", foodTownStorySource.includes('"mother-repeat"') && foodTownStorySource.includes('"mayor-repeat"') && foodTownStorySource.includes('"bakery-toast"') && foodTownStorySource.includes('"researcher-greeting"') && foodTownStorySource.includes('"inn-greeting"') && foodTownStorySource.includes("getFoodTownIndoorNpcStoryEvent"));
+assertScenario("Food Town decorations should keep non-tree life props and a clear entrance", foodTownDecorationIds.length === new Set(foodTownDecorationIds).size && ["bench", "crate", "barrel", "street-lamp", "sign", "fence", "gate", "herb-bed", "clock-tower", "steam", "bush", "grass", "flower"].every((kind) => foodTownDecorationDefinitions.some((decoration) => decoration.kind === kind)) && ["south-gate-left", "south-gate-right", "south-gate-crossbeam", "exit-sign", "exit-fence-left-3", "exit-fence-right-3"].every((id) => foodTownDecorationIds.includes(id)));
+assertScenario("Food Town outdoor should remove every tree object and keep no tree colliders", foodTownDecorationDefinitions.every((decoration) => decoration.kind !== "large-tree" && decoration.kind !== "tree" && decoration.kind !== "fruit-tree") && foodTownDecorationDefinitions.filter((decoration) => decoration.id.startsWith("outside-grove-")).length === 2 && foodTownDecorationDefinitions.filter((decoration) => decoration.id.startsWith("outside-grove-")).every((decoration) => decoration.kind === "bush" && Math.hypot(decoration.position[0], decoration.position[2]) > 14) && !foodTownMovementSource.includes("outside-grove-"));
+assertScenario("Food Town roads should keep the compact circular layout readable", foodTownRoadIds.length === new Set(foodTownRoadIds).size && ["central-plaza", "mayor-path", "home-to-plaza-path", "inn-to-plaza-path", "shop-street-path", "south-gate-path"].every((id) => foodTownRoadIds.includes(id)));
+assertScenario("Food Town decoration primitives should live in a display-only component", foodTownDecorationObjectSource.includes("FoodTownDecorationObject") && foodTownDecorationObjectSource.includes("large-tree") && foodTownDecorationObjectSource.includes("street-lamp") && foodTownDecorationObjectSource.includes("clock-tower") && foodTownDecorationObjectSource.includes("GrassObject") && !foodTownDecorationObjectSource.includes("FOOD_TOWN_COLLIDERS") && !foodTownDecorationObjectSource.includes("interactionRadius"));
+assertScenario("Food Town NPC objects should use common FoodId portrait textures and stay visual-only", foodTownNpcObjectSource.includes("FoodTownNpcObject") && foodTownNpcObjectSource.includes("resolveFoodPortrait(npc.foodId") && foodTownNpcObjectSource.includes("useTexture(portrait.portraitSrc)") && foodTownNpcObjectSource.includes("map={texture}") && foodTownNpcObjectSource.includes("npc.name") && !foodTownNpcObjectSource.includes("onInteract") && !foodTownNpcObjectSource.includes("interactionRadius") && !foodTownNpcObjectSource.includes("BattleContainer"));
 assertScenario("Food Town environment should render illustration definitions through the common component", foodTownEnvironmentSource.includes("FOOD_TOWN_ILLUSTRATION_DEFINITIONS.map") && foodTownEnvironmentSource.includes("<WorldIllustrationObject") && !foodTownEnvironmentSource.includes("MayorHouseIllustration"));
+assertScenario("Food Town building visuals should use per-building ground offsets without changing colliders", foodTownEnvironmentSource.includes("groundOffsetY?: number") && foodTownEnvironmentSource.includes("illustration.groundOffsetY") && foodTownEnvironmentSource.includes("groundOffsetY: -0.34") && foodTownEnvironmentSource.includes("groundOffsetY: -0.26") && foodTownEnvironmentSource.includes("groundOffsetY: -0.22") && foodTownEnvironmentSource.includes("<circleGeometry args={[1, 36]}"));
 assertScenario("Food Town mayor house should not be rendered as a box or billboard", !foodTownEnvironmentSource.includes('id: "mayor-house", position') && !foodTownEnvironmentSource.includes("<Billboard"));
 assertScenario("Food Town facility placeholder geometry should be removed from the environment", !foodTownEnvironmentSource.includes("<boxGeometry") && !foodTownEnvironmentSource.includes("<coneGeometry") && !foodTownEnvironmentSource.includes("<cylinderGeometry") && !foodTownEnvironmentSource.includes("<sphereGeometry"));
-assertScenario("Food Town facility colliders and interaction points should remain available", foodTownMovementSource.includes('{ id: "mayor-house", minX: -3.2, maxX: 3.2') && foodTownMovementSource.includes('{ id: "hero-home", minX: -10.35, maxX: -5.35') && foodTownMovementSource.includes('{ id: "miracle-pot", minX: -1.4, maxX: 1.4') && appPageSource.includes('id: "mayor_house"') && appPageSource.includes("interactionRadius"));
-assertScenario("Food Town camera should follow the player position smoothly through the shared camera", foodTownCameraSource.includes("WorldFollowCamera") && worldFollowCameraSource.includes("camera.position.lerp") && worldFollowCameraSource.includes("camera.lookAt") && foodTownSceneSource.includes("PerspectiveCamera") === false);
+assertScenario("Food Town facility colliders should use complete building blockers and hidden debug visuals", foodTownMovementSource.includes("FOOD_TOWN_DEBUG_COLLIDERS = false") && ["mayor-house-building", "hero-home-building", "inn-building", "bakery-building", "researcher-building", "miracle-pot"].every((id) => foodTownMovementSource.includes(id)) && !foodTownMovementSource.includes("mayor-house-left-wall") && !foodTownMovementSource.includes("hero-home-left-wall") && foodTownEnvironmentSource.includes("visible={FOOD_TOWN_DEBUG_COLLIDERS}"));
+assertScenario("Food Town enterable buildings should use expanded bounds-based interaction instead of door gaps", appPageSource.includes('id: "mayor_house"') && appPageSource.includes("interactionBounds") && appPageSource.includes("minX: -3.25") && appPageSource.includes("maxX: 10.2") && appPageSource.includes('id: "mayor_hidden_chest"') && worldMovementSource.includes("interactionBounds") && worldMovementSource.includes("Math.max(target.interactionBounds.minX - point.x"));
+assertScenario("Food Town story should define progress states objectives and speaker-id event dialogue outside React components", foodTownStorySource.includes("export type FoodTownStoryProgress") && foodTownStorySource.includes('"talk-to-mother"') && foodTownStorySource.includes('"talk-to-mayor"') && foodTownStorySource.includes('"ready-to-depart"') && foodTownStoryModule.getFoodTownStoryObjective("talk-to-mother") === "お母さんと話そう" && foodTownStoryModule.getFoodTownStoryObjective("talk-to-mayor") === "町長さんの家へ行こう" && foodTownStoryModule.getFoodTownStoryObjective("ready-to-depart") === "サクラの町へ向かおう" && foodTownStoryModule.getFoodTownStoryEvent("mother-intro").speakerName === "お母さん" && foodTownStoryModule.getFoodTownStoryEvent("mayor-departure").speakerName === "カレイの煮付け" && foodTownStoryModule.getFoodTownStoryEvent("mother-intro").partnerCharacterId === "clock-madam" && foodTownStoryModule.getFoodTownStoryEvent("mayor-departure").partnerCharacterId === "simmered-flounder" && foodTownStoryModule.getFoodTownStoryEvent("mother-intro").lines.some((line) => line.speakerId === "hero-tamagou") && foodTownStoryModule.getFoodTownStoryEvent("mayor-departure").lines.some((line) => line.speakerId === "hero-tamagou"));
+assertScenario("Food Town outdoor dialogue should be data-driven with speaker ids", foodTownDialoguesSource.includes("FOOD_TOWN_DIALOGUES") && foodTownDialogueIds.length === new Set(foodTownDialogueIds).size && foodTownDialogueDefinitions.every((dialogue) => dialogue.partnerCharacterId && dialogue.lines.length >= 2 && dialogue.lines.every((line) => typeof line.speakerId === "string" && typeof line.text === "string" && line.text.length > 0)));
+assertScenario("Dialogue portraits overlay and voice hooks should centralize conversation UI", dialoguePortraitDefinitionsSource.includes("DIALOGUE_PORTRAIT_DEFINITIONS") && ["hero-tamagou", "clock-madam", "simmered-flounder", "fried-chicken", "white-rice", "pudding", "milk", "cheese", "tomato", "ramen", "fried-egg", "jelly"].every((id) => dialoguePortraitCharacterIds.includes(id)) && dialogueOverlaySource.includes("DialogueOverlay") && dialogueOverlaySource.includes("DialoguePortrait") && dialogueOverlaySource.includes("speakerId") && dialogueOverlaySource.includes("brightness-[0.78]") && dialogueOverlaySource.includes("dialogue-speaker") && dialogueOverlaySource.includes("Enter") && dialogueOverlaySource.includes("Spacebar") && dialogueOverlaySource.includes('"E"') && dialogueOverlaySource.includes("navigator.getGamepads") && dialogueOverlaySource.includes("resolveDialogueVoiceSrc") && dialogueOverlaySource.includes("activeVoiceRef"));
+assertScenario("Food Town story should route mother and mayor facility events by current progress", foodTownStoryModule.getFoodTownStoryFacilityEvent("talk-to-mother", "hero_home") === "mother-intro" && foodTownStoryModule.getFoodTownStoryFacilityEvent("talk-to-mayor", "mayor_house") === "mayor-departure" && foodTownStoryModule.getFoodTownStoryFacilityEvent("ready-to-depart", "hero_home") === null && foodTownStoryModule.getNextFoodTownStoryProgressAfterEvent("talk-to-mother", "mother-intro") === "talk-to-mayor" && foodTownStoryModule.getNextFoodTownStoryProgressAfterEvent("talk-to-mayor", "mayor-departure") === "ready-to-depart");
+assertScenario("Food Town south exit should stay locked until the mayor story event is complete", foodTownStoryModule.canLeaveFoodTownForSakura("talk-to-mother") === false && foodTownStoryModule.canLeaveFoodTownForSakura("talk-to-mayor") === false && foodTownStoryModule.canLeaveFoodTownForSakura("ready-to-depart") === true && appPageSource.includes("canLeaveFoodTownForSakura(foodTownStoryProgress)") && appPageSource.includes('"exit-locked"') && appPageSource.includes('"depart-for-sakura"'));
+assertScenario("Food Town story should start new games near the hero home and persist progress through PlayerSaveData", appPageSource.includes("FOOD_TOWN_STORY_START_POSITION") && appPageSource.includes("enterSavedGame(saveData, { isNewGame: true })") && appPageSource.includes("saveData.foodTownStoryProgress") && appPageSource.includes("applyFoodTownStoryProgressToSaveData") && readFileSync(resolve(root, "features/save/types.ts"), "utf8").includes("SavedFoodTownStoryProgress"));
+assertScenario("Food Town scene should combine facility and NPC interactions through the shared dialogue overlay", foodTownSceneSource.includes("npcRuntimeMap") && foodTownSceneSource.includes("interactionTargets") && foodTownSceneSource.includes("setActiveDialogueNpcId") && foodTownSceneSource.includes("getFoodTownDialogue") && foodTownSceneSource.includes("<DialogueOverlay") && appPageSource.includes("<DialogueOverlay") && foodTownNpcObjectSource.includes("E はなす") && foodTownSceneSource.includes("getFoodTownFacilityPrompt") && !foodTownNpcObjectSource.includes("addEventListener"));
+assertScenario("Food Town NPC movement should be isolated from scene update runtime colliders and avoid player overlap", readFileSync(resolve(root, "features/food-town/logic/foodTownNpcMovement.ts"), "utf8").includes("moveFoodTownNpcTowardWaypoint") && readFileSync(resolve(root, "features/food-town/logic/foodTownNpcMovement.ts"), "utf8").includes("syncFoodTownNpcRuntimeState") && readFileSync(resolve(root, "features/food-town/logic/foodTownNpcMovement.ts"), "utf8").includes("previousSafePosition") && readFileSync(resolve(root, "features/food-town/logic/foodTownNpcMovement.ts"), "utf8").includes("resolveNpcPlayerOverlap") && readFileSync(resolve(root, "features/food-town/logic/foodTownNpcMovement.ts"), "utf8").includes("resumeDelayRemaining") && foodTownNpcObjectSource.includes("useFrame") && foodTownNpcObjectSource.includes("moveFoodTownNpcTowardWaypoint") && foodTownNpcObjectSource.includes("playerPositionRef"));
+assertScenario("Food Town camera should follow the player closely through centralized camera values", foodTownCameraSource.includes("FOOD_TOWN_CAMERA") && foodTownCameraSource.includes("height: 6.2") && foodTownCameraSource.includes("trailingZ: 7") && foodTownCameraSource.includes("fov: 39") && foodTownSceneSource.includes("FOOD_TOWN_CAMERA.fov") && foodTownCameraSource.includes("WorldFollowCamera") && worldFollowCameraSource.includes("camera.position.lerp") && worldFollowCameraSource.includes("camera.lookAt") && foodTownSceneSource.includes("PerspectiveCamera") === false);
 assertScenario("Food Town scene should keep battle components free of town movement responsibility", !battleContainerSource.includes("FoodTownScene") && !battleScreenSource.includes("FoodTownScene") && !battleContainerSource.includes("FOOD_TOWN_COLLIDERS") && !battleScreenSource.includes("FOOD_TOWN_COLLIDERS"));
 assertScenario("BattleDamageNumber should render only the numeric value", battleDamageNumberSource.includes("{value}") && !battleDamageNumberSource.includes("targetId") && !battleDamageNumberSource.includes("presentation") && !battleDamageNumberSource.includes("log."));
 assertScenario("BattleHealNumber should render only the numeric value", battleHealNumberSource.includes("{value}") && !battleHealNumberSource.includes("targetId") && !battleHealNumberSource.includes("presentation") && !battleHealNumberSource.includes("log."));
@@ -2144,16 +2574,25 @@ expectThrows("unknown actor id should be rejected by target selection", () =>
   }),
 );
 
-const damageMoveForCategory = moveDefinitions.find((move) => move.role === "attack");
+const damageMoveForCategory = moveDefinitions.find((move) => move.role === "attack" && getMoveEffectCategory(move) === "damage");
 const healMoveForCategory = moveDefinitions.find((move) => move.role === "heal");
 const buffMoveForCategory = moveDefinitions.find((move) =>
+  getMoveEffectCategory(move) === "buff" &&
   move.effects.some((effect) => effect.type === "statStage" && effect.stages > 0),
 );
 const debuffMoveForCategory = moveDefinitions.find((move) =>
-  move.effects.some((effect) => effect.type === "statStage" && effect.stages < 0),
+  getMoveEffectCategory(move) === "debuff" &&
+  move.effects.some((effect) => effect.type === "statStage" && effect.stages < 0) &&
+  !move.effects.some((effect) => effect.type === "damage"),
 );
 const supportMoveForCategory = moveDefinitions.find((move) =>
-  move.effects.some((effect) => effect.type === "normalAttackEvasion" || effect.type === "spRecovery"),
+  move.role === "support" &&
+  move.effects.some((effect) =>
+    effect.type === "normalAttackEvasion" ||
+    effect.type === "spRecovery" ||
+    effect.type === "evasionModifier" ||
+    effect.type === "healSp"
+  ),
 );
 if (!damageMoveForCategory || !healMoveForCategory || !buffMoveForCategory || !debuffMoveForCategory || !supportMoveForCategory) {
   errors.push("Move effect category validation requires damage, heal, buff, debuff, and support moves.");
@@ -2169,6 +2608,10 @@ const hybridMoveForCategory = {
   ...damageMoveForCategory,
   effects: [
     {
+      type: "damage",
+      multiplier: 1,
+    },
+    {
       type: "statStage",
       stat: "attack",
       stages: 1,
@@ -2178,6 +2621,278 @@ const hybridMoveForCategory = {
 };
 assertScenario("hybrid move should be categorized as hybrid", getMoveEffectCategory(hybridMoveForCategory) === "hybrid");
 assertScenario("move categorization should not mutate MoveDefinition", asJson(damageMoveForCategory) === damageMoveBeforeCategory);
+assertScenario("MoveEffect types should include damage", battleTypesSource.includes('type: "damage"'));
+assertScenario("MoveEffect types should include healHp", battleTypesSource.includes('type: "healHp"'));
+assertScenario("MoveEffect types should include healSp", battleTypesSource.includes('type: "healSp"'));
+assertScenario("MoveEffect types should include evasionModifier", battleTypesSource.includes('type: "evasionModifier"'));
+assertScenario("MoveEffect should expose chance", battleTypesSource.includes("chance?: number"));
+assertScenario("MoveEffect should expose effect target override", battleTypesSource.includes("target?: MoveTarget"));
+assertScenario("MoveEffect should expose trigger", battleTypesSource.includes("MoveEffectTrigger"));
+assertScenario("resolveMoveEffects should not branch by move name", !/move\.name\s*={2,3}/.test(resolveMoveEffectsSource));
+assertScenario("resolveMoveEffects should not branch by move id", !/move\.id\s*={2,3}/.test(resolveMoveEffectsSource));
+assertScenario("move effects should reject legacy and damage effect double definitions", moveEffectsSource.includes("damageMultiplier and damage effect"));
+assertScenario("move effects should reject legacy and healHp effect double definitions", moveEffectsSource.includes("legacy heal and healHp effect"));
+assertScenario("sample moves should include new damage effect", moveDefinitions.some((move) => move.effects.some((effect) => effect.type === "damage")));
+assertScenario("sample moves should include new healHp effect", moveDefinitions.some((move) => move.effects.some((effect) => effect.type === "healHp")));
+assertScenario("sample moves should include new healSp effect", moveDefinitions.some((move) => move.effects.some((effect) => effect.type === "healSp")));
+assertScenario("sample moves should include new evasionModifier effect", moveDefinitions.some((move) => move.effects.some((effect) => effect.type === "evasionModifier")));
+for (const effectType of [
+  "barrier",
+  "damageReduction",
+  "drain",
+  "recoil",
+  "cleanse",
+  "regeneration",
+  "nextAttackBoost",
+  "nextAccuracyBoost",
+  "accuracyModifier",
+  "revive",
+  "multiHit",
+  "conditional",
+  "randomChoice",
+  "randomPick",
+  "copyBuffs",
+  "changeAttribute",
+  "reactive",
+  "repeatMove",
+  "removeBuff",
+]) {
+  assertScenario(
+    `sample moves should include ${effectType} effect fixture`,
+    moveDefinitions.some((move) => move.effects.some((effect) => effect.type === effectType)),
+  );
+  assertScenario(
+    `MoveEffect types should include ${effectType}`,
+    battleTypesSource.includes(`type: "${effectType}"`),
+  );
+}
+const validateEffectRatio = (label, value) => {
+  assertScenario(label, Number.isFinite(value) && value > 0 && value <= 1);
+};
+const validMoveTargets = new Set(["selectedEnemy", "singleEnemy", "allEnemies", "selectedAlly", "singleAlly", "allAllies", "self"]);
+const validMoveTriggers = new Set(["onMove", "beforeMove", "beforeDamage", "afterDamage", "afterMove"]);
+const validMoveEffectTypes = new Set([
+  "damage",
+  "healHp",
+  "healSp",
+  "statStage",
+  "evasionModifier",
+  "barrier",
+  "damageReduction",
+  "drain",
+  "recoil",
+  "cleanse",
+  "regeneration",
+  "nextAttackBoost",
+  "nextAccuracyBoost",
+  "accuracyModifier",
+  "revive",
+  "multiHit",
+  "conditional",
+  "randomChoice",
+  "randomPick",
+  "copyBuffs",
+  "changeAttribute",
+  "reactive",
+  "repeatMove",
+  "removeBuff",
+  "normalAttackEvasion",
+  "hpRecovery",
+  "spRecovery",
+]);
+const validReactiveTriggers = new Set(["afterEvade"]);
+const validCopyBuffStats = new Set(["attack", "defense"]);
+const validBattleAttributes = new Set(["none", "heat", "cold", "grass"]);
+const validConditionTypes = new Set([
+  "selfHpAtMost",
+  "targetHpAtMost",
+  "actedBeforeTarget",
+  "targetAttribute",
+  "selfRankLowerThanTarget",
+  "notHitThisTurn",
+]);
+const validateMoveEffectShape = (moveId, effect, path = "effect") => {
+  assertScenario(`${moveId} ${path} type should be known`, validMoveEffectTypes.has(effect.type));
+  if (effect.target !== undefined) {
+    assertScenario(`${moveId} ${path} target should be valid`, validMoveTargets.has(effect.target));
+  }
+  if (effect.trigger !== undefined) {
+    assertScenario(`${moveId} ${path} trigger should be valid`, validMoveTriggers.has(effect.trigger));
+  }
+  if (effect.chance !== undefined) {
+    assertScenario(`${moveId} ${path} chance should be between 0 and 1`, Number.isFinite(effect.chance) && effect.chance >= 0 && effect.chance <= 1);
+  }
+
+  if (effect.type === "multiHit") {
+    assertScenario(`${moveId} ${path} multiHit minHits should be positive`, Number.isInteger(effect.minHits) && effect.minHits > 0);
+    assertScenario(
+      `${moveId} ${path} multiHit maxHits should be valid`,
+      effect.maxHits === undefined || (Number.isInteger(effect.maxHits) && effect.maxHits >= effect.minHits),
+    );
+    assertScenario(`${moveId} ${path} multiHit damage multiplier should be positive`, effect.damage?.type === "damage" && Number.isFinite(effect.damage.multiplier) && effect.damage.multiplier > 0);
+  }
+
+  if (effect.type === "conditional") {
+    assertScenario(`${moveId} ${path} conditional condition should be known`, validConditionTypes.has(effect.condition?.type));
+    if (effect.condition?.ratio !== undefined) validateEffectRatio(`${moveId} ${path} conditional ratio should be valid`, effect.condition.ratio);
+    for (const [branchName, branchEffects] of Object.entries({
+      effects: effect.effects,
+      whenTrue: effect.whenTrue,
+      whenFalse: effect.whenFalse,
+    })) {
+      if (branchEffects !== undefined) {
+        assertScenario(`${moveId} ${path}.${branchName} should be a non-empty effect array`, Array.isArray(branchEffects) && branchEffects.length > 0);
+        branchEffects.forEach((nestedEffect, index) => validateMoveEffectShape(moveId, nestedEffect, `${path}.${branchName}[${index}]`));
+      }
+    }
+  }
+
+  if (effect.type === "randomChoice") {
+    assertScenario(`${moveId} ${path} randomChoice choices should not be empty`, Array.isArray(effect.choices) && effect.choices.length > 0);
+    effect.choices.forEach((choice, choiceIndex) => {
+      assertScenario(`${moveId} ${path}.choices[${choiceIndex}] should not be empty`, Array.isArray(choice) && choice.length > 0);
+      choice.forEach((nestedEffect, nestedIndex) => validateMoveEffectShape(moveId, nestedEffect, `${path}.choices[${choiceIndex}][${nestedIndex}]`));
+    });
+  }
+
+  if (effect.type === "randomPick") {
+    assertScenario(`${moveId} ${path} randomPick count should be positive`, Number.isInteger(effect.count) && effect.count > 0);
+    assertScenario(`${moveId} ${path} randomPick pool should not be empty`, Array.isArray(effect.pool) && effect.pool.length > 0);
+    if (effect.replacement !== true) {
+      assertScenario(`${moveId} ${path} randomPick count should fit pool`, effect.count <= effect.pool.length);
+    }
+    effect.pool.forEach((choice, choiceIndex) => {
+      assertScenario(`${moveId} ${path}.pool[${choiceIndex}] should not be empty`, Array.isArray(choice) && choice.length > 0);
+      choice.forEach((nestedEffect, nestedIndex) => validateMoveEffectShape(moveId, nestedEffect, `${path}.pool[${choiceIndex}][${nestedIndex}]`));
+    });
+  }
+
+  if (effect.type === "copyBuffs") {
+    assertScenario(`${moveId} ${path} copyBuffs stats should not be empty`, Array.isArray(effect.stats) && effect.stats.length > 0);
+    for (const stat of effect.stats ?? []) {
+      assertScenario(`${moveId} ${path} copyBuffs stat should be valid`, validCopyBuffStats.has(stat));
+    }
+  }
+
+  if (effect.type === "changeAttribute") {
+    assertScenario(
+      `${moveId} ${path} changeAttribute attribute should be valid`,
+      validBattleAttributes.has(effect.attribute) || (effect.selection === "runtimeChoice" && effect.attribute === undefined),
+    );
+    assertScenario(`${moveId} ${path} changeAttribute durationTurns should be positive`, Number.isInteger(effect.durationTurns) && effect.durationTurns > 0);
+  }
+
+  if (effect.type === "reactive") {
+    assertScenario(`${moveId} ${path} reactive trigger should be valid`, validReactiveTriggers.has(effect.reactiveTrigger));
+    assertScenario(`${moveId} ${path} reactive durationTurns should be positive`, Number.isInteger(effect.durationTurns) && effect.durationTurns > 0);
+    assertScenario(`${moveId} ${path} reactive effects should not be empty`, Array.isArray(effect.effects) && effect.effects.length > 0);
+    effect.effects?.forEach((nestedEffect, nestedIndex) => validateMoveEffectShape(moveId, nestedEffect, `${path}.effects[${nestedIndex}]`));
+  }
+
+  if (effect.type === "repeatMove") {
+    assertScenario(`${moveId} ${path} repeatMove repeatCount should be positive`, Number.isInteger(effect.repeatCount) && effect.repeatCount > 0);
+    assertScenario(`${moveId} ${path} repeatMove should not consume SP`, effect.consumeSp !== true);
+  }
+
+  if (effect.type === "removeBuff") {
+    assertScenario(`${moveId} ${path} removeBuff mode should be valid`, effect.mode === "one" || effect.mode === "all");
+  }
+};
+for (const move of moveDefinitions) {
+  if (move.priority !== undefined) {
+    assertScenario(`${move.id} priority should be finite`, Number.isFinite(move.priority));
+  }
+  if (move.guaranteedHit !== undefined) {
+    assertScenario(`${move.id} guaranteedHit should be boolean`, typeof move.guaranteedHit === "boolean");
+  }
+  if (move.oncePerBattle !== undefined) {
+    assertScenario(`${move.id} oncePerBattle should be boolean`, typeof move.oncePerBattle === "boolean");
+  }
+  if (move.cooldownTurns !== undefined) {
+    assertScenario(`${move.id} cooldownTurns should be positive`, Number.isInteger(move.cooldownTurns) && move.cooldownTurns > 0);
+  }
+  if (move.usageScaling !== undefined) {
+    assertScenario(`${move.id} usageScaling property should be known`, move.usageScaling.property === "damageMultiplier");
+    assertScenario(`${move.id} usageScaling perUse should be positive`, Number.isFinite(move.usageScaling.perUse) && move.usageScaling.perUse > 0);
+    assertScenario(`${move.id} usageScaling max should be finite`, Number.isFinite(move.usageScaling.max));
+    const firstDamageEffect = normalizeMoveEffects(move).find((effect) => effect.type === "damage");
+    assertScenario(`${move.id} usageScaling should require damage effect`, firstDamageEffect !== undefined);
+    if (firstDamageEffect !== undefined) {
+      assertScenario(`${move.id} usageScaling max should not be below base multiplier`, move.usageScaling.max >= firstDamageEffect.multiplier);
+    }
+  }
+  for (const effect of normalizeMoveEffects(move)) {
+    validateMoveEffectShape(move.id, effect);
+    if (effect.type === "damage" && effect.defenseIgnoreRatio !== undefined) {
+      assertScenario(
+        `${move.id} defenseIgnoreRatio should be between 0 and 1`,
+        Number.isFinite(effect.defenseIgnoreRatio) &&
+          effect.defenseIgnoreRatio >= 0 &&
+          effect.defenseIgnoreRatio <= 1,
+      );
+    }
+    if (effect.type === "barrier") validateEffectRatio(`${move.id} barrier hpRatio should be valid`, effect.hpRatio);
+    if (effect.type === "damageReduction") {
+      validateEffectRatio(`${move.id} damageReduction ratio should be valid`, effect.ratio);
+      assertScenario(
+        `${move.id} damageReduction duration or hitCount should be valid`,
+        (effect.durationTurns === undefined || (Number.isInteger(effect.durationTurns) && effect.durationTurns > 0)) &&
+          (effect.hitCount === undefined || (Number.isInteger(effect.hitCount) && effect.hitCount > 0)) &&
+          (effect.durationTurns !== undefined || effect.hitCount !== undefined),
+      );
+    }
+    if (effect.type === "damage") {
+      if (effect.ignorePositiveDefenseStages !== undefined) {
+        assertScenario(`${move.id} ignorePositiveDefenseStages should be non-negative`, Number.isInteger(effect.ignorePositiveDefenseStages) && effect.ignorePositiveDefenseStages >= 0);
+      }
+      if (effect.ignoreAllPositiveDefenseStages !== undefined) {
+        assertScenario(`${move.id} ignoreAllPositiveDefenseStages should be boolean`, typeof effect.ignoreAllPositiveDefenseStages === "boolean");
+      }
+    }
+    if (effect.type === "statStage" && effect.mode !== undefined) {
+      assertScenario(`${move.id} statStage mode should be valid`, effect.mode === "add" || effect.mode === "setToMax");
+      if (effect.mode === "setToMax") {
+        assertScenario(`${move.id} setToMax stat should be attack or defense`, effect.stat === "attack" || effect.stat === "defense");
+      }
+    }
+    if (effect.type === "drain") validateEffectRatio(`${move.id} drain ratio should be valid`, effect.ratio);
+    if (effect.type === "recoil") validateEffectRatio(`${move.id} recoil ratio should be valid`, effect.ratio);
+    if (effect.type === "regeneration") {
+      validateEffectRatio(`${move.id} regeneration hpRatio should be valid`, effect.hpRatio);
+      assertScenario(`${move.id} regeneration durationTurns should be positive`, Number.isInteger(effect.durationTurns) && effect.durationTurns > 0);
+    }
+    if (effect.type === "nextAttackBoost") {
+      assertScenario(`${move.id} nextAttackBoost multiplier should be positive`, Number.isFinite(effect.multiplier) && effect.multiplier > 0);
+      assertScenario(
+        `${move.id} nextAttackBoost duration or untilUsed should be set`,
+        effect.untilUsed === true || (Number.isInteger(effect.durationTurns) && effect.durationTurns > 0),
+      );
+    }
+    if (effect.type === "revive") validateEffectRatio(`${move.id} revive hpRatio should be valid`, effect.hpRatio);
+  }
+}
+expectThrows("move effects should reject unknown effect types", () =>
+  normalizeMoveEffects({
+    ...supportMoveForCategory,
+    effects: [{ type: "unknownEffect" }],
+  }),
+);
+expectThrows("move effects should reject empty normalized effects", () =>
+  normalizeMoveEffects({
+    ...supportMoveForCategory,
+    effects: [],
+  }),
+);
+expectThrows("move effects should reject invalid chance", () =>
+  shouldApplyMoveEffect({
+    type: "statStage",
+    stat: "attack",
+    stages: 1,
+    durationTurns: 3,
+    chance: 1.1,
+  }),
+);
+assertScenario("move effects should apply chance 1 by default", shouldApplyMoveEffect({ type: "damage", multiplier: 1 }) === true);
 expectThrows("move categorization should reject effectless non-damage moves", () =>
   getMoveEffectCategory({
     ...supportMoveForCategory,
@@ -3541,16 +4256,15 @@ expectThrows("move heal should reject hybrid moves", () =>
     },
   }),
 );
-expectThrows("move heal should reject all-ally target for now", () =>
-  calculateMoveHeal({
-    actor: healActor,
-    target: healTarget,
-    move: {
-      ...singleAllyHealMove,
-      target: "allAllies",
-    },
-  }),
-);
+const allAllyHealCalculation = calculateMoveHeal({
+  actor: healActor,
+  target: healTarget,
+  move: {
+    ...singleAllyHealMove,
+    target: "allAllies",
+  },
+});
+assertScenario("move heal should allow all-ally target per resolved target", allAllyHealCalculation.targetId === healTarget.instanceId);
 expectThrows("move heal should reject enemy targets", () =>
   calculateMoveHeal({
     actor: healActor,
@@ -3898,16 +4612,15 @@ expectThrows("move support should reject hybrid moves", () =>
     },
   }),
 );
-expectThrows("move support should reject all-ally target for now", () =>
-  calculateMoveSupport({
-    actor: supportActor,
-    target: spRecoveryTarget,
-    move: {
-      ...spRecoverySupportMove,
-      target: "allAllies",
-    },
-  }),
-);
+const allAllySupportCalculation = calculateMoveSupport({
+  actor: supportActor,
+  target: spRecoveryTarget,
+  move: {
+    ...spRecoverySupportMove,
+    target: "allAllies",
+  },
+});
+assertScenario("move support should allow all-ally target per resolved target", allAllySupportCalculation.targetId === spRecoveryTarget.instanceId);
 expectThrows("move support should reject enemy targets", () =>
   calculateMoveSupport({
     actor: supportActor,
@@ -4048,6 +4761,308 @@ assertScenario("normal attack result should preserve logs reference", appliedNor
 assertScenario("normal attack result should preserve result reference", appliedNormalAttackState.result === normalAttackApplyState.result);
 assertScenario("normal attack result should not mutate BattleState", asJson(normalAttackApplyState) === normalAttackApplyStateBefore);
 assertScenario("normal attack result should not mutate result object", asJson(normalAttackHit) === normalAttackResultBeforeApply);
+
+const requireMoveById = (id) => {
+  const move = moveDefinitions.find((definition) => definition.id === id);
+  if (!move) throw new Error(`Missing validation move: ${id}`);
+  return move;
+};
+const withKnownValidationMove = (state, actorId, move) => ({
+  ...state,
+  playerCombatants: state.playerCombatants.map((combatant) =>
+    combatant.instanceId === actorId && !combatant.knownMoveIds.includes(move.id)
+      ? {
+          ...combatant,
+          knownMoveIds: [...combatant.knownMoveIds, move.id],
+        }
+      : combatant,
+  ),
+  enemyCombatants: state.enemyCombatants.map((combatant) =>
+    combatant.instanceId === actorId && !combatant.knownMoveIds.includes(move.id)
+      ? {
+          ...combatant,
+          knownMoveIds: [...combatant.knownMoveIds, move.id],
+        }
+      : combatant,
+  ),
+});
+const fixedMultiHitMove = requireMoveById("move_validation_multihit_fixed");
+const fixedMultiHitValidation = resolveMoveEffects({
+  state: withKnownValidationMove(normalAttackApplyState, normalAttackAttacker.instanceId, fixedMultiHitMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackDefender.instanceId,
+  move: fixedMultiHitMove,
+  hitRoll: 0,
+  damageRolls: [0.5, 0.5],
+});
+assertScenario("multiHit fixture should apply one damage log per hit", fixedMultiHitValidation.logEntries.filter((log) => log.type === "damage").length === 2);
+assertScenario("multiHit fixture should accumulate target damage", fixedMultiHitValidation.state.enemyCombatants[0].currentHp < normalAttackApplyState.enemyCombatants[0].currentHp);
+const allEnemiesMove = requireMoveById("move_validation_all_enemies");
+const allEnemiesValidation = resolveMoveEffects({
+  state: withKnownValidationMove(normalAttackApplyState, normalAttackAttacker.instanceId, allEnemiesMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackDefender.instanceId,
+  targetIds: normalAttackApplyState.enemyCombatants.map((combatant) => combatant.instanceId),
+  move: allEnemiesMove,
+  hitRoll: 0,
+  damageRolls: [0.5, 0.5, 0.5],
+});
+assertScenario("allEnemies fixture should damage all active enemies", allEnemiesValidation.state.enemyCombatants.every((combatant, index) => combatant.currentHp < normalAttackApplyState.enemyCombatants[index].currentHp));
+const hpConditionalMove = requireMoveById("move_validation_hp_conditional");
+const hpConditionalValidation = resolveMoveEffects({
+  state: withKnownValidationMove({
+    ...normalAttackApplyState,
+    playerCombatants: [
+      { ...normalAttackAttacker, currentHp: Math.floor(normalAttackAttacker.maxHp / 2) },
+      normalAttackApplyState.playerCombatants[1],
+      normalAttackApplyState.playerCombatants[2],
+    ],
+  }, normalAttackAttacker.instanceId, hpConditionalMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackDefender.instanceId,
+  move: hpConditionalMove,
+  hitRoll: 0,
+  damageRoll: 0.5,
+});
+assertScenario("conditional fixture should resolve through nested damage", hpConditionalValidation.state.enemyCombatants[0].currentHp < normalAttackApplyState.enemyCombatants[0].currentHp);
+const randomChoiceMove = requireMoveById("move_validation_random_choice");
+const randomChoiceValidation = resolveMoveEffects({
+  state: withKnownValidationMove(normalAttackApplyState, normalAttackAttacker.instanceId, randomChoiceMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackAttacker.instanceId,
+  move: randomChoiceMove,
+  randomRolls: [0.75],
+});
+assertScenario("randomChoice fixture should apply selected nested effect", randomChoiceValidation.state.playerCombatants[0].statStages.defense.stage === 1);
+const randomPickMove = requireMoveById("move_validation_random_pick");
+const randomPickValidation = resolveMoveEffects({
+  state: withKnownValidationMove(normalAttackApplyState, normalAttackAttacker.instanceId, randomPickMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackAttacker.instanceId,
+  move: randomPickMove,
+  randomRolls: [0, 0],
+});
+assertScenario("randomPick fixture should apply multiple selected nested effects", randomPickValidation.state.playerCombatants[0].statStages.attack.stage === 1 && randomPickValidation.state.playerCombatants[0].statStages.defense.stage === 1);
+
+const oncePerBattleMove = requireMoveById("move_validation_once_per_battle");
+const oncePerBattleValidation = resolveMoveEffects({
+  state: withKnownValidationMove(normalAttackApplyState, normalAttackAttacker.instanceId, oncePerBattleMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackAttacker.instanceId,
+  move: oncePerBattleMove,
+});
+assertScenario("oncePerBattle move should record usedThisBattle", getMoveRuntimeState(oncePerBattleValidation.state.playerCombatants[0], oncePerBattleMove.id).usedThisBattle === true);
+assertScenario("oncePerBattle move should become unavailable after use", getMoveUnavailableReason(oncePerBattleValidation.state.playerCombatants[0], oncePerBattleMove) === "oncePerBattle");
+
+const cooldownMove = requireMoveById("move_validation_cooldown");
+const cooldownValidation = resolveMoveEffects({
+  state: withKnownValidationMove(normalAttackApplyState, normalAttackAttacker.instanceId, cooldownMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackAttacker.instanceId,
+  move: cooldownMove,
+});
+assertScenario("cooldown move should set cooldown after use", getMoveRuntimeState(cooldownValidation.state.playerCombatants[0], cooldownMove.id).cooldownRemainingTurns === 3);
+assertScenario("cooldown move should be unavailable during cooldown", getMoveUnavailableReason(cooldownValidation.state.playerCombatants[0], cooldownMove) === "cooldown");
+const cooldownAfterUseTurnEnd = decrementMoveCooldowns(cooldownValidation.state.playerCombatants[0]);
+assertScenario("cooldown should not decrement on the use turn end", getMoveRuntimeState(cooldownAfterUseTurnEnd, cooldownMove.id).cooldownRemainingTurns === 3);
+assertScenario("cooldown should decrement after the first waiting turn", getMoveRuntimeState(decrementMoveCooldowns(cooldownAfterUseTurnEnd), cooldownMove.id).cooldownRemainingTurns === 2);
+
+const usageScalingMove = requireMoveById("move_validation_usage_scaling");
+assertScenario("usageScaling first use should keep base multiplier", getUsageScaledDamageMultiplier(normalAttackAttacker, usageScalingMove, 2.5) === 2.5);
+const usageScalingActorAfterOneUse = recordMoveUse(normalAttackAttacker, usageScalingMove);
+assertScenario("usageScaling second use should add per-use multiplier", getUsageScaledDamageMultiplier(usageScalingActorAfterOneUse, usageScalingMove, 2.5) === 3);
+
+const copyBuffsMove = requireMoveById("move_validation_copy_buffs");
+const copyBuffsState = {
+  ...normalAttackApplyState,
+  enemyCombatants: [
+    {
+      ...normalAttackDefender,
+      statStages: {
+        ...normalAttackDefender.statStages,
+        attack: timedStage(2),
+        defense: timedStage(1),
+      },
+    },
+    normalAttackApplyState.enemyCombatants[1],
+    normalAttackApplyState.enemyCombatants[2],
+  ],
+};
+const copyBuffsValidation = resolveMoveEffects({
+  state: withKnownValidationMove(copyBuffsState, normalAttackAttacker.instanceId, copyBuffsMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackDefender.instanceId,
+  move: copyBuffsMove,
+});
+assertScenario("copyBuffs should copy positive attack and defense stages", copyBuffsValidation.state.playerCombatants[0].statStages.attack.stage === 2 && copyBuffsValidation.state.playerCombatants[0].statStages.defense.stage === 1);
+
+const changeAttributeMove = requireMoveById("move_validation_change_attribute");
+const changeAttributeValidation = resolveMoveEffects({
+  state: withKnownValidationMove(normalAttackApplyState, normalAttackAttacker.instanceId, changeAttributeMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackAttacker.instanceId,
+  move: changeAttributeMove,
+});
+assertScenario("changeAttribute should create temporary attribute status", changeAttributeValidation.state.playerCombatants[0].statuses.some((status) => status.type === "attributeChange" && status.attribute === "heat"));
+assertScenario("changeAttribute should affect effective attributes", battleStatusesModule.getEffectiveAttributes(changeAttributeValidation.state.playerCombatants[0])[0] === "heat");
+
+const afterEvadeMove = requireMoveById("move_validation_after_evade");
+const afterEvadeBaseActor = {
+  ...normalAttackAttacker,
+  currentSp: Math.max(0, normalAttackAttacker.maxSp - 5),
+};
+const afterEvadeSetup = resolveMoveEffects({
+  state: withKnownValidationMove({
+    ...normalAttackApplyState,
+    playerCombatants: [
+      afterEvadeBaseActor,
+      normalAttackApplyState.playerCombatants[1],
+      normalAttackApplyState.playerCombatants[2],
+    ],
+  }, afterEvadeBaseActor.instanceId, afterEvadeMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackAttacker.instanceId,
+  move: afterEvadeMove,
+});
+const afterEvadeActor = afterEvadeSetup.state.playerCombatants[0];
+assertScenario("afterEvade move should add reactive status", afterEvadeActor.statuses.some((status) => status.type === "reactiveMoveEffect" && status.trigger === "afterEvade"));
+const afterEvadeResolution = resolveNextBattleAction({
+  state: {
+    ...afterEvadeSetup.state,
+    phase: "action-resolution",
+  },
+  queue: [
+    {
+      actorId: afterEvadeSetup.state.enemyCombatants[0].instanceId,
+      action: {
+        command: "attack",
+        actorId: afterEvadeSetup.state.enemyCombatants[0].instanceId,
+        targetId: afterEvadeActor.instanceId,
+      },
+    },
+  ],
+  hitRoll: 0,
+  damageRoll: 0.5,
+});
+assertScenario("afterEvade should recover SP when evasion succeeds", afterEvadeResolution.state.playerCombatants[0].currentSp === Math.min(afterEvadeActor.maxSp, afterEvadeActor.currentSp + 3));
+
+const guaranteedHitMove = requireMoveById("move_validation_guaranteed_hit");
+const evasionDefender = {
+  ...normalAttackDefender,
+  evasionUp: {
+    isActive: true,
+    remainingTurns: 3,
+  },
+};
+const guaranteedHitValidation = resolveMoveEffects({
+  state: withKnownValidationMove({
+    ...normalAttackApplyState,
+    enemyCombatants: [
+      evasionDefender,
+      normalAttackApplyState.enemyCombatants[1],
+      normalAttackApplyState.enemyCombatants[2],
+    ],
+  }, normalAttackAttacker.instanceId, guaranteedHitMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: evasionDefender.instanceId,
+  move: guaranteedHitMove,
+  hitRoll: 0.99,
+  damageRoll: 0.5,
+});
+assertScenario("guaranteedHit should ignore accuracy and evasion", guaranteedHitValidation.state.enemyCombatants[0].currentHp < evasionDefender.currentHp);
+
+const moveEvasionTriggerMove = requireMoveById("move_validation_priority");
+const moveEvasionSetup = {
+  ...afterEvadeSetup.state,
+  enemyCombatants: [
+    {
+      ...afterEvadeSetup.state.enemyCombatants[0],
+      knownMoveIds: [
+        ...afterEvadeSetup.state.enemyCombatants[0].knownMoveIds,
+        moveEvasionTriggerMove.id,
+      ],
+    },
+    afterEvadeSetup.state.enemyCombatants[1],
+    afterEvadeSetup.state.enemyCombatants[2],
+  ],
+};
+const moveEvasionValidation = resolveMoveEffects({
+  state: moveEvasionSetup,
+  actorId: moveEvasionSetup.enemyCombatants[0].instanceId,
+  targetId: afterEvadeActor.instanceId,
+  move: moveEvasionTriggerMove,
+  hitRoll: 0,
+  damageRoll: 0.5,
+});
+assertScenario("afterEvade should trigger from move evasion", moveEvasionValidation.state.playerCombatants[0].currentSp === Math.min(afterEvadeActor.maxSp, afterEvadeActor.currentSp + 3));
+
+const repeatMove = requireMoveById("move_validation_repeat_move");
+const repeatMoveValidation = resolveMoveEffects({
+  state: withKnownValidationMove(normalAttackApplyState, normalAttackAttacker.instanceId, repeatMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackDefender.instanceId,
+  move: repeatMove,
+  hitRoll: 0,
+  damageRolls: [0.5, 0.5],
+});
+assertScenario("repeatMove should run the non-repeat attack effects again", repeatMoveValidation.logEntries.filter((log) => log.type === "damage").length === 2);
+
+const setToMaxMove = requireMoveById("move_validation_set_to_max");
+const setToMaxValidation = resolveMoveEffects({
+  state: withKnownValidationMove({
+    ...normalAttackApplyState,
+    playerCombatants: [
+      {
+        ...normalAttackAttacker,
+        statStages: {
+          ...normalAttackAttacker.statStages,
+          attack: timedStage(-1),
+        },
+      },
+      normalAttackApplyState.playerCombatants[1],
+      normalAttackApplyState.playerCombatants[2],
+    ],
+  }, normalAttackAttacker.instanceId, setToMaxMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackAttacker.instanceId,
+  move: setToMaxMove,
+});
+assertScenario("setToMax should raise the stat to the current maximum stage", setToMaxValidation.state.playerCombatants[0].statStages.attack.stage === 2);
+
+const removeBuffMove = requireMoveById("move_validation_remove_buff");
+const removeBuffValidation = resolveMoveEffects({
+  state: withKnownValidationMove(copyBuffsState, normalAttackAttacker.instanceId, removeBuffMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackDefender.instanceId,
+  move: removeBuffMove,
+});
+assertScenario("removeBuff should remove positive enemy stages", removeBuffValidation.state.enemyCombatants[0].statStages.attack.stage === 0 && removeBuffValidation.state.enemyCombatants[0].statStages.defense.stage === 0);
+
+const positiveDefenseIgnoreMove = requireMoveById("move_validation_positive_defense_ignore");
+const defenseBoostedState = {
+  ...normalAttackApplyState,
+  enemyCombatants: [
+    {
+      ...normalAttackDefender,
+      statStages: {
+        ...normalAttackDefender.statStages,
+        defense: timedStage(2),
+      },
+    },
+    normalAttackApplyState.enemyCombatants[1],
+    normalAttackApplyState.enemyCombatants[2],
+  ],
+};
+const positiveDefenseIgnoreValidation = resolveMoveEffects({
+  state: withKnownValidationMove(defenseBoostedState, normalAttackAttacker.instanceId, positiveDefenseIgnoreMove),
+  actorId: normalAttackAttacker.instanceId,
+  targetId: normalAttackDefender.instanceId,
+  move: positiveDefenseIgnoreMove,
+  hitRoll: 0,
+  damageRoll: 0.5,
+});
+const positiveDefenseIgnoredDamage = defenseBoostedState.enemyCombatants[0].currentHp - positiveDefenseIgnoreValidation.state.enemyCombatants[0].currentHp;
+assertScenario("positive defense stage ignore should still deal damage against boosted defense", positiveDefenseIgnoredDamage > 0);
 
 const enemyAttacksPlayerResult = calculateNormalAttack({
   attacker: normalAttackDefender,
@@ -8440,6 +9455,34 @@ expectThrows("round queue merge should reject actorId mismatch", () =>
     enemyQueue: restingEnemyRoundQueue,
   }),
 );
+
+const priorityValidationMove = requireMoveById("move_validation_priority");
+const priorityQueue = mergeBattleActionQueues({
+  firstSide: "player",
+  moveDefinitions: [priorityValidationMove],
+  playerQueue: [
+    {
+      actorId: twoSideRoundState.playerCombatants[0].instanceId,
+      action: {
+        command: "move",
+        actorId: twoSideRoundState.playerCombatants[0].instanceId,
+        moveId: priorityValidationMove.id,
+        targetIds: [twoSideRoundState.enemyCombatants[0].instanceId],
+      },
+    },
+  ],
+  enemyQueue: [
+    {
+      actorId: twoSideRoundState.enemyCombatants[0].instanceId,
+      action: {
+        command: "attack",
+        actorId: twoSideRoundState.enemyCombatants[0].instanceId,
+        targetId: twoSideRoundState.playerCombatants[0].instanceId,
+      },
+    },
+  ],
+});
+assertScenario("priority move should resolve before normal priority actions", priorityQueue[0].actorId === twoSideRoundState.playerCombatants[0].instanceId);
 
 const roundResultStateAgain = runBattleRound({
   state: roundState,

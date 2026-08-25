@@ -16,6 +16,8 @@ import type {
   StageInspectPointDefinition,
   StageMapDefinition,
   StageNpcDefinition,
+  StageStoryEventChoiceDefinition,
+  StageStoryEventDefinition,
 } from "@/features/stage/logic/stageDefinition";
 import { WorldFollowCamera } from "@/features/world/components/WorldFollowCamera";
 import { WorldIllustrationObject } from "@/features/world/components/WorldIllustrationObject";
@@ -50,6 +52,12 @@ const getStageDialogueById = (definition: StageDefinition, dialogueId: string): 
   if (!dialogue) throw new RangeError(`Unknown stage dialogue id: ${dialogueId}`);
   return dialogue;
 };
+
+const getStageDialogueLineText = (line: StageDialogueDefinition["lines"][number]) =>
+  typeof line === "string" ? line : line.text;
+
+const getStageStoryEventById = (definition: StageDefinition, eventId: string): StageStoryEventDefinition | null =>
+  definition.storyEvents?.find((candidate) => candidate.id === eventId) ?? null;
 
 const createInteractionTargetId = (kind: StageInteraction["kind"], id: string) => `${kind}:${id}`;
 
@@ -181,10 +189,12 @@ const StageChestObject = ({ chest, isOpened }: { chest: StageChestDefinition; is
 );
 
 const StageEnvironment = ({
+  completedStoryFlagIds,
   defeatedEnemySymbolIds,
   map,
   openedChestIds,
 }: {
+  completedStoryFlagIds: readonly string[];
   defeatedEnemySymbolIds: readonly string[];
   map: StageMapDefinition;
   openedChestIds: readonly string[];
@@ -202,7 +212,12 @@ const StageEnvironment = ({
       </mesh>
     ))}
 
-    {map.illustrations.map((illustration) => <StageIllustration key={illustration.id} illustration={illustration} />)}
+    {map.illustrations
+      .filter((illustration) =>
+        (!illustration.requiredStoryFlagId || completedStoryFlagIds.includes(illustration.requiredStoryFlagId)) &&
+        (!illustration.hiddenWhenStoryFlagId || !completedStoryFlagIds.includes(illustration.hiddenWhenStoryFlagId)),
+      )
+      .map((illustration) => <StageIllustration key={illustration.id} illustration={illustration} />)}
     {map.npcs.map((npc) => <StageNpcObject key={npc.id} npc={npc} />)}
     {map.enemies.filter((enemy) => !defeatedEnemySymbolIds.includes(enemy.id)).map((enemy) => <StageEnemyObject key={enemy.id} enemy={enemy} />)}
     {map.chests.map((chest) => <StageChestObject key={chest.id} chest={chest} isOpened={openedChestIds.includes(chest.id)} />)}
@@ -306,8 +321,13 @@ export const StageScene = ({
   onExplorationSnapshotChange,
   onNavigateWorld,
   onReturnToSakuraRoad,
+  onStoryEventComplete,
   openedChestIds: initialOpenedChestIds = [],
   sparringVictoryIds: initialSparringVictoryIds = [],
+  completedStoryFlagIds = [],
+  completedStoryEventIds = [],
+  storyObjective,
+  storyProgress,
 }: {
   defeatedBossGateIds?: readonly string[];
   defeatedEnemySymbolIds?: readonly string[];
@@ -320,8 +340,13 @@ export const StageScene = ({
   onExplorationSnapshotChange?: (snapshot: SavedStageExplorationState) => void;
   onNavigateWorld: (destinationId: WorldDestinationId) => void;
   onReturnToSakuraRoad: (returnState: StageSakuraRoadReturnState) => void;
+  onStoryEventComplete?: (eventId: string) => void;
   openedChestIds?: readonly string[];
   sparringVictoryIds?: readonly string[];
+  completedStoryFlagIds?: readonly string[];
+  completedStoryEventIds?: readonly string[];
+  storyObjective?: string;
+  storyProgress?: string;
 }) => {
   const [currentMapId, setCurrentMapId] = useState(initialMapId ?? definition.initialMapId);
   const currentMap = useMemo(() => getStageMapById(definition, currentMapId), [currentMapId, definition]);
@@ -337,6 +362,16 @@ export const StageScene = ({
   const [openedEnemyId, setOpenedEnemyId] = useState<string | null>(null);
   const [openedSparringNpcId, setOpenedSparringNpcId] = useState<string | null>(null);
   const [openedBossGateId, setOpenedBossGateId] = useState<string | null>(null);
+  const [openedStoryEventId, setOpenedStoryEventId] = useState<string | null>(
+    () =>
+      definition.storyEvents?.find(
+        (event) =>
+          event.autoStartMapId === (initialMapId ?? definition.initialMapId) &&
+          event.requiredProgress === storyProgress &&
+          !completedStoryEventIds.includes(event.id),
+      )?.id ?? null,
+  );
+  const [openedStoryChoice, setOpenedStoryChoice] = useState<StageStoryEventChoiceDefinition | null>(null);
   const [pendingBattleRequestId, setPendingBattleRequestId] = useState<string | null>(null);
   const [ignoredEnemySymbolId, setIgnoredEnemySymbolId] = useState<string | null>(initialIgnoredEnemySymbolId ?? null);
   const [defeatedBossGateIds] = useState<string[]>([...initialDefeatedBossGateIds]);
@@ -352,12 +387,70 @@ export const StageScene = ({
   const openedExit = currentMap.exits.find((exit) => exit.id === openedExitId) ?? null;
   const openedEnemy = currentMap.enemies.find((enemy) => enemy.id === openedEnemyId) ?? null;
   const openedSparringNpc = currentMap.npcs.find((npc) => npc.id === openedSparringNpcId) ?? null;
-  const openedSparringDialogue = openedSparringNpc ? getStageDialogueById(definition, openedSparringNpc.dialogueId) : null;
+  const openedSparringDialogue = openedSparringNpc
+    ? getStageDialogueById(definition, openedSparringNpc.preBattleDialogueId ?? openedSparringNpc.dialogueId)
+    : null;
   const openedBossGate = currentMap.inspectPoints.find((point) => point.id === openedBossGateId) ?? null;
-  const openedBossGateDialogue = openedBossGate ? getStageDialogueById(definition, openedBossGate.dialogueId) : null;
+  const openedBossGateDialogue = openedBossGate
+    ? getStageDialogueById(
+        definition,
+        openedBossGate.postStoryDialogueId &&
+          openedBossGate.postStoryRequiredFlagId &&
+          completedStoryFlagIds.includes(openedBossGate.postStoryRequiredFlagId)
+          ? openedBossGate.postStoryDialogueId
+          : openedBossGate.dialogueId,
+      )
+    : null;
   const openedDialogue = openedDialogueId ? getStageDialogueById(definition, openedDialogueId) : null;
+  const openedStoryEvent = openedStoryEventId ? getStageStoryEventById(definition, openedStoryEventId) : null;
+  const openedStoryDialogue = openedStoryEvent
+    ? getStageDialogueById(definition, openedStoryChoice?.dialogueId ?? openedStoryEvent.dialogueId)
+    : null;
   const activeEnemies = currentMap.enemies.filter((enemy) => !defeatedEnemySymbolIds.includes(enemy.id));
-  const isPlayerLocked = isInteractionLocked || openedExit !== null || openedDialogue !== null || openedEnemy !== null || openedSparringNpc !== null || openedBossGate !== null || pendingBattleRequestId !== null;
+  const isPlayerLocked = isInteractionLocked || openedExit !== null || openedDialogue !== null || openedEnemy !== null || openedSparringNpc !== null || openedBossGate !== null || openedStoryEvent !== null || pendingBattleRequestId !== null;
+  const hasNpcVictory = (npc: StageNpcDefinition) =>
+    sparringVictoryIds.includes(npc.id) || (npc.storyVictoryFlagId ? completedStoryFlagIds.includes(npc.storyVictoryFlagId) : false);
+  const hasInspectPointVictory = (point: StageInspectPointDefinition) =>
+    defeatedBossGateIds.includes(point.id) || (point.storyVictoryFlagId ? completedStoryFlagIds.includes(point.storyVictoryFlagId) : false);
+  const isNpcBattleAvailable = (npc: StageNpcDefinition) =>
+    Boolean(npc.battleEncounterId) &&
+    !hasNpcVictory(npc) &&
+    (!npc.battleRequiredProgress || npc.battleRequiredProgress === storyProgress);
+  const getInteractionPrompt = (interaction: StageInteraction) => {
+    if (interaction.kind === "npc") return isNpcBattleAvailable(interaction.npc) ? "E 勝負" : "E 話す";
+    return "E 調べる";
+  };
+
+  const canStartStoryEvent = (event: StageStoryEventDefinition | null): event is StageStoryEventDefinition =>
+    event !== null &&
+    event.requiredProgress === storyProgress &&
+    !completedStoryEventIds.includes(event.id) &&
+    (!event.requiredFlagIds || event.requiredFlagIds.every((flagId) => completedStoryFlagIds.includes(flagId)));
+
+  const getStoryTriggerEventIds = (storyTrigger: NonNullable<StageNpcDefinition["storyTrigger"]>) =>
+    storyTrigger.eventIds ?? (storyTrigger.eventId ? [storyTrigger.eventId] : []);
+
+  const getAutoStartStoryEventId = (mapId: string) =>
+    definition.storyEvents?.find((event) => event.autoStartMapId === mapId && canStartStoryEvent(event))?.id ?? null;
+
+  const startStoryEvent = (eventId: string) => {
+    const storyEvent = getStageStoryEventById(definition, eventId);
+    if (!canStartStoryEvent(storyEvent)) return false;
+    setOpenedStoryEventId(storyEvent.id);
+    setOpenedStoryChoice(null);
+    return true;
+  };
+
+  const startStoryTrigger = (storyTrigger: NonNullable<StageNpcDefinition["storyTrigger"]>) =>
+    getStoryTriggerEventIds(storyTrigger).some((eventId) => startStoryEvent(eventId));
+
+  const closeStoryEvent = () => {
+    const eventId = openedStoryEvent?.id ?? null;
+    const shouldComplete = openedStoryEvent ? !openedStoryEvent.choices || openedStoryChoice?.completesEvent === true : false;
+    setOpenedStoryEventId(null);
+    setOpenedStoryChoice(null);
+    if (eventId && shouldComplete) onStoryEventComplete?.(eventId);
+  };
 
   useEffect(() => {
     if (previousMapIdRef.current === currentMap.id) return;
@@ -404,7 +497,7 @@ export const StageScene = ({
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat || event.key !== "Escape" || isKeyboardInputTarget(event.target)) return;
-      if (!openedExit && !openedDialogue && !openedEnemy && !openedSparringNpc && !openedBossGate) return;
+      if (!openedExit && !openedDialogue && !openedEnemy && !openedSparringNpc && !openedBossGate && !openedStoryEvent) return;
       event.preventDefault();
       if (openedEnemy) setIgnoredEnemySymbolId(openedEnemy.id);
       setOpenedExitId(null);
@@ -412,10 +505,12 @@ export const StageScene = ({
       setOpenedEnemyId(null);
       setOpenedSparringNpcId(null);
       setOpenedBossGateId(null);
+      setOpenedStoryEventId(null);
+      setOpenedStoryChoice(null);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [openedBossGate, openedDialogue, openedEnemy, openedExit, openedSparringNpc]);
+  }, [openedBossGate, openedDialogue, openedEnemy, openedExit, openedSparringNpc, openedStoryEvent]);
 
   const handleInteract = (targetId: string) => {
     const interaction = interactions.find((candidate) => {
@@ -426,17 +521,30 @@ export const StageScene = ({
     });
     if (!interaction) return;
     if (interaction.kind === "exit") {
+      if (
+        interaction.exit.requiredStoryFlagId &&
+        !completedStoryFlagIds.includes(interaction.exit.requiredStoryFlagId)
+      ) {
+        if (interaction.exit.lockedDialogueId) setOpenedDialogueId(interaction.exit.lockedDialogueId);
+        return;
+      }
       setOpenedExitId(interaction.exit.id);
       return;
     }
     if (interaction.kind === "npc") {
-      if (interaction.npc.battleEncounterId && !sparringVictoryIds.includes(interaction.npc.id)) {
+      if (interaction.npc.storyTrigger && startStoryTrigger(interaction.npc.storyTrigger)) return;
+      const isVictorious = hasNpcVictory(interaction.npc);
+      if (isNpcBattleAvailable(interaction.npc)) {
         setOpenedSparringNpcId(interaction.npc.id);
         return;
       }
       setOpenedDialogueId(
-        interaction.npc.postVictoryDialogueId && sparringVictoryIds.includes(interaction.npc.id)
+        interaction.npc.postVictoryDialogueId && isVictorious
           ? interaction.npc.postVictoryDialogueId
+          : interaction.npc.postStoryDialogueId &&
+              interaction.npc.postStoryRequiredFlagId &&
+              completedStoryFlagIds.includes(interaction.npc.postStoryRequiredFlagId)
+            ? interaction.npc.postStoryDialogueId
           : interaction.npc.dialogueId,
       );
       return;
@@ -447,13 +555,20 @@ export const StageScene = ({
       setOpenedDialogueId(dialogueId);
       return;
     }
+    if (interaction.point.storyTrigger && startStoryTrigger(interaction.point.storyTrigger)) return;
     if (interaction.point.battleEncounterId) {
+      const isVictorious = hasInspectPointVictory(interaction.point);
       setOpenedDialogueId(
-        interaction.point.postVictoryDialogueId && defeatedBossGateIds.includes(interaction.point.id)
+        interaction.point.postVictoryDialogueId && isVictorious
           ? interaction.point.postVictoryDialogueId
+          : interaction.point.postStoryDialogueId &&
+              interaction.point.postStoryRequiredFlagId &&
+              completedStoryFlagIds.includes(interaction.point.postStoryRequiredFlagId)
+            ? interaction.point.postStoryDialogueId
           : null,
       );
-      if (defeatedBossGateIds.includes(interaction.point.id)) return;
+      if (isVictorious) return;
+      if (interaction.point.postStoryRequiredFlagId && !completedStoryFlagIds.includes(interaction.point.postStoryRequiredFlagId)) return;
       setOpenedBossGateId(interaction.point.id);
       return;
     }
@@ -462,10 +577,21 @@ export const StageScene = ({
       setOpenedDialogueId(interaction.point.dialogueIds[index]);
       return;
     }
-    setOpenedDialogueId(interaction.point.dialogueId);
+    setOpenedDialogueId(
+      interaction.point.postStoryDialogueId &&
+        interaction.point.postStoryRequiredFlagId &&
+        completedStoryFlagIds.includes(interaction.point.postStoryRequiredFlagId)
+        ? interaction.point.postStoryDialogueId
+        : interaction.point.dialogueId,
+    );
   };
 
   const handleConfirmExit = (exit: StageExitDefinition) => {
+    if (exit.requiredStoryFlagId && !completedStoryFlagIds.includes(exit.requiredStoryFlagId)) {
+      setOpenedExitId(null);
+      if (exit.lockedDialogueId) setOpenedDialogueId(exit.lockedDialogueId);
+      return;
+    }
     switch (exit.destination.type) {
       case "world":
         onNavigateWorld(exit.destination.destinationId);
@@ -478,6 +604,8 @@ export const StageScene = ({
         setNearestInteractionId(null);
         setOpenedExitId(null);
         setOpenedDialogueId(null);
+        setOpenedStoryChoice(null);
+        setOpenedStoryEventId(getAutoStartStoryEventId(exit.destination.mapId));
         setCurrentMapId(exit.destination.mapId);
         return;
     }
@@ -510,17 +638,58 @@ export const StageScene = ({
         <ambientLight intensity={currentMap.lighting.ambientIntensity} />
         <directionalLight castShadow intensity={currentMap.lighting.directionalIntensity} position={[...currentMap.lighting.directionalPosition]} shadow-mapSize-height={1024} shadow-mapSize-width={1024} />
         <Suspense fallback={null}>
-          <StageEnvironment defeatedEnemySymbolIds={defeatedEnemySymbolIds} map={currentMap} openedChestIds={openedChestIds} />
+          <StageEnvironment completedStoryFlagIds={completedStoryFlagIds} defeatedEnemySymbolIds={defeatedEnemySymbolIds} map={currentMap} openedChestIds={openedChestIds} />
           <WorldWalkingPlayer key={currentMap.id} colliders={currentMap.colliders} initialPosition={currentPlayerSpawn} interactionTargets={interactionTargets} isInteractionLocked={isPlayerLocked} onInteract={handleInteract} onNearestTargetChange={setNearestInteractionId} outerRadius={currentMap.outerRadius} playerPositionRef={playerPositionRef} playerRadius={currentMap.playerRadius} />
           <StageEnemyContactWatcher enemies={activeEnemies} ignoredEnemySymbolId={ignoredEnemySymbolId} isLocked={isPlayerLocked} onContact={setOpenedEnemyId} onIgnoredEnemyLeft={() => setIgnoredEnemySymbolId(null)} playerPositionRef={playerPositionRef} playerRadius={currentMap.playerRadius} />
           <WorldFollowCamera height={currentMap.camera.followHeight} playerPositionRef={playerPositionRef} trailingZ={currentMap.camera.trailingZ} />
           {nearestInteraction ? (
             <Html center distanceFactor={8} position={nearestInteraction.markerPosition} transform={false}>
-              <div className="pointer-events-none translate-y-[-48px] whitespace-nowrap rounded-full border-2 border-[#6b4424] bg-[#fff4d4] px-4 py-2 text-sm font-black text-[#3b2414] shadow-[0_4px_0_rgba(107,68,36,0.35)]">E しらべる</div>
+              <div className="pointer-events-none translate-y-[-48px] whitespace-nowrap rounded-full border-2 border-[#6b4424] bg-[#fff4d4] px-4 py-2 text-sm font-black text-[#3b2414] shadow-[0_4px_0_rgba(107,68,36,0.35)]">{getInteractionPrompt(nearestInteraction)}</div>
             </Html>
           ) : null}
         </Suspense>
       </Canvas>
+
+      {storyObjective ? (
+        <div className="absolute left-4 top-4 max-w-[min(26rem,calc(100%-2rem))] rounded-[20px] border-[3px] border-[#6b4424] bg-[#fff4d4]/95 px-5 py-3 text-[#3b2414] shadow-[0_5px_0_rgba(107,68,36,0.35)]">
+          <p className="text-xs font-black tracking-[0.16em] text-[#90602d]">目的</p>
+          <p className="mt-1 text-sm font-black leading-6">{storyObjective}</p>
+        </div>
+      ) : null}
+
+      {openedStoryEvent && openedStoryDialogue ? (
+        <div className="absolute inset-x-4 bottom-4 rounded-[24px] border-[4px] border-[#6b4424] bg-[#fff4d4] p-5 text-[#3b2414] shadow-[0_6px_0_#6b4424]">
+          <p className="text-sm font-black tracking-[0.16em] text-[#90602d]">イベント</p>
+          <h2 className="mt-1 text-2xl font-black">{openedStoryDialogue.speakerName}</h2>
+          <div className="mt-3 rounded-[18px] border-2 border-[#d0a263] bg-[#fff9e6] p-4 text-sm font-black leading-7">
+            {openedStoryDialogue.lines.map((line, index) => <p key={`${openedStoryDialogue.id}-${index}`}>{getStageDialogueLineText(line)}</p>)}
+          </div>
+          {openedStoryEvent.choices && !openedStoryChoice ? (
+            <div className="mt-4 flex flex-wrap gap-3">
+              {openedStoryEvent.choices.map((choice) => (
+                <button
+                  key={choice.id}
+                  type="button"
+                  onClick={() => {
+                    if (choice.dialogueId) {
+                      setOpenedStoryChoice(choice);
+                      return;
+                    }
+                    setOpenedStoryEventId(null);
+                    setOpenedStoryChoice(null);
+                    if (choice.completesEvent) onStoryEventComplete?.(openedStoryEvent.id);
+                  }}
+                  className="min-h-11 rounded-full border-[3px] border-[#623716] bg-[#fff0b9] px-6 text-sm font-black shadow-[0_4px_0_#623716]"
+                >
+                  {choice.label}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <button type="button" onClick={closeStoryEvent} className="mt-4 min-h-11 rounded-full border-[3px] border-[#623716] bg-[#fff0b9] px-6 text-sm font-black shadow-[0_4px_0_#623716]">閉じる</button>
+          )}
+        </div>
+      ) : null}
 
       {openedExit ? (
         <div className="absolute inset-x-4 bottom-4 rounded-[24px] border-[4px] border-[#6b4424] bg-[#fff4d4] p-5 text-[#3b2414] shadow-[0_6px_0_#6b4424]">
@@ -538,7 +707,7 @@ export const StageScene = ({
         <div className="absolute inset-x-4 bottom-4 rounded-[24px] border-[4px] border-[#6b4424] bg-[#fff4d4] p-5 text-[#3b2414] shadow-[0_6px_0_#6b4424]">
           <p className="text-sm font-black tracking-[0.16em] text-[#90602d]">会話</p>
           <h2 className="mt-1 text-2xl font-black">{openedDialogue.speakerName}</h2>
-          <div className="mt-3 rounded-[18px] border-2 border-[#d0a263] bg-[#fff9e6] p-4 text-sm font-black leading-7">{openedDialogue.lines.map((line) => <p key={line}>{line}</p>)}</div>
+          <div className="mt-3 rounded-[18px] border-2 border-[#d0a263] bg-[#fff9e6] p-4 text-sm font-black leading-7">{openedDialogue.lines.map((line, index) => <p key={`${openedDialogue.id}-${index}`}>{getStageDialogueLineText(line)}</p>)}</div>
           <button type="button" onClick={() => setOpenedDialogueId(null)} className="mt-4 min-h-11 rounded-full border-[3px] border-[#623716] bg-[#fff0b9] px-6 text-sm font-black shadow-[0_4px_0_#623716]">閉じる</button>
         </div>
       ) : null}
@@ -561,13 +730,13 @@ export const StageScene = ({
           <h2 className="mt-1 text-2xl font-black">{openedSparringNpc.displayName}</h2>
           {openedSparringDialogue ? (
             <div className="mt-3 rounded-[18px] border-2 border-[#d0a263] bg-[#fff9e6] p-4 text-sm font-black leading-7">
-              {openedSparringDialogue.lines.map((line) => <p key={line}>{line}</p>)}
+              {openedSparringDialogue.lines.map((line, index) => <p key={`${openedSparringDialogue.id}-${index}`}>{getStageDialogueLineText(line)}</p>)}
             </div>
           ) : null}
           <p className="mt-3 rounded-[18px] border-2 border-[#d0a263] bg-[#fff9e6] p-4 text-sm font-black">勝負しますか？</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" onClick={() => openedSparringNpc.battleEncounterId ? requestBattle({ battleSource: "sparring", encounterId: openedSparringNpc.battleEncounterId, id: openedSparringNpc.id }) : undefined} className="min-h-11 rounded-full border-[3px] border-[#31582f] bg-[#4f8d55] px-6 text-sm font-black text-[#fff4d4] shadow-[0_4px_0_#31582f]">はい</button>
-            <button type="button" onClick={() => setOpenedSparringNpcId(null)} className="min-h-11 rounded-full border-[3px] border-[#623716] bg-[#fff0b9] px-6 text-sm font-black shadow-[0_4px_0_#623716]">いいえ</button>
+            <button type="button" onClick={() => openedSparringNpc.battleEncounterId ? requestBattle({ battleSource: "sparring", encounterId: openedSparringNpc.battleEncounterId, id: openedSparringNpc.id }) : undefined} className="min-h-11 rounded-full border-[3px] border-[#31582f] bg-[#4f8d55] px-6 text-sm font-black text-[#fff4d4] shadow-[0_4px_0_#31582f]">勝負する</button>
+            <button type="button" onClick={() => setOpenedSparringNpcId(null)} className="min-h-11 rounded-full border-[3px] border-[#623716] bg-[#fff0b9] px-6 text-sm font-black shadow-[0_4px_0_#623716]">今はやめておく</button>
           </div>
         </div>
       ) : null}
@@ -578,7 +747,7 @@ export const StageScene = ({
           <h2 className="mt-1 text-2xl font-black">{openedBossGate.label}</h2>
           {openedBossGateDialogue ? (
             <div className="mt-3 rounded-[18px] border-2 border-[#d0a263] bg-[#fff9e6] p-4 text-sm font-black leading-7">
-              {openedBossGateDialogue.lines.map((line) => <p key={line}>{line}</p>)}
+              {openedBossGateDialogue.lines.map((line, index) => <p key={`${openedBossGateDialogue.id}-${index}`}>{getStageDialogueLineText(line)}</p>)}
             </div>
           ) : null}
           <div className="mt-4 flex flex-wrap gap-3">

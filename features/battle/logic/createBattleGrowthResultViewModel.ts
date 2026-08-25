@@ -1,13 +1,15 @@
 import type { BattleRewardResult } from "@/features/food/logic/battleReward";
-import type { FoodDefinition, FoodInstance, FoodStats } from "@/features/food/types";
+import type { ExperienceTableDefinition, FoodDefinition, FoodInstance, FoodStats } from "@/features/food/types";
 import type { MoveDefinition } from "@/features/battle/types";
 import type { BattleGrowthResultViewModel } from "@/features/battle/types";
 import type { FoodInstanceId } from "@/features/game/types/ids";
+import { resolveFoodPortrait } from "@/features/portraits/logic/resolveFoodPortrait";
 
 export type CreateBattleGrowthResultViewModelsInput = {
   foodInstances: readonly FoodInstance[];
   rewardResult: BattleRewardResult;
-  foodDefinitions: readonly Pick<FoodDefinition, "id" | "name">[];
+  foodDefinitions: readonly Pick<FoodDefinition, "experienceTableId" | "id" | "name" | "spritePath">[];
+  experienceTables: readonly ExperienceTableDefinition[];
   moveDefinitions: readonly Pick<MoveDefinition, "id" | "name">[];
   partyInstanceIds: readonly FoodInstanceId[];
 };
@@ -52,6 +54,7 @@ const assertStatIncreases = (statIncreases: FoodStats) => {
 };
 
 export const createBattleGrowthResultViewModels = ({
+  experienceTables,
   foodDefinitions,
   foodInstances,
   moveDefinitions,
@@ -62,6 +65,7 @@ export const createBattleGrowthResultViewModels = ({
 
   const foodInstancesById = createUniqueMap(foodInstances, (food) => food.instanceId, "foodInstances");
   const foodDefinitionsById = createUniqueMap(foodDefinitions, (food) => food.id, "foodDefinitions");
+  const experienceTablesById = createUniqueMap(experienceTables, (table) => table.id, "experienceTables");
   const moveDefinitionsById = createUniqueMap(moveDefinitions, (move) => move.id, "moveDefinitions");
   const participantResultsById = createUniqueMap(
     rewardResult.participantResults,
@@ -86,6 +90,10 @@ export const createBattleGrowthResultViewModels = ({
     if (!foodDefinition) {
       throw new RangeError(`Rewarded food definition not found: ${rewardFoodResult.foodId}.`);
     }
+    const experienceTable = experienceTablesById.get(foodDefinition.experienceTableId);
+    if (!experienceTable) {
+      throw new RangeError(`Rewarded food experience table not found: ${rewardFoodResult.foodId}.`);
+    }
 
     if (foodInstance.experience !== rewardFoodResult.previousExperience) {
       throw new RangeError(`Rewarded food previous experience mismatch: ${instanceId}.`);
@@ -105,15 +113,28 @@ export const createBattleGrowthResultViewModels = ({
 
       return moveDefinition.name;
     });
+    const portrait = resolveFoodPortrait(foodDefinition.id, foodDefinition.name);
 
     return [
       {
         instanceId,
+        foodId: foodDefinition.id,
         foodName: foodDefinition.name,
+        portraitSrc: portrait.portraitSrc,
+        spritePath: foodDefinition.spritePath,
         experienceGained: {
           label: "経験値",
           value: rewardFoodResult.appliedExperience,
           displayValue: toPositiveDisplayValue(rewardFoodResult.appliedExperience),
+        },
+        experience: {
+          previous: rewardFoodResult.previousExperience,
+          next: rewardFoodResult.nextExperience,
+          levelStart: experienceTable.cumulativeExperienceByLevel[Math.max(0, rewardFoodResult.previousLevel - 1)] ?? 0,
+          levelEnd:
+            experienceTable.cumulativeExperienceByLevel[Math.min(experienceTable.cumulativeExperienceByLevel.length - 1, rewardFoodResult.nextLevel)] ??
+            experienceTable.cumulativeExperienceByLevel.at(-1) ??
+            rewardFoodResult.nextExperience,
         },
         level: {
           previous: rewardFoodResult.previousLevel,

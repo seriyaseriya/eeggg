@@ -1,0 +1,368 @@
+{
+  "specFiles": [
+    "docs/battle/moves/COMMON_MOVE_SPEC.md",
+    "docs/battle/moves/UNIQUE_MOVE_SPEC.md"
+  ],
+  "counts": {
+    "commonMoveCount": 231,
+    "uniqueFoodCount": 123,
+    "normalUniqueMoveCount": 111,
+    "lv1UniqueMoveCount": 12,
+    "highLevelUniqueMoveCount": 12,
+    "uniqueMoveCount": 135,
+    "totalMoveCount": 366,
+    "mechanicCount": 27,
+    "supported": 26,
+    "partially-supported": 1,
+    "unsupported": 0,
+    "ambiguous": 0
+  },
+  "cooldownTrace": [
+    {
+      "step": "after-use",
+      "cooldownRemainingTurns": 3
+    },
+    {
+      "step": "after-turn-1-end",
+      "cooldownRemainingTurns": 3
+    },
+    {
+      "step": "after-turn-2-end",
+      "cooldownRemainingTurns": 2
+    },
+    {
+      "step": "after-turn-3-end",
+      "cooldownRemainingTurns": 1
+    },
+    {
+      "step": "after-turn-4-end",
+      "cooldownRemainingTurns": 0
+    }
+  ],
+  "usageScalingTrace": [
+    {
+      "use": 1,
+      "multiplier": 2.5
+    },
+    {
+      "use": 2,
+      "multiplier": 3
+    },
+    {
+      "use": 3,
+      "multiplier": 3.5
+    },
+    {
+      "use": 4,
+      "multiplier": 4
+    },
+    {
+      "use": 5,
+      "multiplier": 4.5
+    },
+    {
+      "use": 6,
+      "multiplier": 4.5
+    }
+  ],
+  "mechanics": [
+    {
+      "id": "basic-damage",
+      "label": "damage / allEnemies damage",
+      "status": "supported",
+      "occurrenceCount": 268,
+      "evidence": "MoveEffect \"damage\" and target override/allEnemies resolver."
+    },
+    {
+      "id": "heal-hp-sp",
+      "label": "HP/SP recovery including allAllies",
+      "status": "supported",
+      "occurrenceCount": 156,
+      "evidence": "MoveEffect \"healHp\" / \"healSp\" with allAllies target resolution."
+    },
+    {
+      "id": "stat-stage-fixed",
+      "label": "fixed stat stage buff/debuff",
+      "status": "supported",
+      "occurrenceCount": 166,
+      "evidence": "MoveEffect \"statStage\" supports attack/defense +/- fixed stages."
+    },
+    {
+      "id": "evasion-modifier",
+      "label": "evasion modifier",
+      "status": "supported",
+      "occurrenceCount": 25,
+      "evidence": "MoveEffect \"evasionModifier\" and normalAttackEvasion legacy alias."
+    },
+    {
+      "id": "barrier-damage-reduction",
+      "label": "barrier / damage reduction",
+      "status": "supported",
+      "occurrenceCount": 15,
+      "evidence": "BattleStatus barrier/damageReduction and mitigation pipeline."
+    },
+    {
+      "id": "defense-ignore-percent",
+      "label": "percentage defense ignore",
+      "status": "supported",
+      "occurrenceCount": 13,
+      "evidence": "damage.defenseIgnoreRatio feeds calculateMoveDamage."
+    },
+    {
+      "id": "defense-buff-ignore-stage",
+      "label": "ignore enemy defense-up status only",
+      "status": "supported",
+      "occurrenceCount": 3,
+      "evidence": "damage.ignorePositiveDefenseStages / ignoreAllPositiveDefenseStages adjust only positive defense stages during damage calculation."
+    },
+    {
+      "id": "drain-recoil",
+      "label": "drain / recoil",
+      "status": "supported",
+      "occurrenceCount": 8,
+      "evidence": "MoveEffect \"drain\" and \"recoil\"."
+    },
+    {
+      "id": "cleanse-ally-debuff",
+      "label": "cleanse ally debuffs one/all",
+      "status": "supported",
+      "occurrenceCount": 17,
+      "evidence": "MoveEffect \"cleanse\" supports one/all against ally targets."
+    },
+    {
+      "id": "remove-enemy-buff",
+      "label": "remove enemy buff one/all",
+      "status": "supported",
+      "occurrenceCount": 1,
+      "evidence": "MoveEffect \"removeBuff\" removes positive enemy stat stages separately from ally cleanse."
+    },
+    {
+      "id": "regeneration",
+      "label": "turn-end regeneration",
+      "status": "supported",
+      "occurrenceCount": 4,
+      "evidence": "BattleStatus \"regeneration\" is processed at turn end."
+    },
+    {
+      "id": "next-attack-boost",
+      "label": "next attack boost",
+      "status": "supported",
+      "occurrenceCount": 5,
+      "evidence": "BattleStatus \"nextAttackBoost\" consumed by damage calculation."
+    },
+    {
+      "id": "revive",
+      "label": "single/all ally revive",
+      "status": "supported",
+      "occurrenceCount": 3,
+      "evidence": "MoveEffect \"revive\" supports target override including allAllies."
+    },
+    {
+      "id": "priority",
+      "label": "priority / always first",
+      "status": "supported",
+      "occurrenceCount": 4,
+      "evidence": "MoveDefinition.priority is sorted in round action queue."
+    },
+    {
+      "id": "multi-hit",
+      "label": "multi-hit consecutive damage",
+      "status": "supported",
+      "occurrenceCount": 4,
+      "evidence": "MoveEffect \"multiHit\" repeats damage hits."
+    },
+    {
+      "id": "additional-attack",
+      "label": "additional full attack with no SP cost",
+      "status": "supported",
+      "occurrenceCount": 2,
+      "evidence": "MoveEffect \"repeatMove\" reruns the non-repeat effect bundle without extra SP."
+    },
+    {
+      "id": "conditional",
+      "label": "conditional effect / conditional multiplier",
+      "status": "supported",
+      "occurrenceCount": 20,
+      "evidence": "MoveEffect \"conditional\" with hp/order/attribute/rank/not-hit conditions."
+    },
+    {
+      "id": "random-choice-pick",
+      "label": "random one / random pick N",
+      "status": "supported",
+      "occurrenceCount": 5,
+      "evidence": "MoveEffect \"randomChoice\" and \"randomPick\"."
+    },
+    {
+      "id": "once-per-battle",
+      "label": "once per battle",
+      "status": "supported",
+      "occurrenceCount": 1,
+      "evidence": "Move runtime tracks usedThisBattle per combatant/move."
+    },
+    {
+      "id": "cooldown-runtime",
+      "label": "cooldown",
+      "status": "supported",
+      "occurrenceCount": 2,
+      "evidence": "Move runtime skips decrement on the use turn via cooldownStartedThisTurn."
+    },
+    {
+      "id": "usage-scaling",
+      "label": "same-battle usage scaling",
+      "status": "supported",
+      "occurrenceCount": 2,
+      "evidence": "MoveDefinition.usageScaling uses moveRuntime.useCount."
+    },
+    {
+      "id": "after-evade",
+      "label": "after evade reactive trigger",
+      "status": "supported",
+      "occurrenceCount": 1,
+      "evidence": "Reactive status fires from normal attack evasion and move attack evasion; accuracy miss is distinct."
+    },
+    {
+      "id": "copy-buffs",
+      "label": "copy positive buffs",
+      "status": "supported",
+      "occurrenceCount": 1,
+      "evidence": "MoveEffect \"copyBuffs\" copies positive attack/defense stages."
+    },
+    {
+      "id": "change-attribute",
+      "label": "temporary attribute change",
+      "status": "partially-supported",
+      "occurrenceCount": 2,
+      "evidence": "Fixed attribute status exists; runtime attribute choice UI is not implemented."
+    },
+    {
+      "id": "guaranteed-hit",
+      "label": "guaranteed hit distinct from 100% accuracy",
+      "status": "supported",
+      "occurrenceCount": 4,
+      "evidence": "MoveDefinition.guaranteedHit bypasses accuracy miss and evasion."
+    },
+    {
+      "id": "max-stage-set",
+      "label": "set stat to maximum stage",
+      "status": "supported",
+      "occurrenceCount": 2,
+      "evidence": "statStage mode \"setToMax\" sets attack/defense to the current maximum stage."
+    },
+    {
+      "id": "flavor-random-attribute",
+      "label": "random flavor/attribute at use time",
+      "status": "supported",
+      "occurrenceCount": 1,
+      "evidence": "The specified flavor battle can be represented as randomChoice over effect groups."
+    }
+  ],
+  "implementationChecks": {
+    "effectTypes": [
+      "accuracyModifier",
+      "actedBeforeTarget",
+      "attack-started",
+      "attributeChange",
+      "barrier",
+      "barrier-absorbed",
+      "barrier-started",
+      "battle-start",
+      "changeAttribute",
+      "cleanse",
+      "cleansed",
+      "combatant-name",
+      "conditional",
+      "copyBuffs",
+      "critical",
+      "damage",
+      "damageReduction",
+      "defeat",
+      "drain",
+      "emphasis",
+      "evaded",
+      "evasion-up-duration-refreshed",
+      "evasion-up-expired",
+      "evasion-up-started",
+      "evasionModifier",
+      "guard-started",
+      "heal",
+      "healHp",
+      "healSp",
+      "hp-drained",
+      "hpRecovery",
+      "miss",
+      "move-name",
+      "move-used",
+      "multiHit",
+      "nextAccuracyBoost",
+      "nextAttackBoost",
+      "no-effect",
+      "normalAttackEvasion",
+      "not-very-effective",
+      "notHitThisTurn",
+      "randomChoice",
+      "randomPick",
+      "reactive",
+      "reactiveMoveEffect",
+      "recoil",
+      "recoil-damage",
+      "regeneration",
+      "regeneration-heal",
+      "removeBuff",
+      "repeatMove",
+      "rest-recovered",
+      "rest-started",
+      "revive",
+      "revived",
+      "selfHpAtMost",
+      "selfRankLowerThanTarget",
+      "sp-recovered",
+      "spRecovery",
+      "stat-stage-changed",
+      "stat-stage-duration-refreshed",
+      "stat-stage-expired",
+      "statStage",
+      "super-effective",
+      "surrendered",
+      "targetAttribute",
+      "targetHpAtMost",
+      "text",
+      "turn-end",
+      "turn-start",
+      "value",
+      "victory"
+    ],
+    "moveDefinitionSpecialFields": [
+      "cooldownTurns",
+      "guaranteedHit",
+      "oncePerBattle",
+      "priority",
+      "usageScaling"
+    ],
+    "runtimeFields": [
+      "cooldownRemainingTurns",
+      "cooldownStartedThisTurn",
+      "moveRuntime",
+      "useCount",
+      "usedThisBattle"
+    ],
+    "battleStatuses": [
+      "attributeChange",
+      "barrier",
+      "damageReduction",
+      "nextAttackBoost",
+      "reactiveMoveEffect",
+      "regeneration"
+    ],
+    "hasMoveNameBranchInInterpreter": false,
+    "hasMoveIdBranchInInterpreter": false,
+    "hasGuaranteedHit": true,
+    "moveDamageUsesEffectiveAttributes": true,
+    "conditionTargetAttributeUsesEffectiveAttributes": true,
+    "normalAttackUsesEffectiveAttributes": true,
+    "calculateMoveDamageOriginalAttributeReference": false,
+    "calculateNormalAttackOriginalAttributeReference": false,
+    "afterEvadeWiredForNormalAttack": true,
+    "afterEvadeWiredForMoveMiss": true,
+    "reviveClearsRest": false
+  }
+}

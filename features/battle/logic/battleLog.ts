@@ -78,6 +78,89 @@ export const createSpRecoveredBattleLogEntry = (targetId: FoodInstanceId, value:
   };
 };
 
+export const createBarrierStartedBattleLogEntry = (
+  targetId: FoodInstanceId,
+  value: number,
+): BattleLogEntry => {
+  assertNonNegativeInteger(value, "barrier started log value");
+  return {
+    type: "barrier-started",
+    targetId,
+    value,
+  };
+};
+
+export const createBarrierAbsorbedBattleLogEntry = (
+  targetId: FoodInstanceId,
+  value: number,
+): BattleLogEntry => {
+  assertNonNegativeInteger(value, "barrier absorbed log value");
+  return {
+    type: "barrier-absorbed",
+    targetId,
+    value,
+  };
+};
+
+export const createHpDrainedBattleLogEntry = ({
+  actorId,
+  targetId,
+  value,
+}: {
+  actorId: FoodInstanceId;
+  targetId: FoodInstanceId;
+  value: number;
+}): BattleLogEntry => {
+  assertNonNegativeInteger(value, "hp drained log value");
+  return {
+    type: "hp-drained",
+    actorId,
+    targetId,
+    value,
+  };
+};
+
+export const createRecoilDamageBattleLogEntry = (
+  targetId: FoodInstanceId,
+  value: number,
+): BattleLogEntry => {
+  assertNonNegativeInteger(value, "recoil damage log value");
+  return {
+    type: "recoil-damage",
+    targetId,
+    value,
+  };
+};
+
+export const createCleansedBattleLogEntry = (targetId: FoodInstanceId): BattleLogEntry => ({
+  type: "cleansed",
+  targetId,
+});
+
+export const createRegenerationHealBattleLogEntry = (
+  targetId: FoodInstanceId,
+  value: number,
+): BattleLogEntry => {
+  assertNonNegativeInteger(value, "regeneration heal log value");
+  return {
+    type: "regeneration-heal",
+    targetId,
+    value,
+  };
+};
+
+export const createRevivedBattleLogEntry = (
+  targetId: FoodInstanceId,
+  value: number,
+): BattleLogEntry => {
+  assertNonNegativeInteger(value, "revived log value");
+  return {
+    type: "revived",
+    targetId,
+    value,
+  };
+};
+
 export const createEvasionUpStartedBattleLogEntry = (
   targetId: FoodInstanceId,
   remainingTurns: number,
@@ -378,6 +461,50 @@ export const createExpiredEvasionUpBattleLogEntries = (
   ),
 ];
 
+const createRegenerationBattleLogEntriesForSide = (
+  previousCombatants: BattleState["playerCombatants"],
+  nextCombatants: BattleState["playerCombatants"],
+): BattleLogEntry[] => {
+  if (previousCombatants.length !== nextCombatants.length) {
+    throw new RangeError("BattleState combatant counts must match when creating regeneration logs.");
+  }
+
+  return previousCombatants.flatMap((previousCombatant, index) => {
+    const nextCombatant = nextCombatants[index];
+    if (!nextCombatant) {
+      throw new RangeError("BattleState combatant order must match when creating regeneration logs.");
+    }
+
+    if (previousCombatant.instanceId !== nextCombatant.instanceId) {
+      throw new RangeError("BattleState combatant ids must match when creating regeneration logs.");
+    }
+
+    const hadRegeneration = (previousCombatant.statuses ?? []).some(
+      (status) => status.type === "regeneration",
+    );
+    const recoveredHp = !previousCombatant.rest.isResting && hadRegeneration
+      ? nextCombatant.currentHp - previousCombatant.currentHp
+      : 0;
+    return recoveredHp > 0
+      ? [createRegenerationHealBattleLogEntry(nextCombatant.instanceId, recoveredHp)]
+      : [];
+  });
+};
+
+export const createRegenerationBattleLogEntries = (
+  previousState: BattleState,
+  nextState: BattleState,
+): BattleLogEntry[] => [
+  ...createRegenerationBattleLogEntriesForSide(
+    previousState.playerCombatants,
+    nextState.playerCombatants,
+  ),
+  ...createRegenerationBattleLogEntriesForSide(
+    previousState.enemyCombatants,
+    nextState.enemyCombatants,
+  ),
+];
+
 export const createMissBattleLogEntry = (
   actorId: FoodInstanceId,
   targetId: FoodInstanceId,
@@ -510,8 +637,16 @@ export const createMoveDamageBattleLogEntries = (result: MoveDamageResult): Batt
   ];
 
   if (!result.hit) {
-    logs.push(createMissBattleLogEntry(result.attackerId, result.defenderId));
+    logs.push(
+      result.evaded
+        ? createEvadedBattleLogEntry(result.attackerId, result.defenderId)
+        : createMissBattleLogEntry(result.attackerId, result.defenderId),
+    );
     return logs;
+  }
+
+  if (result.barrierAbsorbedDamage > 0) {
+    logs.push(createBarrierAbsorbedBattleLogEntry(result.defenderId, result.barrierAbsorbedDamage));
   }
 
   if (result.typeEffectiveness === 2) {
@@ -664,6 +799,20 @@ export const copyBattleLogEntry = (entry: BattleLogEntry): BattleLogEntry => {
       return createHealBattleLogEntry(entry.targetId, entry.value);
     case "sp-recovered":
       return createSpRecoveredBattleLogEntry(entry.targetId, entry.value);
+    case "barrier-started":
+      return createBarrierStartedBattleLogEntry(entry.targetId, entry.value);
+    case "barrier-absorbed":
+      return createBarrierAbsorbedBattleLogEntry(entry.targetId, entry.value);
+    case "hp-drained":
+      return createHpDrainedBattleLogEntry(entry);
+    case "recoil-damage":
+      return createRecoilDamageBattleLogEntry(entry.targetId, entry.value);
+    case "cleansed":
+      return createCleansedBattleLogEntry(entry.targetId);
+    case "regeneration-heal":
+      return createRegenerationHealBattleLogEntry(entry.targetId, entry.value);
+    case "revived":
+      return createRevivedBattleLogEntry(entry.targetId, entry.value);
     case "evasion-up-started":
       return createEvasionUpStartedBattleLogEntry(entry.targetId, entry.remainingTurns);
     case "evasion-up-duration-refreshed":

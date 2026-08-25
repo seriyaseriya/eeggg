@@ -129,11 +129,16 @@ export const calculateMoveStatStage = ({
 
   const effect = getSingleStatStageEffect(move);
 
-  if (effect.stages > 0 && actor.side !== target.side) {
+  const isSetToMax = effect.mode === "setToMax";
+  if (isSetToMax && effect.stat !== "attack" && effect.stat !== "defense") {
+    throw new RangeError("setToMax stat stage effects support only attack and defense.");
+  }
+
+  if ((isSetToMax || effect.stages > 0) && actor.side !== target.side) {
     throw new RangeError("Buff moves must target the actor side.");
   }
 
-  if (effect.stages < 0 && actor.side === target.side) {
+  if (!isSetToMax && effect.stages < 0 && actor.side === target.side) {
     throw new RangeError("Debuff moves must target the opposing side.");
   }
 
@@ -152,7 +157,7 @@ export const calculateMoveStatStage = ({
   const previousStage = target.statStages[effect.stat];
   assertDurationTurns(effect.durationTurns);
 
-  const nextStage = clampBattleStatStage(previousStage.stage + effect.stages);
+  const nextStage = isSetToMax ? 2 : clampBattleStatStage(previousStage.stage + effect.stages);
   const nextRemainingTurns = nextStage === 0 ? 0 : effect.durationTurns;
 
   return {

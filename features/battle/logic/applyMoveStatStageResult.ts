@@ -52,8 +52,8 @@ const assertResultIntegrity = (target: BattleCombatantState, result: MoveStatSta
     }
   }
 
-  if (!Number.isInteger(result.stagesApplied) || result.stagesApplied < -2 || result.stagesApplied > 2) {
-    throw new RangeError("MoveStatStageResult.stagesApplied must be an integer between -2 and 2.");
+  if (!Number.isInteger(result.stagesApplied) || result.stagesApplied < -4 || result.stagesApplied > 4) {
+    throw new RangeError("MoveStatStageResult.stagesApplied must be an integer between -4 and 4.");
   }
 
   for (const [label, value] of [

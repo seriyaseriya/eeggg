@@ -1,6 +1,7 @@
 import type { WorldDestinationId } from "@/features/world/logic/worldNavigation";
 import type { WorldCollider, WorldInteractionTarget } from "@/features/world/logic/worldMovement";
 import type { FoodId } from "@/features/game/types/ids";
+import type { DialogueLine } from "@/features/dialogue/logic/dialogueTypes";
 
 export type StageExitDestination =
   | {
@@ -25,6 +26,8 @@ export type StageExitDefinition = WorldInteractionTarget & {
   interactionRadius: number;
   destination: StageExitDestination;
   confirmMessage: string;
+  requiredStoryFlagId?: string;
+  lockedDialogueId?: string;
 };
 
 export type StageRoadDefinition = {
@@ -46,6 +49,8 @@ export type StageIllustrationDefinition = {
   opacity?: number;
   renderOrder?: number;
   texturePath?: string;
+  requiredStoryFlagId?: string;
+  hiddenWhenStoryFlagId?: string;
   animation?: {
     type: "sway";
     amplitude: number;
@@ -57,7 +62,32 @@ export type StageIllustrationDefinition = {
 export type StageDialogueDefinition = {
   id: string;
   speakerName: string;
-  lines: readonly string[];
+  partnerCharacterId?: DialogueLine["speakerId"];
+  lines: readonly (string | DialogueLine)[];
+};
+
+export type StageStoryTriggerDefinition = {
+  eventId?: string;
+  eventIds?: readonly string[];
+};
+
+export type StageStoryEventChoiceDefinition = {
+  id: string;
+  label: string;
+  dialogueId?: string;
+  completesEvent?: boolean;
+};
+
+export type StageStoryEventDefinition = {
+  id: string;
+  requiredProgress: string;
+  requiredFlagIds?: readonly string[];
+  dialogueId: string;
+  nextProgress?: string;
+  autoStartMapId?: string;
+  battleEncounterId?: string;
+  battleEnemySymbolId?: string;
+  choices?: readonly StageStoryEventChoiceDefinition[];
 };
 
 export type StageNpcDefinition = WorldInteractionTarget & {
@@ -69,7 +99,13 @@ export type StageNpcDefinition = WorldInteractionTarget & {
   interactionRadius: number;
   dialogueId: string;
   battleEncounterId?: string;
+  battleRequiredProgress?: string;
+  preBattleDialogueId?: string;
   postVictoryDialogueId?: string;
+  postStoryDialogueId?: string;
+  postStoryRequiredFlagId?: string;
+  storyTrigger?: StageStoryTriggerDefinition;
+  storyVictoryFlagId?: string;
   color?: string;
 };
 
@@ -83,7 +119,11 @@ export type StageInspectPointDefinition = WorldInteractionTarget & {
   dialogueIds?: readonly string[];
   battleEncounterId?: string;
   postVictoryDialogueId?: string;
+  postStoryDialogueId?: string;
+  postStoryRequiredFlagId?: string;
   stageClearDefinitionId?: string;
+  storyTrigger?: StageStoryTriggerDefinition;
+  storyVictoryFlagId?: string;
 };
 
 export type StageEnemyDefinition = {
@@ -161,4 +201,5 @@ export type StageDefinition = {
   initialMapId: string;
   maps: readonly StageMapDefinition[];
   dialogues: readonly StageDialogueDefinition[];
+  storyEvents?: readonly StageStoryEventDefinition[];
 };

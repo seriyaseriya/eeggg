@@ -1,6 +1,8 @@
 import type { MiracleCookingKind } from "@/features/cooking/types";
 import type { FoodId, FoodInstance, FoodInstanceId } from "@/features/food/types";
+import { addOwnedFoodInstance } from "@/features/save/logic/addOwnedFoodInstanceToPlayerSaveData";
 import type { PlayerSaveData } from "@/features/save/types";
+import { unlockAdventureDiaryEntry } from "@/features/adventure-diary/logic/adventureDiary";
 
 export type ApplyMiracleCookingResultInput = {
   saveData: PlayerSaveData;
@@ -36,6 +38,12 @@ export type MiracleCookingPartyUpdatePreview = {
   childWillJoinParty: boolean;
   childPartyPosition: number | null;
   nextPartySlots: readonly MiracleCookingPartyPreviewSlot[];
+};
+
+export type AddMiracleCookingChildResult = {
+  nextOwnedFoods: readonly FoodInstance[];
+  nextDiscoveredFoodIds: readonly FoodId[];
+  isNewFoodDiscovery: boolean;
 };
 
 const unique = <T>(values: readonly T[]): T[] => [...new Set(values)];
@@ -161,35 +169,17 @@ export const removeParentFoodInstances = ({
 };
 
 export const addMiracleCookingChild = ({
+  discoveredFoodIds,
   childFoodInstance,
   ownedFoods,
 }: {
   ownedFoods: readonly FoodInstance[];
-  childFoodInstance: FoodInstance;
-}): FoodInstance[] => {
-  if (ownedFoods.some((food) => food.instanceId === childFoodInstance.instanceId)) {
-    throw new RangeError(`FoodInstanceId already exists: ${childFoodInstance.instanceId}.`);
-  }
-
-  const nextOwnedFoods = [...ownedFoods, childFoodInstance];
-  assertExactlyOneHeroFoodInstance(nextOwnedFoods);
-  return nextOwnedFoods;
-};
-
-export const applyMiracleCookingDiscovery = ({
-  discoveredFoodIds,
-  resultFoodId,
-}: {
   discoveredFoodIds: readonly FoodId[];
-  resultFoodId: FoodId;
-}) => {
-  const isNewFoodDiscovery = !discoveredFoodIds.includes(resultFoodId);
-  return {
-    isNewFoodDiscovery,
-    nextDiscoveredFoodIds: isNewFoodDiscovery
-      ? [...discoveredFoodIds, resultFoodId]
-      : discoveredFoodIds,
-  };
+  childFoodInstance: FoodInstance;
+}): AddMiracleCookingChildResult => {
+  const addition = addOwnedFoodInstance({ ownedFoods, discoveredFoodIds, foodInstance: childFoodInstance });
+  assertExactlyOneHeroFoodInstance(addition.nextOwnedFoods);
+  return addition;
 };
 
 export const applyMiracleCookingResult = ({
@@ -225,26 +215,28 @@ export const applyMiracleCookingResult = ({
     ownedFoods: saveData.ownedFoods,
     parentFoodInstanceIds,
   });
-  const nextOwnedFoods = addMiracleCookingChild({
+  const childAddition = addMiracleCookingChild({
     ownedFoods: ownedFoodsWithoutParents,
+    discoveredFoodIds: saveData.discoveredFoodIds,
     childFoodInstance,
   });
-  const { isNewFoodDiscovery, nextDiscoveredFoodIds } = applyMiracleCookingDiscovery({
-    discoveredFoodIds: saveData.discoveredFoodIds,
-    resultFoodId: childFoodInstance.foodId,
+
+  const nextPlayerSaveData = unlockAdventureDiaryEntry({
+    entryId: "first_miracle_cooking",
+    saveData: {
+      ...saveData,
+      heroInstanceId: childIsHero ? childFoodInstance.instanceId : saveData.heroInstanceId,
+      ownedFoods: [...childAddition.nextOwnedFoods],
+      partyInstanceIds: nextPartyInstanceIds,
+      discoveredFoodIds: [...childAddition.nextDiscoveredFoodIds],
+    },
   });
 
   return {
-    nextPlayerSaveData: {
-      ...saveData,
-      heroInstanceId: childIsHero ? childFoodInstance.instanceId : saveData.heroInstanceId,
-      ownedFoods: nextOwnedFoods,
-      partyInstanceIds: nextPartyInstanceIds,
-      discoveredFoodIds: [...nextDiscoveredFoodIds],
-    },
+    nextPlayerSaveData,
     consumedParentFoodInstanceIds: [...parentFoodInstanceIds],
     resultFoodId: childFoodInstance.foodId,
     kind,
-    isNewFoodDiscovery,
+    isNewFoodDiscovery: childAddition.isNewFoodDiscovery,
   };
 };

@@ -1,0 +1,162 @@
+{
+  "mapId": "sakura-castle",
+  "background": {
+    "src": "/images/maps/sakura-town/sakura-castle/background.png",
+    "width": 1672,
+    "height": 941
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/sakura-town/sakura-castle/walkmask.png",
+    "width": 1672,
+    "height": 941
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 823.2910678551937,
+    "y": 837.5075751546296,
+    "facing": "right"
+  },
+  "playerScale": 1,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 941,
+    "farScale": 0.65,
+    "nearScale": 1
+  },
+  "playerMoveSpeedMultiplier": 1,
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "sakura-castle-player-spawn",
+      "position": {
+        "x": 823.2910678551937,
+        "y": 837.5075751546296
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-sakura-castle-town",
+      "position": {
+        "x": 848.774575905039,
+        "y": 838.0458943514644
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "castle-conveyor-sushi",
+      "foodId": "food_conveyor_belt_sushi",
+      "position": {
+        "x": 523.6390246952883,
+        "y": 785.1050231944697
+      },
+      "displayName": "回転寿司",
+      "dialogueId": "sakura-castle-conveyor-sushi",
+      "interactionRadius": 90
+    },
+    {
+      "id": "castle-tkg",
+      "foodId": "food_tkg",
+      "position": {
+        "x": 1158.584159541568,
+        "y": 789.2624016509004
+      },
+      "displayName": "TKG",
+      "dialogueId": "sakura-castle-tkg",
+      "interactionRadius": 90
+    },
+    {
+      "id": "castle-fish",
+      "foodId": "food_fish",
+      "position": {
+        "x": 644.3369622066582,
+        "y": 660.1398689057669
+      },
+      "displayName": "おさかな",
+      "dialogueId": "sakura-castle-fish",
+      "interactionRadius": 90
+    },
+    {
+      "id": "castle-premium-egg-sushi-sparring",
+      "foodId": "food_egg_sushi",
+      "position": {
+        "x": 1030.8074517918865,
+        "y": 660.0501580407495
+      },
+      "displayName": "特上たまご寿司",
+      "dialogueId": "sakura-castle-sparring-premium-egg-sushi",
+      "interactionRadius": 90,
+      "battleEncounterId": "sakura-castle-sparring-premium-egg-sushi",
+      "postVictoryDialogueId": "sakura-castle-sparring-premium-egg-sushi-victory"
+    },
+    {
+      "id": "castle-premium-sushi-lord",
+      "foodId": "food_premium_sushi",
+      "position": {
+        "x": 836.7106205657632,
+        "y": 549.6715857797434
+      },
+      "displayName": "特上握り寿司",
+      "displayScale": 2,
+      "dialogueId": "sakura-castle-boss-door-ready",
+      "interactionRadius": 90
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "to-castle-town",
+      "label": "サクラ城前",
+      "bounds": {
+        "x": 0,
+        "y": 874,
+        "width": 1672,
+        "height": 67
+      },
+      "destinationMapId": "sakura-castle-town",
+      "destinationSpawnId": "from-sakura-castle",
+      "confirmMessage": "城前へ戻りますか？"
+    }
+  ],
+  "eventPoints": [
+    {
+      "id": "boss-room",
+      "eventId": "boss-room",
+      "activation": "interact",
+      "bounds": {
+        "x": 735.9321163816627,
+        "y": 514.726349315536,
+        "width": 209.79152264871755,
+        "height": 153.25752541158806
+      }
+    },
+    {
+      "id": "castle-throne-note",
+      "eventId": "castle-throne-note",
+      "activation": "interact",
+      "bounds": {
+        "x": 623.6038009368746,
+        "y": 386.5205396125158,
+        "width": 111.17246338912128,
+        "height": 214.09323267236692
+      }
+    },
+    {
+      "id": "castle-hanging-scroll-note",
+      "eventId": "castle-hanging-scroll-note",
+      "activation": "interact",
+      "bounds": {
+        "x": 229.14244417409515,
+        "y": 598.7939899035837,
+        "width": 447.5879258004364,
+        "height": 265.15012165726773
+      }
+    }
+  ],
+  "safeAreas": []
+}

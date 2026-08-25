@@ -1,0 +1,24 @@
+Volume matched to heal.mp3
+Reference loud-section level: -14.25 dBFS
+Reference decoded peak: -4.48 dBFS
+Method: loud-section matching + short look-ahead limiter for transient protection.
+All files are encoded as MP3 192 kbps.
+
+barrier-break.mp3: gain +0.91 dB, final level -14.40 dBFS, peak -4.93 dBFS
+barrier-gain.mp3: gain +13.49 dB, final level -14.36 dBFS, peak -5.00 dBFS
+barrier-hit.mp3: gain +12.54 dB, final level -14.44 dBFS, peak -4.66 dBFS
+buff.mp3: gain +8.42 dB, final level -14.31 dBFS, peak -6.41 dBFS
+burn-tick.mp3: gain -7.16 dB, final level -14.25 dBFS, peak -7.78 dBFS
+cleanse.mp3: gain +4.74 dB, final level -14.30 dBFS, peak -5.01 dBFS
+cold_apply.mp3: gain +19.57 dB, final level -14.38 dBFS, peak -3.95 dBFS
+counter.mp3: gain -2.27 dB, final level -14.32 dBFS, peak -5.01 dBFS
+death-prevention.mp3: gain +12.49 dB, final level -14.35 dBFS, peak -5.06 dBFS
+debuff.mp3: gain +23.89 dB, final level -14.46 dBFS, peak -4.87 dBFS
+defeat.mp3: gain +12.43 dB, final level -14.40 dBFS, peak -4.87 dBFS
+drain.mp3: gain +3.11 dB, final level -14.43 dBFS, peak -5.21 dBFS
+evade.mp3: gain -1.44 dB, final level -14.27 dBFS, peak -4.57 dBFS
+explosion-large.mp3: gain -2.26 dB, final level -14.27 dBFS, peak -4.87 dBFS
+explosion-small.mp3: gain -6.71 dB, final level -14.24 dBFS, peak -6.94 dBFS
+freeze.mp3: gain +4.75 dB, final level -14.40 dBFS, peak -4.78 dBFS
+gauge-gain.mp3: gain +13.49 dB, final level -14.36 dBFS, peak -5.00 dBFS
+gauge-ready.mp3: gain +12.54 dB, final level -14.44 dBFS, peak -4.66 dBFS

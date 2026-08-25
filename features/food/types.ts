@@ -7,6 +7,7 @@ import type {
   ModifierId,
   MoveId,
   RecipeId,
+  SkillId,
 } from "@/features/game/types/ids";
 
 export type {
@@ -15,6 +16,7 @@ export type {
   FoodInstanceId,
   GrowthCurveId,
   ModifierId,
+  SkillId,
 } from "@/features/game/types/ids";
 
 export type FoodSystem =
@@ -40,6 +42,7 @@ export type FoodLayer =
   | "popularMiddle"
   | "popularUpper"
   | "premiumLower"
+  | "premiumMiddle"
   | "premiumUpper"
   | "goldenLower"
   | "goldenUpper";
@@ -95,6 +98,16 @@ export type GrowthCurveDefinition = {
   cumulativeRateByLevel: readonly number[];
 };
 
+export type FoodSystemBonusDefinition = {
+  system: FoodSystem;
+  statBonuses: FoodStats;
+};
+
+export type MiracleGenerationBonusDefinition = {
+  minimumMiracleCookingCount: number;
+  statBonuses: FoodStats;
+};
+
 export type FoodRankLayer =
   | {
       rank: "basic";
@@ -106,7 +119,7 @@ export type FoodRankLayer =
     }
   | {
       rank: "premium";
-      layer: "premiumLower" | "premiumUpper";
+      layer: "premiumLower" | "premiumMiddle" | "premiumUpper";
     }
   | {
       rank: "golden";
@@ -175,6 +188,8 @@ export type NonHeroIdentity = {
 export type FoodInstance = {
   instanceId: FoodInstanceId;
   foodId: FoodId;
+  /** Optional player-facing nickname. FoodDefinition.name remains the formal species name. */
+  nickname?: string;
   /** 1 to 30. */
   level: number;
   experience: number;
@@ -183,7 +198,11 @@ export type FoodInstance = {
   progressionStatBonuses: FoodStats;
   /** Permanent bonuses inherited from parents through miracle cooking. */
   inheritedStatBonuses: FoodStats;
+  /** Permanent bonuses inherited from parent FoodSystems through miracle cooking. */
+  foodSystemStatBonuses: FoodStats;
   knownMoveIds: MoveId[];
+  knownBenefitIds: SkillId[];
+  equippedSkillIds: SkillId[];
   modifierIds: ModifierId[];
   miracleCookingCount: number;
   parentInstanceIds: FoodInstanceId[];
@@ -191,6 +210,12 @@ export type FoodInstance = {
 } & (HeroIdentity | NonHeroIdentity);
 
 export type ModifierRarity = "common" | "rare" | "epic" | "legendary";
+
+export type ModifierEffectType =
+  | "none"
+  | "heat-attack"
+  | "cold-attack"
+  | "legendary-animation";
 
 export type ModifierEffect =
   | {
@@ -224,9 +249,12 @@ export type ModifierEffect =
 
 export type ModifierDefinition = {
   id: ModifierId;
+  displayName: string;
   name: string;
   description: string;
   rarity: ModifierRarity;
+  statBonuses: FoodStats;
+  effectType: ModifierEffectType;
   /** Relative weight used after the game has decided that a modifier is granted. */
   selectionWeight: number;
   placement: "prefix" | "suffix";

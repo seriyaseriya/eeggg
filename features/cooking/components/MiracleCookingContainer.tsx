@@ -1,27 +1,41 @@
-"use client";
+﻿"use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { sampleMoveDefinitions } from "@/features/battle/data/moves";
 import {
   sampleGoldenCookingRules,
   sampleNormalCookingRules,
+  sampleRecipeDefinitions,
   sampleSpecialCookingRules,
 } from "@/features/cooking/data/recipes";
 import {
   createMiracleCookingCandidates,
   type MiracleCookingCandidate,
 } from "@/features/cooking/logic/createMiracleCookingCandidates";
+import { isSpecialMiracleCookingKind } from "@/features/cooking/logic/miracleCookingDisplayLabels";
 import {
   createMiracleCookingResultViewModel,
   type MiracleCookingResultViewModel,
 } from "@/features/cooking/logic/createMiracleCookingResultViewModel";
-import { getMiracleCookingKindLabel } from "@/features/cooking/logic/miracleCookingDisplayLabels";
 import { MiracleCookingPreviewPanel } from "@/features/cooking/components/MiracleCookingPreviewPanel";
 import { MiracleCookingResultPanel } from "@/features/cooking/components/MiracleCookingResultPanel";
+import { MiracleCookingSelectionPanel } from "@/features/cooking/components/MiracleCookingSelectionPanel";
+import { NormalCookingPanel } from "@/features/cooking/components/NormalCookingPanel";
+import { NormalCookingResultPanel } from "@/features/cooking/components/NormalCookingResultPanel";
+import { SkillEquipmentEditor } from "@/features/skills/components/SkillEquipmentEditor";
+import {
+  equipSkillInSlot,
+  getKnownSkillIds,
+  unequipSkill,
+} from "@/features/skills/logic/skillEquipment";
 import { sampleModifierDefinitions } from "@/features/food/data/modifiers";
+import { experienceTables } from "@/features/food/data/experienceTables";
 import { foodCatalog } from "@/features/food/data/foods";
-import { getFoodRankLabel, getFoodSystemLabel } from "@/features/food/logic/foodDisplayLabels";
-import type { FoodId, FoodInstance, FoodInstanceId } from "@/features/food/types";
+import { growthCurves } from "@/features/food/data/growthCurves";
+import type { FoodInstance, FoodInstanceId } from "@/features/food/types";
+import type { RecipeId, SkillId } from "@/features/game/types/ids";
+import { useCookingSoundEffects } from "@/features/cooking/hooks/useCookingSoundEffects";
+import { applyNormalCooking } from "@/features/save/logic/applyNormalCooking";
 import {
   createMiracleCookingPreview,
   doesMiracleCookingPreviewMatchExecution,
@@ -31,7 +45,8 @@ import {
 import { executeMiracleCooking } from "@/features/save/logic/executeMiracleCooking";
 import type { PlayerSaveData } from "@/features/save/types";
 
-type MiracleCookingStep = "intro" | "select" | "confirm" | "result";
+type MiracleCookingStep = "intro" | "select" | "confirm" | "normal-result" | "result";
+type CookingMode = "normal" | "miracle" | "skill";
 
 export type MiracleCookingContainerProps = {
   playerSaveData: PlayerSaveData;
@@ -40,19 +55,13 @@ export type MiracleCookingContainerProps = {
   createTimestamp: () => string;
   onCancel: () => void;
   onComplete: (nextPlayerSaveData: PlayerSaveData) => void;
+  onMiracleCookingModeOpen?: () => void;
+  onNormalCookingModeOpen?: () => void;
+  onOpenPartyFormation?: () => void;
 };
 
 const MAX_PARENT_COUNT = 3;
 const MIN_PARENT_LEVEL = 5;
-
-const getFoodDefinition = (foodId: FoodId) => {
-  const foodDefinition = foodCatalog.find((food) => food.id === foodId);
-  if (!foodDefinition) throw new RangeError(`FoodDefinition not found: ${foodId}.`);
-  return foodDefinition;
-};
-
-const getFoodInstanceName = (food: FoodInstance) =>
-  food.isHero ? food.heroName : getFoodDefinition(food.foodId).name;
 
 const isSameCandidate = (
   left: MiracleCookingCandidate | null,
@@ -87,39 +96,38 @@ const getNoCandidateMessage = ({
   selectedParentCount: number;
   selectedParents: readonly FoodInstance[];
 }) => {
-  if (selectedParentCount < 2) return "もう1体、料理を選んでください。";
+  if (selectedParentCount < 2) return "もう1体、素材を選んでください。";
   if (selectedParents.some((food) => food.level < MIN_PARENT_LEVEL)) {
     return "ミラクル調理にはLv.5以上の親フードが必要です。";
   }
-  return "この組み合わせから生まれる料理は見つかりませんでした。";
+  return "この組み合わせから生まれるフードは見つかりませんでした。";
 };
 
 const getPreviewFailureMessage = (reason: MiracleCookingPreviewInvalidReason) => {
-  if (reason === "food-definition-not-found") return "結果料理の定義が見つかりません。";
+  if (reason === "food-definition-not-found") return "結果フードの定義が見つかりません。";
   if (reason === "invalid-hero-inheritance") return "主人公を失う組み合わせでは調理できません。";
   if (reason === "invalid-parent-selection") return "親フードの状態をもう一度確認してください。";
-  return "この候補は現在の親フードでは成立しません。";
+  return "この候補は現在の親フードでは調理できません。";
 };
 
-const FoodSummary = ({
-  food,
-  isParty = false,
-}: {
-  food: FoodInstance;
-  isParty?: boolean;
-}) => {
-  const definition = getFoodDefinition(food.foodId);
-  return (
-    <>
-      <span className="font-black">{getFoodInstanceName(food)}</span>
-      <span className="text-xs font-bold text-[#7a4a25]">
-        Lv.{food.level} / {getFoodRankLabel(definition.rank)} / {getFoodSystemLabel(definition.system)}
-        {isParty ? " / パーティ中" : ""}
-        {food.isHero ? " / 主人公" : ""}
-      </span>
-    </>
-  );
+const getFoodDefinitionForEquipment = (foodId: FoodInstance["foodId"]) => {
+  const foodDefinition = foodCatalog.find((food) => food.id === foodId);
+  if (!foodDefinition) throw new RangeError(`FoodDefinition not found: ${foodId}.`);
+  return foodDefinition;
 };
+
+const getFoodInstanceNameForEquipment = (food: FoodInstance) =>
+  food.isHero ? food.heroName : getFoodDefinitionForEquipment(food.foodId).name;
+
+const sortMiracleCandidatesForPresentation = (
+  candidates: readonly MiracleCookingCandidate[],
+): MiracleCookingCandidate[] =>
+  [...candidates].sort((left, right) => {
+    const leftSpecial = isSpecialMiracleCookingKind(left.kind) ? 0 : 1;
+    const rightSpecial = isSpecialMiracleCookingKind(right.kind) ? 0 : 1;
+    if (leftSpecial !== rightSpecial) return leftSpecial - rightSpecial;
+    return left.resultFoodId.localeCompare(right.resultFoodId);
+  });
 
 export const MiracleCookingContainer = ({
   createNewFoodInstanceId,
@@ -127,15 +135,25 @@ export const MiracleCookingContainer = ({
   isProcessing = false,
   onCancel,
   onComplete,
+  onMiracleCookingModeOpen,
+  onNormalCookingModeOpen,
+  onOpenPartyFormation,
   playerSaveData,
 }: MiracleCookingContainerProps) => {
   const [step, setStep] = useState<MiracleCookingStep>("intro");
+  const [cookingMode, setCookingMode] = useState<CookingMode | null>(null);
   const [selectedParentIds, setSelectedParentIds] = useState<FoodInstanceId[]>([]);
+  const [selectedSkillFoodInstanceId, setSelectedSkillFoodInstanceId] = useState<FoodInstanceId | null>(
+    playerSaveData.ownedFoods[0]?.instanceId ?? null,
+  );
   const [selectedCandidate, setSelectedCandidate] = useState<MiracleCookingCandidate | null>(null);
+  const [selectedNormalRecipeId, setSelectedNormalRecipeId] = useState<RecipeId | null>(null);
+  const [normalCookingResultFood, setNormalCookingResultFood] = useState<FoodInstance | null>(null);
   const [executionError, setExecutionError] = useState<string | null>(null);
   const [resultViewModel, setResultViewModel] = useState<MiracleCookingResultViewModel | null>(null);
   const [isExecuting, setIsExecuting] = useState(false);
   const [hasExecuted, setHasExecuted] = useState(false);
+  const playCookingSoundEffect = useCookingSoundEffects();
 
   const selectedParents = useMemo(
     () =>
@@ -148,13 +166,13 @@ export const MiracleCookingContainer = ({
   const candidates = useMemo(() => {
     if (selectedParents.length < 2) return [];
     try {
-      return createMiracleCookingCandidates({
+      return sortMiracleCandidatesForPresentation(createMiracleCookingCandidates({
         parentInstances: selectedParents,
         foodDefinitions: foodCatalog,
         normalCookingRules: sampleNormalCookingRules,
         specialCookingRules: sampleSpecialCookingRules,
         goldenCookingRules: sampleGoldenCookingRules,
-      });
+      }));
     } catch {
       return [];
     }
@@ -172,6 +190,8 @@ export const MiracleCookingContainer = ({
       parentFoodInstanceIds: selectedParentIds,
       candidate: activeCandidate,
       foodDefinitions: foodCatalog,
+      experienceTables,
+      growthCurves,
       normalCookingRules: sampleNormalCookingRules,
       specialCookingRules: sampleSpecialCookingRules,
       goldenCookingRules: sampleGoldenCookingRules,
@@ -181,7 +201,7 @@ export const MiracleCookingContainer = ({
   const activePreview = previewResult?.success ? previewResult.preview : null;
 
   const toggleParent = (instanceId: FoodInstanceId) => {
-    if (step !== "select") return;
+    if (step !== "select" || cookingMode !== "miracle") return;
 
     setExecutionError(null);
     setSelectedCandidate(null);
@@ -205,7 +225,7 @@ export const MiracleCookingContainer = ({
   };
 
   const selectCandidate = (candidate: MiracleCookingCandidate) => {
-    if (step !== "select") return;
+    if (step !== "select" || cookingMode !== "miracle") return;
     setExecutionError(null);
     setSelectedCandidate(candidate);
   };
@@ -215,12 +235,15 @@ export const MiracleCookingContainer = ({
 
     setIsExecuting(true);
     setExecutionError(null);
+    playCookingSoundEffect("start");
     try {
       const executionResult = executeMiracleCooking({
         saveData: playerSaveData,
         parentFoodInstanceIds: selectedParentIds,
         candidate: activeCandidate,
         foodDefinitions: foodCatalog,
+        experienceTables,
+        growthCurves,
         normalCookingRules: sampleNormalCookingRules,
         specialCookingRules: sampleSpecialCookingRules,
         goldenCookingRules: sampleGoldenCookingRules,
@@ -245,6 +268,7 @@ export const MiracleCookingContainer = ({
       const nextResultViewModel = createMiracleCookingResultViewModel({
         miracleCookingResult: executionResult.miracleCookingResult,
         childFoodInstance: executionResult.childFoodInstance,
+        parentFoodInstances: selectedParents,
         foodDefinitions: foodCatalog,
         moveDefinitions: sampleMoveDefinitions,
         modifierDefinitions: sampleModifierDefinitions,
@@ -253,6 +277,7 @@ export const MiracleCookingContainer = ({
       setHasExecuted(true);
       setResultViewModel(nextResultViewModel);
       onComplete(executionResult.nextPlayerSaveData);
+      playCookingSoundEffect("success");
       setStep("result");
     } catch {
       setExecutionError("調理に失敗しました。親フードと候補をもう一度確認してください。");
@@ -262,20 +287,144 @@ export const MiracleCookingContainer = ({
     }
   };
 
+  const executeNormalCooking = (recipeId: RecipeId) => {
+    if (isExecuting || hasExecuted || isProcessing) return;
+
+    setIsExecuting(true);
+    setHasExecuted(true);
+    setExecutionError(null);
+    setSelectedNormalRecipeId(recipeId);
+    setNormalCookingResultFood(null);
+    playCookingSoundEffect("start");
+
+    try {
+      const result = applyNormalCooking({
+        createdAt: createTimestamp(),
+        foodDefinitions: foodCatalog,
+        newFoodInstanceId: createNewFoodInstanceId(),
+        playerSaveData,
+        recipeDefinitions: sampleRecipeDefinitions,
+        recipeId,
+      });
+
+      if (!result.ok) {
+        setExecutionError(result.resultMessage);
+        setHasExecuted(false);
+        return;
+      }
+
+      setNormalCookingResultFood(result.createdFoodInstance);
+      onComplete(result.nextPlayerSaveData);
+      playCookingSoundEffect("reveal");
+      setStep("normal-result");
+      setHasExecuted(false);
+    } catch {
+      setExecutionError("通常調理に失敗しました。");
+      setHasExecuted(false);
+    } finally {
+      setIsExecuting(false);
+    }
+  };
+
+  const updateSkillEquipment = (updateFood: (food: FoodInstance) => FoodInstance) => {
+    if (isExecuting || isProcessing) return;
+    const nextPlayerSaveData: PlayerSaveData = {
+      ...playerSaveData,
+      ownedFoods: playerSaveData.ownedFoods.map((food) =>
+        food.instanceId === selectedSkillFoodInstanceId ? updateFood(food) : food,
+      ),
+    };
+    onComplete(nextPlayerSaveData);
+  };
+
+  const equipSkill = (skillId: SkillId, slotIndex: number) => {
+    updateSkillEquipment((food) => ({
+      ...food,
+      equippedSkillIds: equipSkillInSlot({
+        currentEquippedSkillIds: food.equippedSkillIds,
+        knownSkillIds: getKnownSkillIds(food),
+        skillId,
+        slotIndex,
+      }),
+    }));
+  };
+
+  const unequip = (skillId: SkillId) => {
+    updateSkillEquipment((food) => ({
+      ...food,
+      equippedSkillIds: unequipSkill({
+        currentEquippedSkillIds: food.equippedSkillIds,
+        skillId,
+      }),
+    }));
+  };
+
   const resetTransientCookingState = () => {
+    setCookingMode(null);
     setSelectedParentIds([]);
     setSelectedCandidate(null);
+    setSelectedNormalRecipeId(null);
+    setNormalCookingResultFood(null);
     setExecutionError(null);
     setResultViewModel(null);
     setHasExecuted(false);
     setStep("intro");
   };
 
-  const close = () => {
+  const close = useCallback(() => {
     if (isExecuting || isProcessing) return;
-    if (step === "result") resetTransientCookingState();
+    resetTransientCookingState();
     onCancel();
-  };
+  }, [isExecuting, isProcessing, onCancel]);
+
+  const returnToNormalCookingList = useCallback(() => {
+    setNormalCookingResultFood(null);
+    setSelectedNormalRecipeId(null);
+    setStep("select");
+  }, []);
+
+  const goBack = useCallback(() => {
+    if (isExecuting || isProcessing) return;
+    if (step === "intro") {
+      close();
+      return;
+    }
+    if (step === "select") {
+      setCookingMode(null);
+      setSelectedNormalRecipeId(null);
+      setExecutionError(null);
+      setStep("intro");
+      return;
+    }
+    if (step === "normal-result") {
+      returnToNormalCookingList();
+      return;
+    }
+    if (step === "confirm") {
+      setStep("select");
+      return;
+    }
+    if (step === "result") {
+      resetTransientCookingState();
+    }
+  }, [close, isExecuting, isProcessing, returnToNormalCookingList, step]);
+
+  const continueCookingFromResult = useCallback(() => {
+    resetTransientCookingState();
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat || event.key !== "Escape") return;
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
+      if (step === "result" || document.querySelector("[data-cooking-overlay='parent-detail']")) return;
+      event.preventDefault();
+      goBack();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [goBack, step]);
 
   const noCandidateMessage = getNoCandidateMessage({
     selectedParentCount: selectedParentIds.length,
@@ -288,31 +437,90 @@ export const MiracleCookingContainer = ({
 
   return (
     <div className="absolute inset-0 z-[100] flex items-center justify-center bg-[#1f160d]/60 p-4 text-[#3b2414]">
-      <section className="grid h-[min(42rem,calc(100%-2rem))] w-[min(74rem,calc(100%-2rem))] grid-rows-[auto_1fr_auto] overflow-hidden rounded-[30px] border-[5px] border-[#6b4424] bg-[#fff4d4] shadow-[0_10px_0_rgba(59,36,20,0.5)]">
+      <section
+        className={`grid grid-rows-[auto_1fr_auto] overflow-hidden rounded-[30px] border-[5px] border-[#6b4424] bg-[#fff4d4] shadow-[0_10px_0_rgba(59,36,20,0.5)] ${
+          step === "select" || step === "normal-result" || step === "result"
+            ? "h-[min(52rem,calc(100%-1rem))] w-[min(96rem,calc(100%-1rem))]"
+            : "h-[min(42rem,calc(100%-2rem))] w-[min(74rem,calc(100%-2rem))]"
+        }`}
+      >
         <header className="border-b-4 border-[#d0a263] bg-[#e7c178] px-5 py-4">
-          <p className="text-xs font-black tracking-[0.24em] text-[#7a4a25]">大釜</p>
-          <h2 className="text-3xl font-black">ミラクル調理</h2>
+          <p className="text-xs font-black tracking-[0.24em] text-[#7a4a25]">COOKING</p>
+          <h2 className="text-3xl font-black">調理釜</h2>
           <p className="mt-1 text-sm font-bold">
-            料理を組み合わせて、新しい料理を生み出します。
+            レシピ調理、ミラクル調理、スキル装備を選べます。
           </p>
         </header>
 
         {step === "intro" ? (
-          <div className="flex flex-col items-center justify-center gap-5 p-6 text-center">
-            <p className="rounded-[22px] border-2 border-[#d0a263] bg-[#fff9e6] px-6 py-5 text-xl font-black">
-              ミラクル調理をしますか？
+          <div className="grid min-h-0 gap-5 overflow-y-auto p-6">
+            <p className="mx-auto rounded-[22px] border-2 border-[#d0a263] bg-[#fff9e6] px-6 py-5 text-center text-xl font-black">
+              調理釜で何をしますか？
             </p>
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="grid gap-4 lg:grid-cols-2">
               <button
                 type="button"
-                className="min-h-12 rounded-full border-[3px] border-[#31582f] bg-[#4f8d55] px-8 text-base font-black text-[#fff4d4] shadow-[0_4px_0_#31582f]"
-                onClick={() => setStep("select")}
+                className="group min-h-36 rounded-[22px] border-[3px] border-[#31582f] bg-[#fff9e6] p-5 text-left shadow-[0_5px_0_#31582f] transition hover:-translate-y-0.5 hover:bg-[#f7ffd9] focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#8fbe62]"
+                onClick={() => {
+                  setCookingMode("normal");
+                  setStep("select");
+                  onNormalCookingModeOpen?.();
+                }}
               >
-                調理する
+                <span className="flex items-center gap-3">
+                  <span className="grid h-12 w-12 place-items-center rounded-[16px] border-2 border-[#31582f] bg-[#dff0c5] text-xl font-black">N</span>
+                  <span>
+                    <span className="block text-2xl font-black">通常調理</span>
+                    <span className="mt-1 block text-sm font-bold text-[#7a4a25]">
+                      レシピから新しいフードを調理します。
+                    </span>
+                  </span>
+                </span>
               </button>
               <button
                 type="button"
-                className="min-h-12 rounded-full border-[3px] border-[#623716] bg-[#fff0b9] px-8 text-base font-black shadow-[0_4px_0_#623716]"
+                className="group relative min-h-36 overflow-hidden rounded-[22px] border-[3px] border-[#7a4a25] bg-[#fff4d4] p-5 text-left shadow-[0_5px_0_#7a4a25] transition hover:-translate-y-0.5 hover:bg-[#fff0b9] focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#e7c178]"
+                onClick={() => {
+                  setCookingMode("miracle");
+                  setStep("select");
+                  onMiracleCookingModeOpen?.();
+                }}
+              >
+                <span className="pointer-events-none absolute right-5 top-4 h-10 w-10 rounded-full bg-[#ffe2a8] opacity-80 motion-safe:animate-pulse" />
+                <span className="relative flex items-center gap-3">
+                  <span className="grid h-12 w-12 place-items-center rounded-[16px] border-2 border-[#7a4a25] bg-[#ffe2a8] text-xl font-black">M</span>
+                  <span>
+                    <span className="block text-2xl font-black">ミラクル調理</span>
+                    <span className="mt-1 block text-sm font-bold text-[#7a4a25]">
+                      2体以上の親フードから新しいフードを生み出し、技を受け継ぎます。
+                    </span>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <button
+                type="button"
+                className="min-h-12 rounded-full border-[3px] border-[#31582f] bg-[#fff8dc] px-6 text-sm font-black shadow-[0_4px_0_#31582f]"
+                onClick={() => {
+                  setCookingMode("skill");
+                  setStep("select");
+                }}
+              >
+                スキル装備
+              </button>
+              {onOpenPartyFormation ? (
+                <button
+                  type="button"
+                  className="min-h-12 rounded-full border-[3px] border-[#31582f] bg-[#fff8dc] px-6 text-sm font-black shadow-[0_4px_0_#31582f]"
+                  onClick={onOpenPartyFormation}
+                >
+                  編成
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className="min-h-12 rounded-full border-[3px] border-[#623716] bg-[#fff0b9] px-6 text-sm font-black shadow-[0_4px_0_#623716]"
                 onClick={close}
               >
                 やめる
@@ -321,96 +529,73 @@ export const MiracleCookingContainer = ({
           </div>
         ) : null}
 
-        {step === "select" ? (
-          <div className="grid min-h-0 gap-4 p-4 md:grid-cols-[1fr_0.9fr]">
-            <section className="min-h-0 overflow-y-auto rounded-[22px] border-2 border-[#d0a263] bg-[#fff9e6] p-4">
-              <h3 className="text-lg font-black">親フードを選んでください</h3>
-              <div className="mt-3 grid gap-2">
-                {playerSaveData.ownedFoods.map((food) => {
-                  const disabledReason = getParentDisabledReason({ food, selectedParentIds });
-                  const selected = selectedParentIds.includes(food.instanceId);
-                  return (
-                    <button
-                      key={food.instanceId}
-                      type="button"
-                      disabled={disabledReason !== null && !selected}
-                      onClick={() => toggleParent(food.instanceId)}
-                      className={`rounded-[16px] border-2 px-3 py-2 text-left text-sm ${
-                        selected
-                          ? "border-[#31582f] bg-[#dff0c5]"
-                          : "border-[#d0a263] bg-[#fff4d4] disabled:opacity-50"
-                      }`}
-                    >
-                      <span className="flex flex-col gap-1">
-                        <FoodSummary food={food} isParty={playerSaveData.partyInstanceIds.includes(food.instanceId)} />
-                        {disabledReason && !selected ? (
-                          <span className="text-xs font-bold text-[#8d2d1f]">{disabledReason}</span>
-                        ) : null}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
+        {step === "select" && cookingMode === "normal" ? (
+          <NormalCookingPanel
+            foodDefinitions={foodCatalog}
+            isExecuting={isExecuting || hasExecuted || isProcessing}
+            onSelectRecipe={executeNormalCooking}
+            playerSaveData={playerSaveData}
+            recipeDefinitions={sampleRecipeDefinitions}
+            selectedRecipeId={selectedNormalRecipeId}
+          />
+        ) : null}
 
-            <section className="grid min-h-0 grid-rows-[auto_auto_1fr] gap-3">
-              <div className="rounded-[22px] border-2 border-[#d0a263] bg-[#fff9e6] p-4">
-                <h3 className="text-lg font-black">選択中の親フード</h3>
-                <div className="mt-2 grid gap-2">
-                  {[0, 1, 2].map((index) => {
-                    const food = selectedParents[index] ?? null;
-                    return (
-                      <div key={index} className="rounded-[14px] border-2 border-[#d0a263] bg-[#fff4d4] px-3 py-2 text-sm">
-                        {food ? <FoodSummary food={food} isParty={playerSaveData.partyInstanceIds.includes(food.instanceId)} /> : <span className="font-bold text-[#7a4a25]">親{index + 1}</span>}
-                      </div>
-                    );
-                  })}
-                </div>
-                <button
-                  type="button"
-                  className="mt-3 rounded-full border-2 border-[#623716] bg-[#fff0b9] px-4 py-2 text-xs font-black"
-                  onClick={clearParents}
-                >
-                  すべて外す
-                </button>
-              </div>
+        {step === "normal-result" && cookingMode === "normal" && normalCookingResultFood ? (
+          <NormalCookingResultPanel
+            foodDefinitions={foodCatalog}
+            foodInstance={normalCookingResultFood}
+            onReturnToRecipeList={returnToNormalCookingList}
+          />
+        ) : null}
 
-              <div className="rounded-[22px] border-2 border-[#d0a263] bg-[#fff9e6] p-4">
-                <h3 className="text-lg font-black">生まれる可能性のあるフード</h3>
-                {candidates.length === 0 ? (
-                  <p className="mt-2 rounded-[14px] bg-[#fff0b9] px-3 py-2 text-sm font-bold">{noCandidateMessage}</p>
-                ) : null}
-                {previewFailureMessage ? (
-                  <p className="mt-2 rounded-[14px] bg-[#ffd8c9] px-3 py-2 text-sm font-black text-[#8d2d1f]">{previewFailureMessage}</p>
-                ) : null}
-              </div>
+        {step === "select" && cookingMode === "miracle" ? (
+          <MiracleCookingSelectionPanel
+            activeCandidate={activeCandidate}
+            candidates={candidates}
+            noCandidateMessage={noCandidateMessage}
+            onClearParents={clearParents}
+            onSelectCandidate={selectCandidate}
+            onToggleParent={toggleParent}
+            parentDisabledReason={(food) => getParentDisabledReason({ food, selectedParentIds })}
+            playerSaveData={playerSaveData}
+            previewFailureMessage={previewFailureMessage}
+            selectedParentIds={selectedParentIds}
+            selectedParents={selectedParents}
+          />
+        ) : null}
 
-              <div className="min-h-0 overflow-y-auto rounded-[22px] border-2 border-[#d0a263] bg-[#fff9e6] p-4">
-                <div className="grid gap-2">
-                  {candidates.map((candidate) => {
-                    const definition = getFoodDefinition(candidate.resultFoodId);
-                    const selected = isSameCandidate(activeCandidate, candidate);
-                    return (
-                      <button
-                        key={`${candidate.kind}:${candidate.resultFoodId}:${candidate.recipeId ?? "none"}`}
-                        type="button"
-                        className={`rounded-[16px] border-2 px-3 py-2 text-left text-sm ${
-                          selected ? "border-[#31582f] bg-[#dff0c5]" : "border-[#d0a263] bg-[#fff4d4]"
-                        }`}
-                        onClick={() => selectCandidate(candidate)}
-                      >
-                        <span className="flex flex-col gap-1">
-                          <span className="text-base font-black">{definition.name}</span>
-                          <span className="text-xs font-bold text-[#7a4a25]">
-                            {getMiracleCookingKindLabel(candidate.kind)} / 親{selectedParents.length}体 / {getFoodRankLabel(definition.rank)} / {getFoodSystemLabel(definition.system)}
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
+        {step === "select" && cookingMode === "skill" ? (
+          <div className="min-h-0 overflow-hidden p-4">
+            <SkillEquipmentEditor
+              foods={playerSaveData.ownedFoods.map((food) => {
+                const definition = getFoodDefinitionForEquipment(food.foodId);
+                return {
+                  instanceId: food.instanceId,
+                  displayName: getFoodInstanceNameForEquipment(food),
+                  foodName: definition.name,
+                  level: food.level,
+                  isParty: playerSaveData.partyInstanceIds.includes(food.instanceId),
+                };
+              })}
+              selectedFood={
+                playerSaveData.ownedFoods.find((food) => food.instanceId === selectedSkillFoodInstanceId) ??
+                playerSaveData.ownedFoods[0] ??
+                null
+              }
+              selectedFoodName={
+                (() => {
+                  const food =
+                    playerSaveData.ownedFoods.find((candidate) => candidate.instanceId === selectedSkillFoodInstanceId) ??
+                    playerSaveData.ownedFoods[0] ??
+                    null;
+                  return food ? getFoodInstanceNameForEquipment(food) : "";
+                })()
+              }
+              isProcessing={isProcessing || isExecuting}
+              onSelectFood={setSelectedSkillFoodInstanceId}
+              onEquipSkill={equipSkill}
+              onUnequipSkill={unequip}
+            />
           </div>
         ) : null}
 
@@ -425,7 +610,20 @@ export const MiracleCookingContainer = ({
                 ミラクル調理、大成功！
               </p>
             </div>
-            <MiracleCookingResultPanel result={resultViewModel} />
+            <MiracleCookingResultPanel
+              key={resultViewModel.childFoodInstanceId}
+              result={resultViewModel}
+              onContinueCooking={continueCookingFromResult}
+              onExitKiln={close}
+              onOpenPartyFormation={
+                onOpenPartyFormation
+                  ? () => {
+                      resetTransientCookingState();
+                      onOpenPartyFormation();
+                    }
+                  : undefined
+              }
+            />
           </div>
         ) : null}
 
@@ -437,18 +635,20 @@ export const MiracleCookingContainer = ({
                 <button
                   type="button"
                   className="min-h-11 rounded-full border-[3px] border-[#623716] bg-[#fff8dc] px-5 text-sm font-black shadow-[0_4px_0_#623716]"
-                  onClick={close}
+                  onClick={goBack}
                 >
                   戻る
                 </button>
-                <button
-                  type="button"
-                  disabled={!activePreview}
-                  className="min-h-11 rounded-full border-[3px] border-[#31582f] bg-[#4f8d55] px-5 text-sm font-black text-[#fff4d4] shadow-[0_4px_0_#31582f] disabled:opacity-60"
-                  onClick={() => setStep("confirm")}
-                >
-                  調理する
-                </button>
+                {cookingMode === "miracle" ? (
+                  <button
+                    type="button"
+                    disabled={!activePreview}
+                    className="min-h-11 rounded-full border-[3px] border-[#31582f] bg-[#4f8d55] px-5 text-sm font-black text-[#fff4d4] shadow-[0_4px_0_#31582f] disabled:opacity-60"
+                    onClick={() => setStep("confirm")}
+                  >
+                    調理する
+                  </button>
+                ) : null}
               </>
             ) : null}
             {step === "confirm" ? (
@@ -457,7 +657,7 @@ export const MiracleCookingContainer = ({
                   type="button"
                   disabled={isExecuting || isProcessing}
                   className="min-h-11 rounded-full border-[3px] border-[#623716] bg-[#fff8dc] px-5 text-sm font-black shadow-[0_4px_0_#623716] disabled:opacity-60"
-                  onClick={() => setStep("select")}
+                  onClick={goBack}
                 >
                   戻る
                 </button>
@@ -471,15 +671,7 @@ export const MiracleCookingContainer = ({
                 </button>
               </>
             ) : null}
-            {step === "result" ? (
-              <button
-                type="button"
-                className="min-h-11 rounded-full border-[3px] border-[#31582f] bg-[#4f8d55] px-5 text-sm font-black text-[#fff4d4] shadow-[0_4px_0_#31582f]"
-                onClick={close}
-              >
-                フードタウンへ戻る
-              </button>
-            ) : null}
+            {step === "result" ? null : null}
           </div>
         </footer>
       </section>

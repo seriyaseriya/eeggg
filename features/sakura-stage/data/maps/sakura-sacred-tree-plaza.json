@@ -1,0 +1,173 @@
+{
+  "mapId": "sakura-sacred-tree-plaza",
+  "background": {
+    "src": "/images/maps/sakura-town/sakura-sacred-tree-plaza/background.png",
+    "width": 1672,
+    "height": 941
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/sakura-town/sakura-sacred-tree-plaza/walkmask.png",
+    "width": 1672,
+    "height": 941
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 856.5313068491903,
+    "y": 820.080654788976,
+    "facing": "right"
+  },
+  "playerScale": 0.75,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 941,
+    "farScale": 0.65,
+    "nearScale": 1
+  },
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "sakura-sacred-tree-plaza-player-spawn",
+      "position": {
+        "x": 856.5313068491903,
+        "y": 820.080654788976
+      },
+      "facing": "right"
+    },
+    {
+      "id": "spawn-01",
+      "position": {
+        "x": 540.8181110150991,
+        "y": 498.082317627797
+      },
+      "facing": "right"
+    },
+    {
+      "id": "spawn-02",
+      "position": {
+        "x": 369.51183884391486,
+        "y": 550.4652281926506
+      },
+      "facing": "right"
+    },
+    {
+      "id": "spawn-03",
+      "position": {
+        "x": 1306.7410291977442,
+        "y": 523.5659336911042
+      },
+      "facing": "right"
+    },
+    {
+      "id": "spawn-04",
+      "position": {
+        "x": 1306.7410291977442,
+        "y": 523.5659336911042
+      },
+      "facing": "right"
+    },
+    {
+      "id": "spawn-05",
+      "position": {
+        "x": 1305.3252967527742,
+        "y": 524.9816391327088
+      },
+      "facing": "right"
+    },
+    {
+      "id": "spawn-06",
+      "position": {
+        "x": 1306.7410291977442,
+        "y": 522.1501472394034
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "sacred-tree-plaza-guide",
+      "foodId": "food_vinegared_rice",
+      "position": {
+        "x": 649.8312374931782,
+        "y": 654.0058526241584
+      },
+      "displayName": "案内役",
+      "dialogueId": "sakura-residential-vinegared-rice",
+      "interactionRadius": 96,
+      "postStoryDialogueId": "sakura-town-after-revival-guide",
+      "postStoryRequiredFlagId": "sakuraTown.event.sacredTreeRevived"
+    },
+    {
+      "id": "npc-01",
+      "foodId": "food_fish",
+      "position": {
+        "x": 1095.79365449336,
+        "y": 725.2251227942514
+      }
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "exit-01",
+      "bounds": {
+        "x": 593.7456768092554,
+        "y": 868.464486310715,
+        "width": 567.1726422738807,
+        "height": 72.53551368928504
+      },
+      "destinationMapId": "sakura-residential-area",
+      "destinationSpawnId": "from-sakura-sacred-tree-plaza"
+    },
+    {
+      "id": "exit-02",
+      "bounds": {
+        "x": 409.8509328952156,
+        "y": 349.09606376205215,
+        "width": 262.63229375113696,
+        "height": 108.5403970347462
+      },
+      "destinationMapId": "sakura-castle-town",
+      "destinationSpawnId": "from-sakura-sacred-tree-plaza"
+    },
+    {
+      "id": "exit-03",
+      "bounds": {
+        "x": 1177.1896375295617,
+        "y": 391.56873919865376,
+        "width": 254.13779106785523,
+        "height": 107.1247185965072
+      },
+      "destinationMapId": "sakura-shopping-street",
+      "destinationSpawnId": "sakura-shopping-street-player-spawn"
+    },
+    {
+      "id": "to-shopping-street",
+      "bounds": {
+        "x": 174.13779106785518,
+        "y": 330.9409251637257,
+        "width": 220,
+        "height": 172
+      },
+      "destinationMapId": "sakura-shrine",
+      "destinationSpawnId": "sakura-shrine-player-spawn"
+    }
+  ],
+  "eventPoints": [
+    {
+      "id": "sacred-tree",
+      "eventId": "sacred-tree",
+      "activation": "interact",
+      "bounds": {
+        "x": 762.373658359105,
+        "y": 470.8509442650536,
+        "width": 258.3849884027651,
+        "height": 139.6870508913953
+      }
+    }
+  ],
+  "safeAreas": []
+}

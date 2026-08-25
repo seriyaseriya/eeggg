@@ -1,4 +1,6 @@
 import type { BattleCombatantState, BattleState } from "@/features/battle/types";
+import { updateCombatantStatusesForTurnEnd } from "@/features/battle/logic/battleStatuses";
+import { decrementMoveCooldowns } from "@/features/battle/logic/moveRuntime";
 
 export type EndBattleTurnInput = {
   state: BattleState;
@@ -130,10 +132,13 @@ const updateCombatantForTurnEnd = (combatant: BattleCombatantState): BattleComba
     nextEvasionUp !== combatant.evasionUp;
 
   if (!combatant.rest.isResting) {
-    if (!shouldClearGuard && !timedEffectsChanged) return combatant;
+    const statusResult = updateCombatantStatusesForTurnEnd(combatant);
+    const nextRuntimeCombatant = decrementMoveCooldowns(statusResult.combatant);
+    const statusesChanged = statusResult.combatant !== combatant || nextRuntimeCombatant !== statusResult.combatant;
+    if (!shouldClearGuard && !timedEffectsChanged && !statusesChanged) return combatant;
 
     return {
-      ...combatant,
+      ...nextRuntimeCombatant,
       guard: shouldClearGuard
         ? {
             ...combatant.guard,
@@ -145,16 +150,18 @@ const updateCombatantForTurnEnd = (combatant: BattleCombatantState): BattleComba
             attack: nextAttackStage,
             defense: nextDefenseStage,
           }
-        : combatant.statStages,
+        : nextRuntimeCombatant.statStages,
       evasionUp: nextEvasionUp,
     };
   }
 
+  const statusResult = updateCombatantStatusesForTurnEnd(combatant);
+  const nextRuntimeCombatant = decrementMoveCooldowns(statusResult.combatant);
   const nextRemainingTurns = combatant.rest.remainingTurns - 1;
   const recoversFromRest = nextRemainingTurns === 0;
 
   return {
-    ...combatant,
+    ...nextRuntimeCombatant,
     currentHp: recoversFromRest ? Math.floor(combatant.maxHp / 2) : combatant.currentHp,
     guard: shouldClearGuard
       ? {

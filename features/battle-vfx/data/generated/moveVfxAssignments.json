@@ -1,0 +1,3473 @@
+{
+  "notice": "AUTO-GENERATED - DO NOT EDIT. Run npm run generate:move-vfx.",
+  "source": {
+    "commonMoves": "features/battle/data/generated/commonMoves.json",
+    "uniqueMoves": "features/battle/data/generated/uniqueMoves.json",
+    "battleVfxRegistry": "features/battle-vfx/data/generated/battleVfxRegistry.json"
+  },
+  "totalMoveCount": 366,
+  "assignedCount": 366,
+  "unassignedCount": 0,
+  "multipleBindingsCount": 164,
+  "common": {
+    "total": 231,
+    "assigned": 231,
+    "unassigned": 0,
+    "multipleBindings": 63
+  },
+  "unique": {
+    "total": 135,
+    "assigned": 135,
+    "unassigned": 0,
+    "multipleBindings": 101
+  },
+  "assignments": {
+    "move_common_meat_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_03": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_04": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_05": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_06": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_meat_07": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_08": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_09": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_10": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_11": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_12": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_13": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_meat_14": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_meat_15": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_meat_16": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_meat_17": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_meat_18": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_meat_19": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_anima_1",
+        "trigger": "moveUsed",
+        "anchor": "user"
+      }
+    ],
+    "move_common_meat_20": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_03": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_04": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_05": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_06": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_07": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_08": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_09": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_10": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_11": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_12": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_13": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_14": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_15": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_seafood_16": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_seafood_17": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_seafood_18": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_seafood_19": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_seafood_20": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_seafood_21": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_seafood_22": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_seafood_23": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_seafood_24": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_bread_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_03": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_04": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_05": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_06": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_07": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_08": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_09": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_10": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_11": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_12": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_13": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_bread_14": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_bread_15": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_bread_16": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_bread_17": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_bread_18": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_bread_19": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_bread_20": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_bread_21": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_bread_22": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_bread_23": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_anima_1",
+        "trigger": "moveUsed",
+        "anchor": "user"
+      }
+    ],
+    "move_common_bread_24": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_bread_25": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_bread_26": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_bread_27": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_bread_28": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_bread_29": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_bread_30": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_rice_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_03": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_04": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_05": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_06": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_07": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_08": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_09": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_10": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_11": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_12": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_rice_13": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_rice_14": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_rice_15": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_rice_16": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_rice_17": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_rice_18": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_rice_19": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_rice_20": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_rice_21": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_rice_22": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_rice_23": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_rice_24": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_03": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_04": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_05": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_06": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_07": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_08": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_09": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_10": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_11": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_12": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_13": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_14": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_15": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_16": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_noodle_17": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_noodle_18": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_noodle_19": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_noodle_20": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_noodle_21": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_noodle_22": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_noodle_23": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_noodle_24": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_noodle_25": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_vegetable_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_03": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_04": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_05": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_06": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_07": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_08": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_09": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_10": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_11": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_vegetable_12": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_13": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_14": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_vegetable_15": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_vegetable_16": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_vegetable_17": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_vegetable_18": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_vegetable_19": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_vegetable_20": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_vegetable_21": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_vegetable_22": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_vegetable_23": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_vegetable_24": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_anima_1",
+        "trigger": "moveUsed",
+        "anchor": "user"
+      }
+    ],
+    "move_common_vegetable_25": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_vegetable_26": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_vegetable_27": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_vegetable_28": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_vegetable_29": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_dairy_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_03": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_04": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_05": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_06": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_dairy_07": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_08": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_dairy_09": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_10": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_11": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_12": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_13": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_14": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_15": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_dairy_16": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_dairy_17": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_dairy_18": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_dairy_19": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_dairy_20": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_dairy_21": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_dairy_22": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_dairy_23": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_dairy_24": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_dairy_25": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_dairy_26": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_dairy_27": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_egg_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_03": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_04": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_05": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_06": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_07": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_08": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_09": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_10": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_11": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_12": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_13": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_14": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_15": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_egg_16": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_egg_17": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_egg_18": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_egg_19": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_egg_20": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_egg_21": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_egg_22": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_egg_23": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_egg_24": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_egg_25": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_egg_26": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_egg_27": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_egg_28": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_02": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_03": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_04": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_05": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_06": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_07": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_08": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_09": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_sweet_10": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_sweet_11": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_sweet_12": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_common_sweet_13": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_sweet_14": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_15": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_16": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_17": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_sweet_18": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_sweet_19": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_common_sweet_20": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_common_sweet_21": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_sweet_22": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_sweet_23": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_common_sweet_24": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_bread_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_shokupan_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_toast_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_fish_burger_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_choco_donut_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_pizza_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_hamburger_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_pizza_margherita_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_croquembouche_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_electricshield_1",
+        "trigger": "barrier",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_beef_wellington_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_electricshield_1",
+        "trigger": "barrier",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_beef_wellington_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_white_rice_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_vinegared_rice_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_fried_rice_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_chicken_rice_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_beef_bowl_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_conveyor_belt_sushi_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_egg_sushi_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_curry_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_cheese_curry_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_katsu_curry_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_beef_stew_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_japanese_wagyu_sushi_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_salmon_roe_sushi_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_premium_sushi_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_premium_sushi_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_udon_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_ramen_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_pasta_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_cream_pasta_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_carbonara_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_tonkotsu_ramen_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_peperoncino_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_taro_style_ramen_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_crab_cream_pasta_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_porcini_pasta_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_shark_fin_starchy_noodles_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_shark_fin_starchy_noodles_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_chicken_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_pork_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_beef_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_fried_chicken_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_tonkatsu_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_mixed_hamburg_steak_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_herb_chicken_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_bang_bang_chicken_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_steak_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_demi_glace_hamburg_steak_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_chateaubriand_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_peking_duck_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_beef_stroganoff_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_beef_stroganoff_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_fish_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_shellfish_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_shrimp_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_shrimp_ajillo_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_clam_chowder_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_crab_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_seafood_soup_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_white_fish_quiche_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_gambas_al_ajillo_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_simmered_flounder_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_shark_fin_soup_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_grilled_lobster_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_salmon_en_croute_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_electricshield_1",
+        "trigger": "barrier",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_bisque_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_aqua_pazza_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_aqua_pazza_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_vegetables_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_tomato_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_garlic_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_mushroom_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_olive_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_herb_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_chikuzenni_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_fish_and_chips_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_special_spice_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_meat_vegetable_stir_fry_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_pot_au_feu_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_matsutake_soup_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_mushroom_persillade_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_ratatouille_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_herb_grill_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_truffle_slice_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_vegetable_quiche_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_vegetable_terrine_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_vegetable_terrine_02": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_milk_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_butter_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_cheese_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_fresh_cream_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_butter_sauce_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_cheese_fondue_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_butter_grilled_scallop_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_cheese_dakgalbi_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_hollandaise_sauce_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_choco_cheesecake_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_asparagus_hollandaise_sauce_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_fettuccine_alfredo_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_creme_brulee_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_creme_brulee_02": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_egg_01": [
+      {
+        "visualEffectId": "vfx_juice_box_fire",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_fried_egg_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_boiled_egg_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_egg_sandwich_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_tkg_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_poached_egg_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_ham_egg_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_omurice_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_tsukimi_burger_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bloodimpact_1",
+        "trigger": "debuff",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_croque_madame_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_matsutake_chawanmushi_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_beef_stew_omurice_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_eggs_benedict_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_egg_royale_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_electricshield_1",
+        "trigger": "barrier",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_egg_royale_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_jelly_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_electricshield_1",
+        "trigger": "barrier",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_chocolate_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_fruit_platter_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_pudding_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_cake_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_pie_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_bighit_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_fruit_jelly_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_pudding_a_la_mode_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_chocolate_cake_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_sachertorte_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_panna_cotta_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "revive",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_birds_nest_sugar_soup_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_birds_nest_sugar_soup_02": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "revive",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_golden_egg_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_electricshield_1",
+        "trigger": "barrier",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_golden_egg_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "user"
+      }
+    ],
+    "move_exclusive_food_king_of_food_01": [
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_charged_1",
+        "trigger": "buff",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_king_of_food_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      }
+    ],
+    "move_exclusive_food_human_01": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "target"
+      }
+    ],
+    "move_exclusive_food_human_02": [
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_explosion_1",
+        "trigger": "hit",
+        "anchor": "screen"
+      },
+      {
+        "visualEffectId": "vfx_juice_box_heart",
+        "trigger": "heal",
+        "anchor": "user"
+      },
+      {
+        "visualEffectId": "vfx_codemanu_vfx_effect_electricshield_1",
+        "trigger": "barrier",
+        "anchor": "user"
+      }
+    ]
+  }
+}

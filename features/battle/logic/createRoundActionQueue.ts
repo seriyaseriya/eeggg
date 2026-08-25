@@ -4,6 +4,7 @@ import type {
   BattleActionSelection,
   BattleSide,
   BattleState,
+  MoveDefinition,
 } from "@/features/battle/types";
 import type { FoodInstanceId } from "@/features/game/types/ids";
 
@@ -16,12 +17,14 @@ export type MergeBattleActionQueuesInput = {
   firstSide: BattleSide;
   playerQueue: readonly BattleActionQueueEntry[];
   enemyQueue: readonly BattleActionQueueEntry[];
+  moveDefinitions?: readonly MoveDefinition[];
 };
 
 export type CreateRoundActionQueueInput = {
   state: BattleState;
   playerQueue: readonly BattleActionQueueEntry[];
   enemyActions: readonly BattleActionSelection[];
+  moveDefinitions?: readonly MoveDefinition[];
 };
 
 const isActionableEnemy = (combatant: BattleState["enemyCombatants"][number]) =>
@@ -78,6 +81,28 @@ const assertFirstSide = (firstSide: BattleSide) => {
     throw new RangeError(`Unsupported firstSide: ${String(firstSide)}.`);
   }
 };
+
+const getActionPriority = (
+  action: BattleActionSelection,
+  moveDefinitions?: readonly MoveDefinition[],
+) => {
+  if (action.command !== "move") return 0;
+  const move = moveDefinitions?.find((definition) => definition.id === action.moveId);
+  return move?.priority ?? 0;
+};
+
+const sortQueueByPriority = (
+  queue: readonly BattleActionQueueEntry[],
+  moveDefinitions?: readonly MoveDefinition[],
+): BattleActionQueue =>
+  queue
+    .map((entry, index) => ({
+      entry,
+      index,
+      priority: getActionPriority(entry.action, moveDefinitions),
+    }))
+    .sort((left, right) => right.priority - left.priority || left.index - right.index)
+    .map(({ entry }) => copyQueueEntry(entry));
 
 const createEnemyCombatantsById = (state: BattleState) =>
   new Map<FoodInstanceId, BattleState["enemyCombatants"][number]>(
@@ -139,25 +164,30 @@ export const mergeBattleActionQueues = ({
   firstSide,
   playerQueue,
   enemyQueue,
+  moveDefinitions,
 }: MergeBattleActionQueuesInput): BattleActionQueue => {
   assertFirstSide(firstSide);
 
   const copiedPlayerQueue = playerQueue.map(copyQueueEntry);
   const copiedEnemyQueue = enemyQueue.map(copyQueueEntry);
 
-  return firstSide === "player"
+  const merged = firstSide === "player"
     ? [...copiedPlayerQueue, ...copiedEnemyQueue]
     : [...copiedEnemyQueue, ...copiedPlayerQueue];
+
+  return sortQueueByPriority(merged, moveDefinitions);
 };
 
 export const createRoundActionQueue = ({
   state,
   playerQueue,
   enemyActions,
+  moveDefinitions,
 }: CreateRoundActionQueueInput): BattleActionQueue =>
   mergeBattleActionQueues({
     firstSide: state.firstSide,
     playerQueue,
+    moveDefinitions,
     enemyQueue: createEnemyBattleActionQueue({
       state,
       enemyActions,

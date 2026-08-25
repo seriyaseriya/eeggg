@@ -2,6 +2,36 @@ import type { StageDialogueDefinition } from "@/features/stage/logic/stageDefini
 
 export const SAKURA_STAGE_DIALOGUES = [
   {
+    id: "sakura-town-prince-ra-first-meeting",
+    speakerName: "ラー王子",
+    lines: [
+      "なんだおまえら。城に用があるのか？",
+      "ムダムダ！このラー王子様ですら入れてもらえなかったんだからな！",
+      "……なんだその顔。",
+      "おまえ、ボクより強いつもりか？",
+      "ちょうどムシャクシャしてたところだ！",
+      "勝負しろ！",
+    ],
+  },
+  {
+    id: "sakura-town-prince-ra-first-battle-victory",
+    speakerName: "ラー王子",
+    lines: [
+      "ぐぬぬ……！",
+      "きょ、今日はちょっと調子が悪かっただけだからな！",
+      "覚えてろよーっ！",
+    ],
+  },
+  {
+    id: "sakura-town-prince-ra-first-battle-defeat",
+    speakerName: "ラー王子",
+    lines: [
+      "へへーん！ やっぱりボクの方が強いじゃないか！",
+      "もっと修行してからボクに挑むんだな！",
+      "じゃあな！",
+    ],
+  },
+  {
     id: "sakura-entrance-inn",
     speakerName: "宿屋",
     lines: ["宿屋です。", "（準備中）"],
@@ -553,5 +583,208 @@ export const SAKURA_STAGE_DIALOGUES = [
     id: "sakura-castle-opened-chest",
     speakerName: "宝箱",
     lines: ["宝箱は空っぽです。"],
+  },
+  {
+    id: "sakura-town-arrival-guide",
+    speakerName: "案内役",
+    lines: [
+      "サクラの町へようこそ。",
+      "この町は、御神木を中心に料理たちが暮らしている町だよ。",
+      "まずは住宅街にいる町長さんへ会ってみて。",
+      "今、この町では少し気になることが起きているんだ。",
+    ],
+  },
+  {
+    id: "sakura-town-mayor-request",
+    speakerName: "サクラ町長",
+    lines: [
+      "よく来てくれたね、タマゴゥ。",
+      "サクラの町の御神木が、近ごろ元気を失っている。",
+      "町のみんなも心配していてね。",
+      "まずは御神木の広場へ行き、その様子を調べてくれないか。",
+    ],
+  },
+  {
+    id: "sakura-town-sacred-tree-investigation",
+    speakerName: "御神木",
+    lines: [
+      "大きな桜の木だ。",
+      "枝先の花びらが、少しだけ色を失っている。",
+      "根元から、かすかに神社の方へ続く気配を感じる。",
+      "御神木の先祖が祀られている神社へ行ってみよう。",
+    ],
+  },
+  {
+    id: "sakura-town-conveyor-sushi-shop",
+    speakerName: "回転寿司",
+    lines: [
+      "いらっしゃい。",
+      "今はまだ準備中だけど、町の様子をよく見ていくといいよ。",
+      "サクラの町には、いろんな寿司の物語があるんだ。",
+    ],
+  },
+  {
+    id: "sakura-town-conveyor-sushi-battle-before",
+    speakerName: "回転寿司",
+    lines: [
+      "おみくじの声を聞いたんだね。",
+      "高級のマグロ寿司を託す前に、キミの腕を見せてくれ。",
+    ],
+  },
+  {
+    id: "sakura-town-conveyor-sushi-battle-victory",
+    speakerName: "回転寿司",
+    lines: [
+      "見事だよ。",
+      "高級のマグロ寿司は、キミたちに任せよう。",
+    ],
+  },
+  {
+    id: "sakura-town-egg-sushi-normal",
+    speakerName: "たまご寿司",
+    lines: [
+      "商店街は今日も静かだね。",
+      "御神木が元気になれば、もっと明るくなるはずだよ。",
+    ],
+  },
+  {
+    id: "sakura-town-egg-sushi-battle-before",
+    speakerName: "たまご寿司",
+    lines: [
+      "最高のスシを集めているんだね。",
+      "高級たまご寿司を託せるか、ひと勝負しよう。",
+    ],
+  },
+  {
+    id: "sakura-town-egg-sushi-battle-victory",
+    speakerName: "たまご寿司",
+    lines: [
+      "うん、これなら安心だね。",
+      "高級たまご寿司の想い、受け取って。",
+    ],
+  },
+  {
+    id: "sakura-town-salmon-roe-sushi-normal",
+    speakerName: "いくら寿司",
+    lines: [
+      "竹林の風は、御神木の声を運ぶんだ。",
+      "耳を澄ませて歩くといいよ。",
+    ],
+  },
+  {
+    id: "sakura-town-salmon-roe-sushi-battle-before",
+    speakerName: "いくら寿司",
+    lines: [
+      "ここまで来たなら、迷いは少ないみたいだね。",
+      "高級いくら寿司を託す前に、その力を確かめるよ。",
+    ],
+  },
+  {
+    id: "sakura-town-salmon-roe-sushi-battle-victory",
+    speakerName: "いくら寿司",
+    lines: [
+      "いい勝負だった。",
+      "高級いくら寿司は、キミと一緒に御神木へ向かうよ。",
+    ],
+  },
+  {
+    id: "sakura-town-shrine-visit",
+    speakerName: "神社の管理役",
+    lines: [
+      "御神木のことで来たのですね。",
+      "この神社には、御神木の先祖にあたる桜が祀られています。",
+      "迷ったときは、おみくじに耳をすませるとよいでしょう。",
+    ],
+  },
+  {
+    id: "sakura-town-omikuji-confirm",
+    speakerName: "おみくじ台",
+    lines: ["おみくじを引きますか？"],
+  },
+  {
+    id: "sakura-town-omikuji-result",
+    speakerName: "おみくじ",
+    lines: [
+      "吉！",
+      "御神木に最高のスシを3種供えたら大吉！",
+      "最高のスシを3種類集めよう。",
+    ],
+  },
+  {
+    id: "sakura-castle-front-gate-blocked",
+    speakerName: "門番",
+    lines: [
+      "城主様は御神木の件でお忙しい。",
+      "御神木が元気になるまで通すわけにはいかぬ。",
+    ],
+  },
+  {
+    id: "sakura-town-sacred-tree-offering",
+    speakerName: "御神木",
+    lines: [
+      "高級マグロ寿司、高級たまご寿司、高級いくら寿司を御神木へ供えた。",
+      "御神木が強く光り、花びらが町中へ舞い広がっていく。",
+      "タマゴゥたちは、胸の奥までぽかぽかと元気になった！",
+    ],
+  },
+  {
+    id: "sakura-town-sacred-tree-revived-note",
+    speakerName: "御神木",
+    lines: [
+      "御神木は満開の花を揺らしている。",
+      "近づくだけで、ふわりと力が湧いてくる。",
+    ],
+  },
+  {
+    id: "sakura-town-after-revival-guide",
+    speakerName: "酢飯",
+    lines: [
+      "桜の花びらがこんなに増えるなんて……。",
+      "本当にありがとう。町のみんな、すごく元気になっているよ。",
+    ],
+  },
+  {
+    id: "sakura-town-mayor-castle-call",
+    speakerName: "サクラ町長",
+    lines: [
+      "御神木を元気にしてくれて、本当にありがとう。",
+      "君たちなら、城主・特上寿司さまにも胸を張って会えるはずだ。",
+      "サクラ城の門を開けておこう。特上寿司さまに会ってきなさい。",
+    ],
+  },
+  {
+    id: "sakura-town-mayor-after-castle-call",
+    speakerName: "サクラ町長",
+    lines: [
+      "サクラ城の門は開いているよ。",
+      "城主・特上寿司さまに、君たちの力を見せておいで。",
+    ],
+  },
+  {
+    id: "sakura-castle-boss-door-ready",
+    speakerName: "特上寿司",
+    lines: [
+      "君たちの腕前を、もう一度見せてほしい。",
+      "これは敵意ではない。サクラの町から旅立つための最後の試練だ。",
+    ],
+  },
+  {
+    id: "sakura-town-premium-sushi-audience",
+    speakerName: "特上寿司",
+    lines: [
+      "御神木を救ってくれたこと、心から感謝する。",
+      "まずは旅支度に使うといい。500FEを受け取ってほしい。",
+      "そして、君たちの腕前も見ておきたい。最後に私と手合わせしてくれないか。",
+    ],
+  },
+  {
+    id: "sakura-castle-boss-door-victory-formal",
+    speakerName: "特上寿司",
+    lines: [
+      "見事だ。君たちなら、次の地方でも必ず道を開ける。",
+      "先ほど渡した500FEとは別に、こちらも受け取ってほしい。",
+      "モッツァレラタウンへの紹介状と、鶏肉のレシピだ。",
+      "港へ行けば、次の地方へ向かう準備ができるだろう。",
+    ],
   },
 ] as const satisfies readonly StageDialogueDefinition[];

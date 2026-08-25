@@ -79,10 +79,16 @@ export type BattleContainerProps = {
   initialBattleState: BattleState;
   initialPlayerSaveData: PlayerSaveData;
   rewardDefinition: BattleRewardDefinition;
-  foodDefinitions: readonly Pick<FoodDefinition, "id" | "name" | "levelRewards" | "experienceTableId">[];
+  foodDefinitions: readonly Pick<FoodDefinition, "experienceTableId" | "id" | "levelRewards" | "name" | "spritePath">[];
   experienceTables: readonly ExperienceTableDefinition[];
   evolutionRules: readonly EvolutionRule[];
   moveDefinitions?: readonly MoveDefinition[];
+  resolveVictoryRecipeRewards?: (input: {
+    saveData: PlayerSaveData;
+  }) => {
+    recipeRewards?: BattleRewardViewModel["recipeRewards"];
+    saveData: PlayerSaveData;
+  };
   storage?: StorageAdapter;
   onBattleComplete: (result: BattleCompletionResult) => void;
 };
@@ -106,6 +112,8 @@ const createRandomRolls = (count: number) => {
 const createBattleRoundRandom = () => ({
   hitRolls: createRandomRolls(BATTLE_RANDOM_ROLL_COUNT),
   damageRolls: createRandomRolls(BATTLE_RANDOM_ROLL_COUNT),
+  effectChanceRolls: createRandomRolls(BATTLE_RANDOM_ROLL_COUNT),
+  randomRolls: createRandomRolls(BATTLE_RANDOM_ROLL_COUNT),
   moveRolls: createRandomRolls(BATTLE_RANDOM_ROLL_COUNT),
   targetRolls: createRandomRolls(BATTLE_RANDOM_ROLL_COUNT),
 });
@@ -118,6 +126,7 @@ export const BattleContainer = ({
   initialPlayerSaveData,
   moveDefinitions = sampleMoveDefinitions,
   onBattleComplete,
+  resolveVictoryRecipeRewards,
   rewardDefinition,
   storage = localStorageAdapter,
 }: BattleContainerProps) => {
@@ -206,6 +215,7 @@ export const BattleContainer = ({
       state: resolvingState,
       playerQueue: createBattleActionQueue(resolvingState),
       enemyActions,
+      moveDefinitions,
     });
 
     setActionQueue(queue);
@@ -225,6 +235,9 @@ export const BattleContainer = ({
         moveDefinitions,
         hitRoll: createRandomRolls(1)[0],
         damageRoll: createRandomRolls(1)[0],
+        damageRolls: createRandomRolls(BATTLE_RANDOM_ROLL_COUNT),
+        effectChanceRolls: createRandomRolls(BATTLE_RANDOM_ROLL_COUNT),
+        randomRolls: createRandomRolls(BATTLE_RANDOM_ROLL_COUNT),
       });
       setActionQueue(resolved.remainingQueue);
       setBattleState(resolved.state);
@@ -263,10 +276,15 @@ export const BattleContainer = ({
       rewardDefinition,
     });
     if (!rewardSummary) return;
+    const recipeRewardResolution = resolveVictoryRecipeRewards?.({ saveData: playerSaveData }) ?? {
+      saveData: playerSaveData,
+      recipeRewards: undefined,
+    };
+    setPlayerSaveData(recipeRewardResolution.saveData);
 
     const rewardResult = createBattleRewardResultFromSummary({
-      saveData: playerSaveData,
-      partyInstanceIds: playerSaveData.partyInstanceIds,
+      saveData: recipeRewardResolution.saveData,
+      partyInstanceIds: recipeRewardResolution.saveData.partyInstanceIds,
       rewardSummary,
       foodDefinitions,
       experienceTables,
@@ -276,6 +294,7 @@ export const BattleContainer = ({
       foodInstances: playerSaveData.ownedFoods,
       rewardResult,
       foodDefinitions,
+      experienceTables,
       moveDefinitions,
       partyInstanceIds: playerSaveData.partyInstanceIds,
     });
@@ -285,6 +304,7 @@ export const BattleContainer = ({
     setBattleRewardViewModel({
       ...createBattleRewardViewModel(rewardSummary),
       growthResults,
+      recipeRewards: recipeRewardResolution.recipeRewards,
     });
     setPostBattleView("result");
   };

@@ -1,4 +1,5 @@
 import type { BattleCombatantState, BattleState, MoveDefinition } from "@/features/battle/types";
+import { getMoveUnavailableReason } from "@/features/battle/logic/moveRuntime";
 import type { FoodInstanceId, MoveId } from "@/features/game/types/ids";
 
 export type ApplyMoveSpCostInput = {
@@ -93,8 +94,15 @@ export const applyMoveSpCost = ({
     throw new RangeError(`Actor does not know move: ${String(moveId)}.`);
   }
 
-  if (actor.currentSp < moveDefinition.spCost) {
+  const unavailableReason = getMoveUnavailableReason(actor, moveDefinition);
+  if (unavailableReason === "sp") {
     throw new RangeError(`Not enough SP for move: ${String(moveId)}.`);
+  }
+  if (unavailableReason === "oncePerBattle") {
+    throw new RangeError(`Move is already used this battle: ${String(moveId)}.`);
+  }
+  if (unavailableReason === "cooldown") {
+    throw new RangeError(`Move is cooling down: ${String(moveId)}.`);
   }
 
   if (moveDefinition.spCost === 0) {

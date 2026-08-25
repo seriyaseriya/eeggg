@@ -1,11 +1,28 @@
 import type { FoodAttribute, FoodId, FoodStats, FoodSystem } from "@/features/food/types";
-import type { BossId, FoodInstanceId, MoveId } from "@/features/game/types/ids";
+import type { BattleVfxAnchor } from "@/features/battle-vfx/types";
+import type { BossId, FoodInstanceId, ModifierId, MoveId, SkillId } from "@/features/game/types/ids";
 
 export type BattleId = string;
 export type { MoveId } from "@/features/game/types/ids";
 
 export type BattleCommand = "attack" | "guard" | "move" | "surrender";
 export type BattleType = "normal" | "boss";
+export type BattleEngine = "legacy" | "realtime";
+export type BattleContractKind =
+  | "normal-encounter"
+  | "dungeon-first-victory-recipe"
+  | "stage-enemy-symbol"
+  | "stage-sparring"
+  | "stage-boss-gate";
+export type BattleContract = {
+  kind: BattleContractKind;
+  normalReward: "victory-only";
+  specialReward: "none" | "first-victory-recipe" | "stage-completion" | "story-victory";
+  victoryProgression: "none" | "mark-enemy-defeated" | "mark-sparring-victory" | "mark-boss-gate-defeated";
+  defeatProgression: "none" | "story-result";
+  surrenderProgression: "none" | "story-result";
+  returnPolicy: "dungeon" | "stage";
+};
 export type BattlePhase =
   | "intro"
   | "command-selection"
@@ -23,66 +40,335 @@ export type BattleTimedStatStage = {
 };
 
 export type MoveTarget =
+  | "selectedEnemy"
   | "singleEnemy"
   | "allEnemies"
+  | "selectedAlly"
   | "singleAlly"
   | "allAllies"
   | "self";
 
 export type MoveRole = "attack" | "heal" | "buff" | "debuff" | "support";
+export type MoveVisualEffectTrigger = "moveUsed" | "hit" | "heal" | "buff" | "debuff" | "barrier" | "revive";
+
+export type MoveVisualEffectBinding = {
+  visualEffectId: string;
+  trigger: MoveVisualEffectTrigger;
+  anchor?: BattleVfxAnchor;
+};
 
 export type MoveAttribute = FoodAttribute | "none";
 export type EffectDurationTurns = 3 | 4 | 5 | 6;
 export type StatStageTarget = "attack" | "defense";
+export type MoveEffectTrigger = "onMove" | "beforeMove" | "beforeDamage" | "afterDamage" | "afterMove";
+export type ReactiveMoveEffectTrigger = "afterEvade";
 
 export type MoveHealEffect = {
   valueType: "flat" | "maxHpRatio" | "attackRatio";
   amount: number;
 };
 
-export type MoveEffect =
+export type BattleStatus =
   | {
+      id: string;
+      type: "barrier";
+      remainingValue: number;
+    }
+  | {
+      id: string;
+      type: "damageReduction";
+      ratio: number;
+      remainingTurns?: number;
+      remainingHits?: number;
+    }
+  | {
+      id: string;
+      type: "regeneration";
+      hpRatio: number;
+      remainingTurns: number;
+    }
+  | {
+      id: string;
+      type: "nextAttackBoost";
+      multiplier: number;
+      remainingTurns?: number;
+      untilUsed?: true;
+    }
+  | {
+      id: string;
+      type: "nextAccuracyBoost";
+      accuracy: number;
+      remainingTurns?: number;
+      untilUsed?: true;
+    }
+  | {
+      id: string;
+      type: "accuracyModifier";
+      accuracyDelta: number;
+      remainingTurns: number;
+    }
+  | {
+      id: string;
+      type: "evasionModifier";
+      evasionChanceDelta: number;
+      remainingTurns: number;
+    }
+  | {
+      id: string;
+      type: "reactiveMoveEffect";
+      trigger: ReactiveMoveEffectTrigger;
+      moveId: MoveId;
+      effects: MoveEffect[];
+      remainingTurns: number;
+    }
+  | {
+      id: string;
+      type: "attributeChange";
+      attribute: FoodAttribute;
+      remainingTurns: number;
+    };
+
+export type MoveUsageScaling = {
+  property: "damageMultiplier";
+  perUse: number;
+  max: number;
+};
+
+export type MoveEffectBase = {
+  target?: MoveTarget;
+  chance?: number;
+  trigger?: MoveEffectTrigger;
+};
+
+export type MoveEffectCondition =
+  | {
+      type: "selfHpAtMost";
+      ratio: number;
+    }
+  | {
+      type: "targetHpAtMost";
+      ratio: number;
+    }
+  | {
+      type: "actedBeforeTarget";
+    }
+  | {
+      type: "targetAttribute";
+      attribute: FoodAttribute;
+    }
+  | {
+      type: "selfRankLowerThanTarget";
+      stat: StatStageTarget;
+    }
+  | {
+      type: "notHitThisTurn";
+    };
+
+export type MoveDamageEffect = MoveEffectBase & {
+  type: "damage";
+  multiplier: number;
+  defenseIgnoreRatio?: number;
+  ignorePositiveDefenseStages?: number;
+  ignoreAllPositiveDefenseStages?: boolean;
+};
+
+export type MoveEffect =
+  | MoveDamageEffect
+  | (MoveEffectBase & {
+      type: "healHp";
+      heal: MoveHealEffect;
+    })
+  | (MoveEffectBase & {
+      type: "healSp";
+      valueType: "flat" | "maxSpRatio";
+      amount: number;
+    })
+  | (MoveEffectBase & {
       type: "statStage";
       stat: StatStageTarget;
+      mode?: "add" | "setToMax";
       stages: -2 | -1 | 1 | 2;
       /** Usually 3 to 6 turns, depending on the move. */
       durationTurns: EffectDurationTurns;
-    }
-  | {
+    })
+  | (MoveEffectBase & {
+      type: "evasionModifier";
+      evasionChance: number;
+      /** Usually 3 to 6 turns, depending on the move. */
+      durationTurns: EffectDurationTurns;
+    })
+  | (MoveEffectBase & {
+      type: "barrier";
+      hpRatio: number;
+      bonusWhenBarrierRatioAtLeast?: number;
+      bonusCurrentBarrierRatio?: number;
+    })
+  | (MoveEffectBase & {
+      type: "damageReduction";
+      ratio: number;
+      durationTurns?: number;
+      hitCount?: number;
+    })
+  | (MoveEffectBase & {
+      type: "drain";
+      ratio: number;
+    })
+  | (MoveEffectBase & {
+      type: "recoil";
+      valueType: "maxHpRatio" | "damageRatio";
+      ratio: number;
+    })
+  | (MoveEffectBase & {
+      type: "cleanse";
+      mode: "one" | "all";
+    })
+  | (MoveEffectBase & {
+      type: "removeBuff";
+      mode: "one" | "all";
+    })
+  | (MoveEffectBase & {
+      type: "regeneration";
+      hpRatio: number;
+      durationTurns: number;
+    })
+  | (MoveEffectBase & {
+      type: "nextAttackBoost";
+      multiplier: number;
+      durationTurns?: number;
+      untilUsed?: true;
+    })
+  | (MoveEffectBase & {
+      type: "nextAccuracyBoost";
+      accuracy: number;
+      durationTurns?: number;
+      untilUsed?: true;
+    })
+  | (MoveEffectBase & {
+      type: "accuracyModifier";
+      accuracyDelta: number;
+      durationTurns: EffectDurationTurns;
+    })
+  | (MoveEffectBase & {
+      type: "revive";
+      hpRatio: number;
+    })
+  | (MoveEffectBase & {
+      type: "copyBuffs";
+      stats: StatStageTarget[];
+    })
+  | (MoveEffectBase & {
+      type: "changeAttribute";
+      attribute?: FoodAttribute;
+      selection?: "runtimeChoice";
+      durationTurns: number;
+    })
+  | (MoveEffectBase & {
+      type: "reactive";
+      reactiveTrigger: ReactiveMoveEffectTrigger;
+      effects: MoveEffect[];
+      durationTurns: number;
+      durationSeconds?: number;
+    })
+  | (MoveEffectBase & {
+      type: "repeatMove";
+      repeatCount: number;
+      consumeSp?: boolean;
+    })
+  | (MoveEffectBase & {
+      type: "multiHit";
+      minHits: number;
+      maxHits?: number;
+      damage: MoveDamageEffect;
+    })
+  | (MoveEffectBase & {
+      type: "conditional";
+      condition: MoveEffectCondition;
+      effects?: MoveEffect[];
+      whenTrue?: MoveEffect[];
+      whenFalse?: MoveEffect[];
+    })
+  | (MoveEffectBase & {
+      type: "randomChoice";
+      choices: MoveEffect[][];
+    })
+  | (MoveEffectBase & {
+      type: "randomPick";
+      pool: MoveEffect[][];
+      count: number;
+      replacement?: boolean;
+    })
+  | (MoveEffectBase & {
       type: "normalAttackEvasion";
       evasionChance: number;
       /** Usually 3 to 6 turns, depending on the move. */
       durationTurns: EffectDurationTurns;
-    }
-  | {
+    })
+  | (MoveEffectBase & {
       type: "hpRecovery";
       heal: MoveHealEffect;
-    }
-  | {
+    })
+  | (MoveEffectBase & {
       type: "spRecovery";
       valueType: "flat" | "maxSpRatio";
       amount: number;
-    };
+    })
+  | (MoveEffectBase & {
+      type: "temperature";
+      delta: number;
+    })
+  | (MoveEffectBase & {
+      type: "seed";
+      count: number;
+    })
+  | (MoveEffectBase & {
+      type: "gauge";
+      gauge: "normalAttack" | "move";
+      amount: number;
+    })
+  | (MoveEffectBase & {
+      type: "statModifier";
+      stat: "attack" | "defense" | "damage" | "normalAttackDamage";
+      ratio: number;
+      durationSeconds?: number;
+    })
+  | (MoveEffectBase & {
+      type: "cooldownModifier";
+      cooldown: "normalAttack" | "move";
+      amountSeconds: number;
+      durationSeconds?: number;
+    });
 
 export type MoveDefinitionBase = {
   id: MoveId;
   name: string;
   system: FoodSystem;
+  rank?: "D" | "C" | "B" | "A" | "S";
   attribute: MoveAttribute;
   target: MoveTarget;
   /** Integer 0 or greater. */
   spCost: number;
   /** 0 to 100. */
   accuracy: number;
+  guaranteedHit?: boolean;
+  /** Higher priority actions resolve earlier. Default is 0. */
+  priority?: number;
+  oncePerBattle?: boolean;
+  cooldownTurns?: number;
+  usageScaling?: MoveUsageScaling;
+  visualEffectId?: string;
+  visualEffects?: MoveVisualEffectBinding[];
   effects: MoveEffect[];
   isExclusive: boolean;
+  uniqueFoodId?: FoodId;
+  uniqueFoodName?: string;
+  uniqueTier?: "normal" | "lv1" | "highLevel";
   description: string;
 };
 
 export type AttackMoveDefinition = MoveDefinitionBase & {
   role: "attack";
-  /** Multiplier applied to the base damage formula. 0 or greater. */
-  damageMultiplier: number;
+  /** Legacy multiplier. New data should use effects: [{ type: "damage", multiplier }]. */
+  damageMultiplier?: number;
 };
 
 export type HealMoveDefinition = MoveDefinitionBase & {
@@ -146,6 +432,13 @@ export type BattleCombatantState = {
     isActive: boolean;
     remainingTurns: number;
   };
+  statuses?: BattleStatus[];
+  moveRuntime?: Partial<Record<MoveId, {
+    useCount: number;
+    cooldownRemainingTurns: number;
+    cooldownStartedThisTurn?: boolean;
+    usedThisBattle: boolean;
+  }>>;
 };
 
 export type BattleActionSelection =
@@ -182,6 +475,13 @@ export type BattleLogType =
   | "damage"
   | "heal"
   | "sp-recovered"
+  | "barrier-started"
+  | "barrier-absorbed"
+  | "hp-drained"
+  | "recoil-damage"
+  | "cleansed"
+  | "regeneration-heal"
+  | "revived"
   | "evasion-up-started"
   | "evasion-up-duration-refreshed"
   | "evasion-up-expired"
@@ -228,6 +528,41 @@ export type BattleLogEntry =
     }
   | {
       type: "sp-recovered";
+      targetId: FoodInstanceId;
+      value: number;
+    }
+  | {
+      type: "barrier-started";
+      targetId: FoodInstanceId;
+      value: number;
+    }
+  | {
+      type: "barrier-absorbed";
+      targetId: FoodInstanceId;
+      value: number;
+    }
+  | {
+      type: "hp-drained";
+      actorId: FoodInstanceId;
+      targetId: FoodInstanceId;
+      value: number;
+    }
+  | {
+      type: "recoil-damage";
+      targetId: FoodInstanceId;
+      value: number;
+    }
+  | {
+      type: "cleansed";
+      targetId: FoodInstanceId;
+    }
+  | {
+      type: "regeneration-heal";
+      targetId: FoodInstanceId;
+      value: number;
+    }
+  | {
+      type: "revived";
       targetId: FoodInstanceId;
       value: number;
     }
@@ -354,11 +689,20 @@ export type BattleRewardSummary = {
 
 export type BattleGrowthResultViewModel = {
   instanceId: FoodInstanceId;
+  foodId: FoodId;
   foodName: string;
+  portraitSrc: string;
+  spritePath: string;
   experienceGained: {
     label: string;
     value: number;
     displayValue: string;
+  };
+  experience: {
+    previous: number;
+    next: number;
+    levelStart: number;
+    levelEnd: number;
   };
   level: {
     previous: number;
@@ -387,6 +731,9 @@ export type BattleRewardViewModel = {
     displayValue: string;
   };
   growthResults: readonly BattleGrowthResultViewModel[];
+  recipeRewards?: readonly {
+    name: string;
+  }[];
 };
 
 export type BattleDefeatPenaltyResult = {
@@ -417,16 +764,30 @@ export type BattleState = {
   result: BattleResultState;
 };
 
+export type EnemyBattleScaling = {
+  maxHpMultiplier?: number;
+  attackMultiplier?: number;
+  defenseMultiplier?: number;
+  maxSpMultiplier?: number;
+};
+
 export type BattleEnemyInput = {
   instanceId: FoodInstanceId;
   foodId: FoodId;
   experience: number;
+  progressionStatBonuses?: FoodStats;
   inheritedStatBonuses: FoodStats;
+  foodSystemStatBonuses?: FoodStats;
+  battleScaling?: EnemyBattleScaling;
+  miracleCookingCount?: number;
+  modifierIds?: ModifierId[];
   knownMoveIds: MoveId[];
+  equippedSkillIds?: readonly SkillId[];
 };
 
 export type BattleCombatantViewModel = {
   instanceId: FoodInstanceId;
+  foodId: FoodId;
   side: BattleSide;
   partyIndex: BattlePartyIndex;
   name: string;
@@ -465,6 +826,11 @@ export type BattleMoveViewModel = {
   spCost: number;
   accuracy: number;
   powerLabel?: string;
+  isUsable: boolean;
+  disabledReason?: "sp" | "oncePerBattle" | "cooldown";
+  cooldownRemainingTurns?: number;
+  visualEffectId?: string;
+  visualEffects?: MoveVisualEffectBinding[];
 };
 
 export type BattleTargetSelectionIntent =

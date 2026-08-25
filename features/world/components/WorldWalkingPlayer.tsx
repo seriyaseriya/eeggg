@@ -7,15 +7,18 @@ import { useEffect, useRef } from "react";
 import { Group, Mesh, Vector3 } from "three";
 import {
   getNearestWorldInteractionTarget,
+  clampWorldPointToMovementBounds,
   normalizeWorldMovement,
   resolveWorldMovement,
   type WorldCollider,
   type WorldInteractionTarget,
+  type WorldMovementBounds,
   type WorldPoint,
 } from "@/features/world/logic/worldMovement";
+import { HERO_PLAYER_SPRITE_SRC } from "@/features/player/logic/heroPlayerSprite";
+import { PLAYER_WALK_ANIMATION } from "@/features/world/logic/playerWalkAnimation";
+import { DEFAULT_PLAYER_SPEED_UNITS_PER_SECOND } from "@/features/world/logic/worldPlayerMovement";
 
-const PLAYER_SPRITE_PATH = "/images/characters/foods/food_egg/idle-front.png";
-const DEFAULT_PLAYER_SPEED_UNITS_PER_SECOND = 4.1;
 const PLAYER_SPRITE_HEIGHT = 1.5;
 
 const movementKeys = new Set(["w", "a", "s", "d", "arrowup", "arrowleft", "arrowdown", "arrowright"]);
@@ -48,6 +51,7 @@ export const WorldWalkingPlayer = ({
   initialPosition,
   interactionTargets,
   isInteractionLocked,
+  movementBounds,
   onInteract,
   onNearestTargetChange,
   outerRadius,
@@ -59,6 +63,7 @@ export const WorldWalkingPlayer = ({
   initialPosition: readonly [number, number, number];
   interactionTargets: readonly WorldInteractionTarget[];
   isInteractionLocked: boolean;
+  movementBounds?: WorldMovementBounds;
   onInteract: (targetId: string) => void;
   onNearestTargetChange: (targetId: string | null) => void;
   outerRadius: number;
@@ -66,7 +71,7 @@ export const WorldWalkingPlayer = ({
   playerRadius: number;
   speed?: number;
 }) => {
-  const texture = useTexture(PLAYER_SPRITE_PATH);
+  const texture = useTexture(HERO_PLAYER_SPRITE_SRC);
   const groupRef = useRef<Group>(null);
   const spriteMotionRef = useRef<Group>(null);
   const shadowRef = useRef<Mesh>(null);
@@ -133,16 +138,17 @@ export const WorldWalkingPlayer = ({
       facing: getFacingFromMovement(movement, motionRef.current.facing),
     };
 
-    const current = {
+    const current = clampWorldPointToMovementBounds({
       x: playerPositionRef.current.x,
       z: playerPositionRef.current.z,
-    };
+    }, movementBounds, playerRadius);
     const next =
       movement.x === 0 && movement.z === 0
         ? current
         : resolveWorldMovement({
             colliders,
             current,
+            movementBounds,
             next: {
               x: current.x + movement.x * speed * delta,
               z: current.z + movement.z * speed * delta,
@@ -168,10 +174,12 @@ export const WorldWalkingPlayer = ({
       walkTimeRef.current = 0;
     }
 
-    const walkPhase = walkTimeRef.current * 11;
-    const bounce = isMoving ? Math.abs(Math.sin(walkPhase)) * 0.08 : Math.sin(walkTimeRef.current * 2) * 0.01;
-    const tilt = isMoving ? Math.sin(walkPhase) * 0.055 : 0;
-    const stretch = isMoving ? 1 + Math.sin(walkPhase) * 0.025 : 1;
+    const walkPhase = walkTimeRef.current * PLAYER_WALK_ANIMATION.phasePerSecond;
+    const bounce = isMoving
+      ? Math.abs(Math.sin(walkPhase)) * PLAYER_WALK_ANIMATION.bounceUnits
+      : Math.sin(walkTimeRef.current * 2) * PLAYER_WALK_ANIMATION.idleBobUnits;
+    const tilt = isMoving ? Math.sin(walkPhase) * PLAYER_WALK_ANIMATION.tiltRadians : 0;
+    const stretch = isMoving ? 1 + Math.sin(walkPhase) * PLAYER_WALK_ANIMATION.stretch : 1;
     const facingScale = motionRef.current.facing === "left" ? -1 : 1;
 
     if (spriteMotionRef.current) {
@@ -181,7 +189,7 @@ export const WorldWalkingPlayer = ({
     }
 
     if (shadowRef.current) {
-      const shadowScale = isMoving ? 1 - bounce * 0.22 : 1;
+      const shadowScale = isMoving ? 1 - bounce * PLAYER_WALK_ANIMATION.shadowBounceScale : 1;
       shadowRef.current.scale.set(0.58 * shadowScale, 0.32 * shadowScale, 1);
     }
   });

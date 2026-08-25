@@ -1,6 +1,9 @@
 import type { FoodDefinition } from "@/features/food/types";
 import type { MiracleCookingInheritanceResult } from "@/features/cooking/logic/createMiracleCookingInheritanceResult";
 import type { FoodId, FoodInstanceId } from "@/features/game/types/ids";
+import { experienceTables } from "@/features/food/data/experienceTables";
+import { foodCatalog } from "@/features/food/data/foods";
+import { growthCurves } from "@/features/food/data/growthCurves";
 import { applyMiracleCookingResult } from "@/features/save/logic/applyMiracleCookingResult";
 import { createMiracleCookedFoodInstance } from "@/features/save/logic/createMiracleCookedFoodInstance";
 import { createMiracleCookingInheritance } from "@/features/save/logic/createMiracleCookingInheritance";
@@ -60,6 +63,9 @@ export const cookMiracleFood = ({
     parentInstances: [parentA, parentB],
     inheritanceResult,
     miracleCookingInheritance: createMiracleCookingInheritance({
+      experienceTables,
+      foodDefinitions: foodCatalog,
+      growthCurves,
       parentInstances: [parentA, parentB],
     }),
     modifierGrant: { grantedModifierId: null },

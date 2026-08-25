@@ -1,0 +1,5484 @@
+{
+  "notice": "AUTO-GENERATED - DO NOT EDIT. Run npm run import:unique-moves.",
+  "source": "docs/battle/moves/UNIQUE_MOVE_SPEC.md",
+  "uniqueFoodCount": 123,
+  "normalUniqueMoveCount": 111,
+  "lv1UniqueMoveCount": 12,
+  "highLevelUniqueMoveCount": 12,
+  "uniqueMoveCount": 135,
+  "unsupportedCount": 0,
+  "ambiguousCount": 0,
+  "unsupported": [],
+  "ambiguous": [],
+  "foodLinks": [
+    {
+      "foodId": "food_bread",
+      "foodName": "ぱん",
+      "moveId": "move_exclusive_food_bread_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_shokupan",
+      "foodName": "食パン",
+      "moveId": "move_exclusive_food_shokupan_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_toast",
+      "foodName": "トースト",
+      "moveId": "move_exclusive_food_toast_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_fish_burger",
+      "foodName": "フィッシュバーガー",
+      "moveId": "move_exclusive_food_fish_burger_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_choco_donut",
+      "foodName": "チョコドーナツ",
+      "moveId": "move_exclusive_food_choco_donut_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_pizza",
+      "foodName": "ピザ",
+      "moveId": "move_exclusive_food_pizza_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_hamburger",
+      "foodName": "ハンバーガー",
+      "moveId": "move_exclusive_food_hamburger_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_pizza_margherita",
+      "foodName": "ピッツァマルゲリータ",
+      "moveId": "move_exclusive_food_pizza_margherita_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_croquembouche",
+      "foodName": "クロカンブッシュ",
+      "moveId": "move_exclusive_food_croquembouche_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_beef_wellington",
+      "foodName": "ビーフウェリントン",
+      "moveId": "move_exclusive_food_beef_wellington_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_beef_wellington",
+      "foodName": "ビーフウェリントン",
+      "moveId": "move_exclusive_food_beef_wellington_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_white_rice",
+      "foodName": "白ご飯",
+      "moveId": "move_exclusive_food_white_rice_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_vinegared_rice",
+      "foodName": "酢飯",
+      "moveId": "move_exclusive_food_vinegared_rice_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_fried_rice",
+      "foodName": "チャーハン",
+      "moveId": "move_exclusive_food_fried_rice_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_chicken_rice",
+      "foodName": "チキンライス",
+      "moveId": "move_exclusive_food_chicken_rice_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_beef_bowl",
+      "foodName": "牛丼",
+      "moveId": "move_exclusive_food_beef_bowl_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_conveyor_belt_sushi",
+      "foodName": "回転寿司",
+      "moveId": "move_exclusive_food_conveyor_belt_sushi_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_egg_sushi",
+      "foodName": "たまご寿司",
+      "moveId": "move_exclusive_food_egg_sushi_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_curry",
+      "foodName": "カレー",
+      "moveId": "move_exclusive_food_curry_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_cheese_curry",
+      "foodName": "チーズカレー",
+      "moveId": "move_exclusive_food_cheese_curry_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_katsu_curry",
+      "foodName": "カツカレー",
+      "moveId": "move_exclusive_food_katsu_curry_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_beef_stew",
+      "foodName": "ビーフシチュー",
+      "moveId": "move_exclusive_food_beef_stew_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_japanese_wagyu_sushi",
+      "foodName": "国産和牛肉寿司",
+      "moveId": "move_exclusive_food_japanese_wagyu_sushi_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_salmon_roe_sushi",
+      "foodName": "いくら寿司",
+      "moveId": "move_exclusive_food_salmon_roe_sushi_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_premium_sushi",
+      "foodName": "特上握り寿司",
+      "moveId": "move_exclusive_food_premium_sushi_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_premium_sushi",
+      "foodName": "特上握り寿司",
+      "moveId": "move_exclusive_food_premium_sushi_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_udon",
+      "foodName": "うどん",
+      "moveId": "move_exclusive_food_udon_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_ramen",
+      "foodName": "ラーメン",
+      "moveId": "move_exclusive_food_ramen_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_pasta",
+      "foodName": "パスタ",
+      "moveId": "move_exclusive_food_pasta_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_cream_pasta",
+      "foodName": "クリームパスタ",
+      "moveId": "move_exclusive_food_cream_pasta_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_carbonara",
+      "foodName": "カルボナーラ",
+      "moveId": "move_exclusive_food_carbonara_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_tonkotsu_ramen",
+      "foodName": "豚骨ラーメン",
+      "moveId": "move_exclusive_food_tonkotsu_ramen_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_peperoncino",
+      "foodName": "ペペロンチーノ",
+      "moveId": "move_exclusive_food_peperoncino_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_taro_style_ramen",
+      "foodName": "太郎系ラーメン",
+      "moveId": "move_exclusive_food_taro_style_ramen_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_crab_cream_pasta",
+      "foodName": "カニのクリームパスタ",
+      "moveId": "move_exclusive_food_crab_cream_pasta_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_porcini_pasta",
+      "foodName": "ポルチーニパスタ",
+      "moveId": "move_exclusive_food_porcini_pasta_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_shark_fin_starchy_noodles",
+      "foodName": "フカヒレあんかけ麺",
+      "moveId": "move_exclusive_food_shark_fin_starchy_noodles_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_shark_fin_starchy_noodles",
+      "foodName": "フカヒレあんかけ麺",
+      "moveId": "move_exclusive_food_shark_fin_starchy_noodles_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_chicken",
+      "foodName": "鶏肉",
+      "moveId": "move_exclusive_food_chicken_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_pork",
+      "foodName": "豚肉",
+      "moveId": "move_exclusive_food_pork_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_beef",
+      "foodName": "牛肉",
+      "moveId": "move_exclusive_food_beef_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_fried_chicken",
+      "foodName": "唐揚げ",
+      "moveId": "move_exclusive_food_fried_chicken_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_tonkatsu",
+      "foodName": "トンカツ",
+      "moveId": "move_exclusive_food_tonkatsu_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_mixed_hamburg_steak",
+      "foodName": "合い挽きハンバーグ",
+      "moveId": "move_exclusive_food_mixed_hamburg_steak_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_herb_chicken",
+      "foodName": "ハーブチキン",
+      "moveId": "move_exclusive_food_herb_chicken_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_bang_bang_chicken",
+      "foodName": "バンバンジー",
+      "moveId": "move_exclusive_food_bang_bang_chicken_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_steak",
+      "foodName": "ステーキ",
+      "moveId": "move_exclusive_food_steak_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_demi_glace_hamburg_steak",
+      "foodName": "デミグラスハンバーグ",
+      "moveId": "move_exclusive_food_demi_glace_hamburg_steak_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_chateaubriand",
+      "foodName": "シャトーブリアン",
+      "moveId": "move_exclusive_food_chateaubriand_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_peking_duck",
+      "foodName": "北京ダック",
+      "moveId": "move_exclusive_food_peking_duck_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_beef_stroganoff",
+      "foodName": "ビーフストロガノフ",
+      "moveId": "move_exclusive_food_beef_stroganoff_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_beef_stroganoff",
+      "foodName": "ビーフストロガノフ",
+      "moveId": "move_exclusive_food_beef_stroganoff_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_fish",
+      "foodName": "おさかな",
+      "moveId": "move_exclusive_food_fish_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_shellfish",
+      "foodName": "貝",
+      "moveId": "move_exclusive_food_shellfish_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_shrimp",
+      "foodName": "エビ",
+      "moveId": "move_exclusive_food_shrimp_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_shrimp_ajillo",
+      "foodName": "エビのアヒージョ",
+      "moveId": "move_exclusive_food_shrimp_ajillo_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_clam_chowder",
+      "foodName": "クラムチャウダー",
+      "moveId": "move_exclusive_food_clam_chowder_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_crab",
+      "foodName": "カニ",
+      "moveId": "move_exclusive_food_crab_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_seafood_soup",
+      "foodName": "海鮮スープ",
+      "moveId": "move_exclusive_food_seafood_soup_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_white_fish_quiche",
+      "foodName": "白身魚のキッシュ",
+      "moveId": "move_exclusive_food_white_fish_quiche_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_gambas_al_ajillo",
+      "foodName": "ガンバス・アル・アヒージョ",
+      "moveId": "move_exclusive_food_gambas_al_ajillo_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_simmered_flounder",
+      "foodName": "カレイの煮付け",
+      "moveId": "move_exclusive_food_simmered_flounder_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_shark_fin_soup",
+      "foodName": "フカヒレスープ",
+      "moveId": "move_exclusive_food_shark_fin_soup_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_grilled_lobster",
+      "foodName": "ロブスターのグリル",
+      "moveId": "move_exclusive_food_grilled_lobster_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_salmon_en_croute",
+      "foodName": "サーモンアンクルート",
+      "moveId": "move_exclusive_food_salmon_en_croute_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_bisque",
+      "foodName": "ビスク",
+      "moveId": "move_exclusive_food_bisque_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_aqua_pazza",
+      "foodName": "アクアパッツァ",
+      "moveId": "move_exclusive_food_aqua_pazza_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_aqua_pazza",
+      "foodName": "アクアパッツァ",
+      "moveId": "move_exclusive_food_aqua_pazza_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_vegetables",
+      "foodName": "やさい",
+      "moveId": "move_exclusive_food_vegetables_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_tomato",
+      "foodName": "トマト",
+      "moveId": "move_exclusive_food_tomato_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_garlic",
+      "foodName": "ニンニク",
+      "moveId": "move_exclusive_food_garlic_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_mushroom",
+      "foodName": "キノコ",
+      "moveId": "move_exclusive_food_mushroom_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_olive",
+      "foodName": "オリーブ",
+      "moveId": "move_exclusive_food_olive_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_herb",
+      "foodName": "ハーブ",
+      "moveId": "move_exclusive_food_herb_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_chikuzenni",
+      "foodName": "筑前煮",
+      "moveId": "move_exclusive_food_chikuzenni_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_fish_and_chips",
+      "foodName": "フィッシュアンドチップス",
+      "moveId": "move_exclusive_food_fish_and_chips_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_special_spice",
+      "foodName": "スペシャルスパイス",
+      "moveId": "move_exclusive_food_special_spice_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_meat_vegetable_stir_fry",
+      "foodName": "肉野菜炒め",
+      "moveId": "move_exclusive_food_meat_vegetable_stir_fry_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_pot_au_feu",
+      "foodName": "ポトフ",
+      "moveId": "move_exclusive_food_pot_au_feu_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_matsutake_soup",
+      "foodName": "松茸のお吸い物",
+      "moveId": "move_exclusive_food_matsutake_soup_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_mushroom_persillade",
+      "foodName": "マッシュルーム・ペルシャード",
+      "moveId": "move_exclusive_food_mushroom_persillade_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_ratatouille",
+      "foodName": "ラタトゥイユ",
+      "moveId": "move_exclusive_food_ratatouille_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_herb_grill",
+      "foodName": "香草焼き",
+      "moveId": "move_exclusive_food_herb_grill_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_truffle_slice",
+      "foodName": "トリュフスライス",
+      "moveId": "move_exclusive_food_truffle_slice_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_vegetable_quiche",
+      "foodName": "野菜のキッシュ",
+      "moveId": "move_exclusive_food_vegetable_quiche_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_vegetable_terrine",
+      "foodName": "野菜のテリーヌ",
+      "moveId": "move_exclusive_food_vegetable_terrine_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_vegetable_terrine",
+      "foodName": "野菜のテリーヌ",
+      "moveId": "move_exclusive_food_vegetable_terrine_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_milk",
+      "foodName": "牛乳",
+      "moveId": "move_exclusive_food_milk_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_butter",
+      "foodName": "バター",
+      "moveId": "move_exclusive_food_butter_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_cheese",
+      "foodName": "チーズ",
+      "moveId": "move_exclusive_food_cheese_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_fresh_cream",
+      "foodName": "生クリーム",
+      "moveId": "move_exclusive_food_fresh_cream_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_butter_sauce",
+      "foodName": "バターソース",
+      "moveId": "move_exclusive_food_butter_sauce_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_cheese_fondue",
+      "foodName": "チーズフォンデュ",
+      "moveId": "move_exclusive_food_cheese_fondue_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_butter_grilled_scallop",
+      "foodName": "ホタテのバター焼き",
+      "moveId": "move_exclusive_food_butter_grilled_scallop_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_cheese_dakgalbi",
+      "foodName": "チーズダッカルビ",
+      "moveId": "move_exclusive_food_cheese_dakgalbi_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_hollandaise_sauce",
+      "foodName": "オランデーズソース",
+      "moveId": "move_exclusive_food_hollandaise_sauce_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_choco_cheesecake",
+      "foodName": "チョコチーズケーキ",
+      "moveId": "move_exclusive_food_choco_cheesecake_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_asparagus_hollandaise_sauce",
+      "foodName": "アスパラガス・オランデーズソース",
+      "moveId": "move_exclusive_food_asparagus_hollandaise_sauce_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_fettuccine_alfredo",
+      "foodName": "フェットチーネ・アルフレード",
+      "moveId": "move_exclusive_food_fettuccine_alfredo_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_creme_brulee",
+      "foodName": "クレームブリュレ",
+      "moveId": "move_exclusive_food_creme_brulee_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_creme_brulee",
+      "foodName": "クレームブリュレ",
+      "moveId": "move_exclusive_food_creme_brulee_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_egg",
+      "foodName": "タマゴ",
+      "moveId": "move_exclusive_food_egg_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_fried_egg",
+      "foodName": "目玉焼き",
+      "moveId": "move_exclusive_food_fried_egg_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_boiled_egg",
+      "foodName": "ゆで卵",
+      "moveId": "move_exclusive_food_boiled_egg_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_egg_sandwich",
+      "foodName": "たまごサンド",
+      "moveId": "move_exclusive_food_egg_sandwich_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_tkg",
+      "foodName": "TKG",
+      "moveId": "move_exclusive_food_tkg_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_poached_egg",
+      "foodName": "ポーチドエッグ",
+      "moveId": "move_exclusive_food_poached_egg_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_ham_egg",
+      "foodName": "ハムエッグ",
+      "moveId": "move_exclusive_food_ham_egg_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_omurice",
+      "foodName": "オムライス",
+      "moveId": "move_exclusive_food_omurice_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_tsukimi_burger",
+      "foodName": "月見バーガー",
+      "moveId": "move_exclusive_food_tsukimi_burger_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_croque_madame",
+      "foodName": "クロックマダム",
+      "moveId": "move_exclusive_food_croque_madame_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_matsutake_chawanmushi",
+      "foodName": "松茸の茶碗蒸し",
+      "moveId": "move_exclusive_food_matsutake_chawanmushi_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_beef_stew_omurice",
+      "foodName": "ビーフシチュー・オムライス",
+      "moveId": "move_exclusive_food_beef_stew_omurice_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_eggs_benedict",
+      "foodName": "エッグベネディクト",
+      "moveId": "move_exclusive_food_eggs_benedict_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_egg_royale",
+      "foodName": "エッグロワイヤル",
+      "moveId": "move_exclusive_food_egg_royale_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_egg_royale",
+      "foodName": "エッグロワイヤル",
+      "moveId": "move_exclusive_food_egg_royale_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_jelly",
+      "foodName": "ゼリー",
+      "moveId": "move_exclusive_food_jelly_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_chocolate",
+      "foodName": "チョコレート",
+      "moveId": "move_exclusive_food_chocolate_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_fruit_platter",
+      "foodName": "フルーツ盛り合わせ",
+      "moveId": "move_exclusive_food_fruit_platter_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_pudding",
+      "foodName": "プリン",
+      "moveId": "move_exclusive_food_pudding_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_cake",
+      "foodName": "ケーキ",
+      "moveId": "move_exclusive_food_cake_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_pie",
+      "foodName": "パイ",
+      "moveId": "move_exclusive_food_pie_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_fruit_jelly",
+      "foodName": "フルーツゼリー",
+      "moveId": "move_exclusive_food_fruit_jelly_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_pudding_a_la_mode",
+      "foodName": "プリンアラモード",
+      "moveId": "move_exclusive_food_pudding_a_la_mode_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_chocolate_cake",
+      "foodName": "チョコケーキ",
+      "moveId": "move_exclusive_food_chocolate_cake_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_sachertorte",
+      "foodName": "ザッハトルテ",
+      "moveId": "move_exclusive_food_sachertorte_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_panna_cotta",
+      "foodName": "パンナコッタ",
+      "moveId": "move_exclusive_food_panna_cotta_01",
+      "uniqueTier": "normal"
+    },
+    {
+      "foodId": "food_birds_nest_sugar_soup",
+      "foodName": "燕の巣の氷砂糖煮",
+      "moveId": "move_exclusive_food_birds_nest_sugar_soup_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_birds_nest_sugar_soup",
+      "foodName": "燕の巣の氷砂糖煮",
+      "moveId": "move_exclusive_food_birds_nest_sugar_soup_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_golden_egg",
+      "foodName": "金卵",
+      "moveId": "move_exclusive_food_golden_egg_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_golden_egg",
+      "foodName": "金卵",
+      "moveId": "move_exclusive_food_golden_egg_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_king_of_food",
+      "foodName": "キングオブフード",
+      "moveId": "move_exclusive_food_king_of_food_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_king_of_food",
+      "foodName": "キングオブフード",
+      "moveId": "move_exclusive_food_king_of_food_02",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "foodId": "food_human",
+      "foodName": "ニンゲン",
+      "moveId": "move_exclusive_food_human_01",
+      "uniqueTier": "lv1"
+    },
+    {
+      "foodId": "food_human",
+      "foodName": "ニンゲン",
+      "moveId": "move_exclusive_food_human_02",
+      "uniqueTier": "highLevel"
+    }
+  ],
+  "moves": [
+    {
+      "id": "move_exclusive_food_bread_01",
+      "name": "今まで食ったパンの枚数を覚えているのか？",
+      "system": "bread",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2,
+          "target": "self"
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "drain",
+          "ratio": 0.5,
+          "trigger": "afterDamage"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 今まで食ったパンの枚数を覚えているのか？\n* 対象：敵単体\n* 威力：2.0倍\n* SP：8\n* 命中：100%\n* 与えたダメージの50%分、自身のHPを回復する\n---",
+      "uniqueFoodId": "food_bread",
+      "uniqueFoodName": "ぱん",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2
+    },
+    {
+      "id": "move_exclusive_food_shokupan_01",
+      "name": "２枚目イケメン",
+      "system": "bread",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 9,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "damageReduction",
+          "target": "self",
+          "ratio": 0.5,
+          "hitCount": 1
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ２枚目イケメン\n* 対象：自身\n* SP：9\n* 攻撃+1\n* 防御+1\n* 3ターン継続\n* 効果中、最初に受ける攻撃を1回だけ50%軽減する\n---",
+      "uniqueFoodId": "food_shokupan",
+      "uniqueFoodName": "食パン",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_toast_01",
+      "name": "こんがりアタック",
+      "system": "bread",
+      "rank": "D",
+      "attribute": "heat",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "conditional",
+          "condition": {
+            "type": "targetAttribute",
+            "attribute": "grass"
+          },
+          "whenTrue": [
+            {
+              "type": "damage",
+              "multiplier": 3.2
+            }
+          ],
+          "whenFalse": [
+            {
+              "type": "damage",
+              "multiplier": 2.8
+            }
+          ]
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### こんがりアタック\n* 対象：敵単体\n* 属性：熱\n* 威力：2.8倍\n* SP：10\n* 命中：100%\n* 30%で敵の攻撃-1\n* 草属性への攻撃時は威力3.2倍\n---",
+      "uniqueFoodId": "food_toast",
+      "uniqueFoodName": "トースト",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_fish_burger_01",
+      "name": "スケソウダラショット！",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 11,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.2,
+          "defenseIgnoreRatio": 0.2
+        }
+      ],
+      "isExclusive": true,
+      "description": "### スケソウダラショット！\n* 対象：敵単体\n* 威力：3.2倍\n* SP：11\n* 命中：100%\n* 敵の防御を20%無視する\n---",
+      "uniqueFoodId": "food_fish_burger",
+      "uniqueFoodName": "フィッシュバーガー",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.2
+    },
+    {
+      "id": "move_exclusive_food_choco_donut_01",
+      "name": "ドーナツホール",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.8,
+          "target": "self"
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        },
+        {
+          "type": "drain",
+          "ratio": 0.25,
+          "trigger": "afterDamage"
+        },
+        {
+          "type": "removeBuff",
+          "target": "singleEnemy",
+          "mode": "one"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ドーナツホール\n* 対象：敵単体\n* 威力：2.8倍\n* SP：10\n* 命中：100%\n* 与えたダメージの25%分、自身のHPを回復する\n* 敵の強化効果を1つ解除する\n---",
+      "uniqueFoodId": "food_choco_donut",
+      "uniqueFoodName": "チョコドーナツ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.8
+    },
+    {
+      "id": "move_exclusive_food_pizza_01",
+      "name": "ピッツァ・マルゲリータ",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "heat",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 15,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.3,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "allAllies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ピッツァ・マルゲリータ\n* 対象：敵全体\n* 属性：熱\n* 威力：2.3倍\n* SP：15\n* 命中：95%\n* 味方全体のHPを最大HPの1/4回復する\n---",
+      "uniqueFoodId": "food_pizza",
+      "uniqueFoodName": "ピザ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.3
+    },
+    {
+      "id": "move_exclusive_food_hamburger_01",
+      "name": "バーガーキングダム",
+      "system": "bread",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 18,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### バーガーキングダム\n* 対象：敵全体\n* 威力：3.0倍\n* SP：18\n* 命中：90%\n* 使用後、自身の攻撃+1\n---",
+      "uniqueFoodId": "food_hamburger",
+      "uniqueFoodName": "ハンバーガー",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3
+    },
+    {
+      "id": "move_exclusive_food_pizza_margherita_01",
+      "name": "ナポリの誇り",
+      "system": "bread",
+      "rank": "A",
+      "attribute": "heat",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 19,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ナポリの誇り\n* 対象：敵全体\n* 属性：熱\n* 威力：3.0倍\n* SP：19\n* 命中：95%\n* 味方全体の攻撃+1\n---",
+      "uniqueFoodId": "food_pizza_margherita",
+      "uniqueFoodName": "ピッツァマルゲリータ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3
+    },
+    {
+      "id": "move_exclusive_food_croquembouche_01",
+      "name": "シュークリームタワー",
+      "system": "bread",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 19,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "barrier",
+          "target": "self",
+          "hpRatio": 0.4
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### シュークリームタワー\n* 対象：味方全体\n* SP：19\n* 最大HPの40%分のバリアを付与する\n* HPを最大HPの1/3回復する\n---",
+      "uniqueFoodId": "food_croquembouche",
+      "uniqueFoodName": "クロカンブッシュ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_beef_wellington_01",
+      "name": "黄金のパイ包み",
+      "system": "bread",
+      "rank": "S",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 6,
+          "target": "self"
+        },
+        {
+          "type": "barrier",
+          "target": "self",
+          "hpRatio": 0.5
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：黄金のパイ包み\n* 対象：敵単体\n* 威力：6.0倍\n* SP：22\n* 命中：100%\n* 自身に最大HP50%分のバリアを付与する",
+      "uniqueFoodId": "food_beef_wellington",
+      "uniqueFoodName": "ビーフウェリントン",
+      "uniqueTier": "lv1",
+      "baseDamageMultiplier": 6
+    },
+    {
+      "id": "move_exclusive_food_beef_wellington_02",
+      "name": "WELLINGTON",
+      "system": "bread",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 30,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 6,
+          "target": "allEnemies",
+          "defenseIgnoreRatio": 0.5
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：WELLINGTON\n* 対象：敵全体\n* 威力：6.0倍\n* SP：30\n* 命中：100%\n* 敵の防御を50%無視する\n* 自身の攻撃+2\n---\n# 🍚 ご飯系統",
+      "uniqueFoodId": "food_beef_wellington",
+      "uniqueFoodName": "ビーフウェリントン",
+      "uniqueTier": "highLevel",
+      "baseDamageMultiplier": 6
+    },
+    {
+      "id": "move_exclusive_food_white_rice_01",
+      "name": "日本の米は世界一",
+      "system": "rice",
+      "rank": "D",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 12,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        },
+        {
+          "type": "healSp",
+          "target": "self",
+          "valueType": "maxSpRatio",
+          "amount": 0.2
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 日本の米は世界一\n* 対象：味方全体\n* SP：12\n* 攻撃+1\n* HPを最大HPの1/4回復する\n* 使用者のみSPを最大SPの1/5回復する\n---",
+      "uniqueFoodId": "food_white_rice",
+      "uniqueFoodName": "白ご飯",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_vinegared_rice_01",
+      "name": "うちわウィンド",
+      "system": "rice",
+      "rank": "D",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "accuracyModifier",
+          "target": "allEnemies",
+          "accuracyDelta": -20,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### うちわウィンド\n* 対象：敵全体\n* 威力：1.5倍\n* SP：10\n* 命中：100%\n* 敵全体の攻撃-1\n* 敵全体の命中率を3ターン低下させる\n---",
+      "uniqueFoodId": "food_vinegared_rice",
+      "uniqueFoodName": "酢飯",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 1.5
+    },
+    {
+      "id": "move_exclusive_food_fried_rice_01",
+      "name": "業火の中華鍋",
+      "system": "rice",
+      "rank": "D",
+      "attribute": "heat",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 14,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.4,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 業火の中華鍋\n* 対象：敵全体\n* 属性：熱\n* 威力：2.4倍\n* SP：14\n* 命中：95%\n* 使用後、自身の攻撃+1\n---",
+      "uniqueFoodId": "food_fried_rice",
+      "uniqueFoodName": "チャーハン",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.4
+    },
+    {
+      "id": "move_exclusive_food_chicken_rice_01",
+      "name": "プロレスドロップキック！",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -2,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### プロレスドロップキック！\n* 対象：敵単体\n* 威力：3.5倍\n* SP：12\n* 命中：90%\n* 30%で敵の防御-2\n---",
+      "uniqueFoodId": "food_chicken_rice",
+      "uniqueFoodName": "チキンライス",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.5
+    },
+    {
+      "id": "move_exclusive_food_beef_bowl_01",
+      "name": "つゆだく大波",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 16,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### つゆだく大波\n* 対象：敵全体\n* 威力：2.5倍\n* SP：16\n* 命中：95%\n* 敵全体の攻撃-1\n---",
+      "uniqueFoodId": "food_beef_bowl",
+      "uniqueFoodName": "牛丼",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.5
+    },
+    {
+      "id": "move_exclusive_food_conveyor_belt_sushi_01",
+      "name": "超速トレイン",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 11,
+      "accuracy": 100,
+      "priority": 1,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 超速トレイン\n* 対象：敵単体\n* 威力：3.0倍\n* SP：11\n* 命中：100%\n* 必ず先制する\n---",
+      "uniqueFoodId": "food_conveyor_belt_sushi",
+      "uniqueFoodName": "回転寿司",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3
+    },
+    {
+      "id": "move_exclusive_food_egg_sushi_01",
+      "name": "寿司屋の実力は玉子でわかる",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "self"
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3,
+          "trigger": "beforeDamage"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 寿司屋の実力は玉子でわかる\n* 対象：敵単体\n* 威力：2.5倍\n* SP：10\n* 命中：100%\n* 攻撃前に自身の攻撃+1\n* 相手より自身のランクが低い場合、威力1.5倍\n---",
+      "uniqueFoodId": "food_egg_sushi",
+      "uniqueFoodName": "たまご寿司",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.5
+    },
+    {
+      "id": "move_exclusive_food_curry_01",
+      "name": "おかわりもいいぞ！",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        },
+        {
+          "type": "repeatMove",
+          "chance": 0.5,
+          "repeatCount": 1,
+          "consumeSp": false
+        }
+      ],
+      "isExclusive": true,
+      "description": "### おかわりもいいぞ！\n* 対象：敵単体\n* 威力：2.5倍\n* SP：12\n* 命中：95%\n* 50%でもう一度同じ攻撃を行う\n* 追加攻撃はSPを消費しない\n---",
+      "uniqueFoodId": "food_curry",
+      "uniqueFoodName": "カレー",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.5
+    },
+    {
+      "id": "move_exclusive_food_cheese_curry_01",
+      "name": "チーズ＆スパイス！",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.3,
+          "target": "self"
+        },
+        {
+          "type": "randomChoice",
+          "target": "self",
+          "choices": [
+            [
+              {
+                "type": "statStage",
+                "target": "self",
+                "stat": "attack",
+                "stages": 1,
+                "durationTurns": 3
+              }
+            ],
+            [
+              {
+                "type": "statStage",
+                "target": "self",
+                "stat": "defense",
+                "stages": 1,
+                "durationTurns": 3
+              }
+            ]
+          ]
+        }
+      ],
+      "isExclusive": true,
+      "description": "### チーズ＆スパイス！\n* 対象：敵単体\n* 威力：3.3倍\n* SP：12\n* 命中：95%\n* 使用後、自身に以下のどちらかをランダム付与\n* 攻撃+1\n* 防御+1\n---",
+      "uniqueFoodId": "food_cheese_curry",
+      "uniqueFoodName": "チーズカレー",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.3
+    },
+    {
+      "id": "move_exclusive_food_katsu_curry_01",
+      "name": "必勝！勝つカレー",
+      "system": "rice",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "buff",
+      "spCost": 17,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 必勝！勝つカレー\n* 対象：味方全体\n* SP：17\n* 攻撃+2\n* 防御+1\n* 3ターン継続\n---",
+      "uniqueFoodId": "food_katsu_curry",
+      "uniqueFoodName": "カツカレー",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_beef_stew_01",
+      "name": "コトコトじっくり",
+      "system": "rice",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 16,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### コトコトじっくり\n* 対象：自身\n* SP：16\n* HPを最大HPの1/2回復\n* 攻撃+2\n* 防御+2\n* 3ターン継続\n---",
+      "uniqueFoodId": "food_beef_stew",
+      "uniqueFoodName": "ビーフシチュー",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_japanese_wagyu_sushi_01",
+      "name": "炙り和牛の極み",
+      "system": "rice",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 20,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5,
+          "defenseIgnoreRatio": 0.3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 炙り和牛の極み\n* 対象：敵単体\n* 威力：5.0倍\n* SP：20\n* 命中：90%\n* 防御30%無視\n---",
+      "uniqueFoodId": "food_japanese_wagyu_sushi",
+      "uniqueFoodName": "国産和牛肉寿司",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 5
+    },
+    {
+      "id": "move_exclusive_food_salmon_roe_sushi_01",
+      "name": "宝石の軍艦",
+      "system": "rice",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 19,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healSp",
+          "target": "allAllies",
+          "valueType": "maxSpRatio",
+          "amount": 0.25
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 宝石の軍艦\n* 対象：敵全体\n* 威力：3.0倍\n* SP：19\n* 味方全体のSPを最大SPの1/4回復する\n---",
+      "uniqueFoodId": "food_salmon_roe_sushi",
+      "uniqueFoodName": "いくら寿司",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3
+    },
+    {
+      "id": "move_exclusive_food_premium_sushi_01",
+      "name": "大将おまかせ！",
+      "system": "rice",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "support",
+      "spCost": 20,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "randomPick",
+          "count": 3,
+          "replacement": false,
+          "pool": [
+            [
+              {
+                "type": "healHp",
+                "heal": {
+                  "valueType": "maxHpRatio",
+                  "amount": 1
+                }
+              }
+            ],
+            [
+              {
+                "type": "healSp",
+                "valueType": "maxSpRatio",
+                "amount": 0.5
+              }
+            ],
+            [
+              {
+                "type": "statStage",
+                "target": "self",
+                "stat": "attack",
+                "stages": 2,
+                "durationTurns": 3
+              }
+            ],
+            [
+              {
+                "type": "statStage",
+                "target": "self",
+                "stat": "defense",
+                "stages": 2,
+                "durationTurns": 3
+              }
+            ],
+            [
+              {
+                "type": "statStage",
+                "target": "allEnemies",
+                "stat": "attack",
+                "stages": -2,
+                "durationTurns": 3
+              }
+            ],
+            [
+              {
+                "type": "statStage",
+                "target": "allEnemies",
+                "stat": "defense",
+                "stages": -2,
+                "durationTurns": 3
+              }
+            ]
+          ]
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：大将おまかせ！\n* 対象：特殊\n* SP：20\n* 以下からランダムで3つ発動する\n* HP全回復\n* SP1/2回復\n* 攻撃+2\n* 防御+2\n* 敵全体3.0倍攻撃\n* 敵全体攻撃-2\n* 敵全体防御-2",
+      "uniqueFoodId": "food_premium_sushi",
+      "uniqueFoodName": "特上握り寿司",
+      "uniqueTier": "lv1"
+    },
+    {
+      "id": "move_exclusive_food_premium_sushi_02",
+      "name": "特上握り寿司",
+      "system": "rice",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 30,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "allAllies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：特上握り寿司\n* 対象：敵全体＋味方全体\n* 威力：5.0倍\n* SP：30\n* 味方全体HP1/2回復\n* 味方全体攻撃+1\n* 味方全体防御+1\n---\n# 🍜 麺系統",
+      "uniqueFoodId": "food_premium_sushi",
+      "uniqueFoodName": "特上握り寿司",
+      "uniqueTier": "highLevel",
+      "baseDamageMultiplier": 5
+    },
+    {
+      "id": "move_exclusive_food_udon_01",
+      "name": "格さんうどん",
+      "system": "noodle",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 9,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2,
+          "target": "self"
+        },
+        {
+          "type": "drain",
+          "ratio": 0.5,
+          "trigger": "afterDamage"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 格さんうどん\n* 対象：敵単体\n* 威力：2.2倍\n* SP：9\n* 命中：100%\n* 与ダメージの50%をHP吸収\n* 自身のHPが50%以下なら吸収率100%\n---",
+      "uniqueFoodId": "food_udon",
+      "uniqueFoodName": "うどん",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.2
+    },
+    {
+      "id": "move_exclusive_food_ramen_01",
+      "name": "秘伝のスープ",
+      "system": "noodle",
+      "rank": "D",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 14,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 秘伝のスープ\n* 対象：味方全体\n* SP：14\n* 攻撃+1\n* 防御+1\n* HP1/4回復\n---",
+      "uniqueFoodId": "food_ramen",
+      "uniqueFoodName": "ラーメン",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_pasta_01",
+      "name": "アルデンテ",
+      "system": "noodle",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "damageReduction",
+          "target": "self",
+          "ratio": 0.15,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### アルデンテ\n* 対象：自身\n* SP：8\n* 防御+2\n* 3ターン、受けるダメージをさらに15%軽減\n---",
+      "uniqueFoodId": "food_pasta",
+      "uniqueFoodName": "パスタ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_cream_pasta_01",
+      "name": "濃厚クリームシュート",
+      "system": "noodle",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 11,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.2
+        },
+        {
+          "type": "healHp",
+          "target": "singleEnemy",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        },
+        {
+          "type": "drain",
+          "ratio": 0.25,
+          "trigger": "afterDamage"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 濃厚クリームシュート\n* 対象：敵単体\n* 威力：3.2倍\n* SP：11\n* 命中：100%\n* 与ダメージの25%をHP回復\n---",
+      "uniqueFoodId": "food_cream_pasta",
+      "uniqueFoodName": "クリームパスタ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.2
+    },
+    {
+      "id": "move_exclusive_food_carbonara_01",
+      "name": "黒胡椒ボルケーノ",
+      "system": "noodle",
+      "rank": "C",
+      "attribute": "heat",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 15,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.4,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 黒胡椒ボルケーノ\n* 対象：敵全体\n* 属性：熱\n* 威力：2.4倍\n* SP：15\n* 命中：95%\n* 30%で攻撃-1\n---",
+      "uniqueFoodId": "food_carbonara",
+      "uniqueFoodName": "カルボナーラ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.4
+    },
+    {
+      "id": "move_exclusive_food_tonkotsu_ramen_01",
+      "name": "カタメ濃いめ多め！！！",
+      "system": "noodle",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 16,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### カタメ濃いめ多め！！！\n* 対象：自身\n* SP：16\n* 攻撃+2\n* 防御+2\n* HP1/3回復\n* 3ターン継続\n---",
+      "uniqueFoodId": "food_tonkotsu_ramen",
+      "uniqueFoodName": "豚骨ラーメン",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_peperoncino_01",
+      "name": "ぺぺぺぺぺぺぺぺっぺぺえっ",
+      "system": "noodle",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 15,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "multiHit",
+          "minHits": 8,
+          "maxHits": 12,
+          "damage": {
+            "type": "damage",
+            "multiplier": 4
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ぺぺぺぺぺぺぺぺっぺぺえっ\n* 対象：敵単体\n* 8～12連撃\n* 合計期待威力：約4.0倍\n* SP：15\n* 命中：90%\n---",
+      "uniqueFoodId": "food_peperoncino",
+      "uniqueFoodName": "ペペロンチーノ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_taro_style_ramen_01",
+      "name": "ニンニク入れますか",
+      "system": "noodle",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 18,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "mode": "setToMax",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ニンニク入れますか\n* 対象：自身\n* SP：18\n* 攻撃+3\n* 防御+2\n* HP1/2回復\n---",
+      "uniqueFoodId": "food_taro_style_ramen",
+      "uniqueFoodName": "太郎系ラーメン",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_crab_cream_pasta_01",
+      "name": "カニクリームの海",
+      "system": "noodle",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 20,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.15
+          }
+        },
+        {
+          "type": "drain",
+          "ratio": 0.15,
+          "trigger": "afterDamage"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### カニクリームの海\n* 対象：敵全体\n* 威力：3.0倍\n* SP：20\n* 与えた総ダメージの15%分、自身のHPを回復する\n---",
+      "uniqueFoodId": "food_crab_cream_pasta",
+      "uniqueFoodName": "カニのクリームパスタ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3
+    },
+    {
+      "id": "move_exclusive_food_porcini_pasta_01",
+      "name": "キングオブフォレスト",
+      "system": "noodle",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 19,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### キングオブフォレスト\n* 対象：味方全体\n* SP：19\n* 攻撃+2\n* 防御+1\n* HP1/3回復\n---",
+      "uniqueFoodId": "food_porcini_pasta",
+      "uniqueFoodName": "ポルチーニパスタ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_shark_fin_starchy_noodles_01",
+      "name": "黄金あんかけ",
+      "system": "noodle",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：黄金あんかけ\n* 対象：敵全体\n* 威力：4.0倍\n* SP：22\n* 敵全体の攻撃-1\n* 敵全体の防御-1",
+      "uniqueFoodId": "food_shark_fin_starchy_noodles",
+      "uniqueFoodName": "フカヒレあんかけ麺",
+      "uniqueTier": "lv1",
+      "baseDamageMultiplier": 4
+    },
+    {
+      "id": "move_exclusive_food_shark_fin_starchy_noodles_02",
+      "name": "龍王降臨",
+      "system": "noodle",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 30,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 6,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "mode": "setToMax",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：龍王降臨\n* 対象：敵全体\n* 威力：6.0倍\n* SP：30\n* 自身の攻撃+3\n* 自身のHP全回復\n---\n# 🥩 肉系統",
+      "uniqueFoodId": "food_shark_fin_starchy_noodles",
+      "uniqueFoodName": "フカヒレあんかけ麺",
+      "uniqueTier": "highLevel",
+      "baseDamageMultiplier": 6
+    },
+    {
+      "id": "move_exclusive_food_chicken_01",
+      "name": "良かったこの距離で～",
+      "system": "meat",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 良かったこの距離で～\n* 対象：敵単体\n* 威力：2.2倍\n* SP：8\n* 命中：100%\n* 相手より先に行動した場合、威力3.2倍\n---",
+      "uniqueFoodId": "food_chicken",
+      "uniqueFoodName": "鶏肉",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.2
+    },
+    {
+      "id": "move_exclusive_food_pork_01",
+      "name": "ポークチョップ",
+      "system": "meat",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 9,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.6,
+          "ignorePositiveDefenseStages": 1
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.4
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ポークチョップ\n* 対象：敵単体\n* 威力：2.6倍\n* SP：9\n* 命中：95%\n* 敵の防御上昇を1段階無視\n* 40%で防御-1\n---",
+      "uniqueFoodId": "food_pork",
+      "uniqueFoodName": "豚肉",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.6
+    },
+    {
+      "id": "move_exclusive_food_beef_01",
+      "name": "猛牛突進",
+      "system": "meat",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 11,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.2,
+          "target": "self",
+          "defenseIgnoreRatio": 0.25
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 猛牛突進\n* 対象：敵単体\n* 威力：3.2倍\n* SP：11\n* 命中：90%\n* 防御25%無視\n* 使用後、自身の防御-1\n---",
+      "uniqueFoodId": "food_beef",
+      "uniqueFoodName": "牛肉",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.2
+    },
+    {
+      "id": "move_exclusive_food_fried_chicken_01",
+      "name": "レモンかけといたよ。",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 11,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### レモンかけといたよ。\n* 対象：敵全体\n* 威力：2.0倍\n* SP：11\n* 敵全体の攻撃-1\n* 30%で味方全体にも攻撃-1\n---",
+      "uniqueFoodId": "food_fried_chicken",
+      "uniqueFoodName": "唐揚げ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2
+    },
+    {
+      "id": "move_exclusive_food_tonkatsu_01",
+      "name": "ソースボルケ－ノ",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "heat",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 16,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.4
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ソースボルケ－ノ\n* 対象：敵全体\n* 属性：熱\n* 威力：2.5倍\n* SP：16\n* 40%で防御-1\n---",
+      "uniqueFoodId": "food_tonkatsu",
+      "uniqueFoodName": "トンカツ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.5
+    },
+    {
+      "id": "move_exclusive_food_mixed_hamburg_steak_01",
+      "name": "ハンバーーーーーーーーーーーーーーーーーーーグ",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 15,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4,
+          "defenseIgnoreRatio": 0.25
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ハンバーーーーーーーーーーーーーーーーーーーグ\n* 対象：敵単体\n* 威力：4.0倍\n* SP：15\n* 命中：90%\n* 防御25%無視\n---",
+      "uniqueFoodId": "food_mixed_hamburg_steak",
+      "uniqueFoodName": "合い挽きハンバーグ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 4
+    },
+    {
+      "id": "move_exclusive_food_herb_chicken_01",
+      "name": "ハーブの祝福",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 15,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "one"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ハーブの祝福\n* 対象：味方全体\n* SP：15\n* HP1/3回復\n* 攻撃+1\n* 弱体効果を1つ解除\n---",
+      "uniqueFoodId": "food_herb_chicken",
+      "uniqueFoodName": "ハーブチキン",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_bang_bang_chicken_01",
+      "name": "ユーリンチー！ホイコーロー！バンバンジー！",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 14,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.6
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ユーリンチー！ホイコーロー！バンバンジー！\n* 対象：敵単体\n* 1.2倍×3連撃\n* 合計威力：3.6倍\n* SP：14\n* 命中：95%\n* 最終打で防御-1\n---",
+      "uniqueFoodId": "food_bang_bang_chicken",
+      "uniqueFoodName": "バンバンジー",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.6
+    },
+    {
+      "id": "move_exclusive_food_steak_01",
+      "name": "ウェルダンファイア",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "heat",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 14,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ウェルダンファイア\n* 対象：敵単体\n* 属性：熱\n* 威力：4.0倍\n* SP：14\n* 命中：95%\n---",
+      "uniqueFoodId": "food_steak",
+      "uniqueFoodName": "ステーキ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 4
+    },
+    {
+      "id": "move_exclusive_food_demi_glace_hamburg_steak_01",
+      "name": "肉汁デミグラスボンバー",
+      "system": "meat",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 16,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.2
+        },
+        {
+          "type": "healHp",
+          "target": "singleEnemy",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.2
+          }
+        },
+        {
+          "type": "drain",
+          "ratio": 0.2,
+          "trigger": "afterDamage"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 肉汁デミグラスボンバー\n* 対象：敵単体\n* 威力：4.2倍\n* SP：16\n* 命中：90%\n* 与ダメージ20%HP回復\n---",
+      "uniqueFoodId": "food_demi_glace_hamburg_steak",
+      "uniqueFoodName": "デミグラスハンバーグ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 4.2
+    },
+    {
+      "id": "move_exclusive_food_chateaubriand_01",
+      "name": "シャトーブリアン",
+      "system": "meat",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 90,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5.5,
+          "defenseIgnoreRatio": 0.25
+        }
+      ],
+      "isExclusive": true,
+      "description": "### シャトーブリアン\n* 対象：敵単体\n* 威力：5.5倍\n* SP：22\n* 命中：90%\n* 防御25%無視\n---",
+      "uniqueFoodId": "food_chateaubriand",
+      "uniqueFoodName": "シャトーブリアン",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 5.5
+    },
+    {
+      "id": "move_exclusive_food_peking_duck_01",
+      "name": "皇帝の晩餐",
+      "system": "meat",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 21,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 皇帝の晩餐\n* 対象：敵全体\n* 威力：3.2倍\n* SP：21\n* 自身の攻撃+2\n---",
+      "uniqueFoodId": "food_peking_duck",
+      "uniqueFoodName": "北京ダック",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.2
+    },
+    {
+      "id": "move_exclusive_food_beef_stroganoff_01",
+      "name": "ストロガノフ",
+      "system": "meat",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 6
+        },
+        {
+          "type": "drain",
+          "ratio": 0.5,
+          "trigger": "afterDamage"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：ストロガノフ\n* 対象：敵単体\n* 威力：6.0倍\n* SP：22\n* 与ダメージ50%HP吸収",
+      "uniqueFoodId": "food_beef_stroganoff",
+      "uniqueFoodName": "ビーフストロガノフ",
+      "uniqueTier": "lv1",
+      "baseDamageMultiplier": 6
+    },
+    {
+      "id": "move_exclusive_food_beef_stroganoff_02",
+      "name": "ビーフストロガノフ",
+      "system": "meat",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 30,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 9,
+          "defenseIgnoreRatio": 0.5
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：ビーフストロガノフ\n* 対象：敵単体\n* 威力：9.0倍\n* SP：30\n* 命中：100%\n* 防御50%無視\n---\n# 🐟 魚介系統",
+      "uniqueFoodId": "food_beef_stroganoff",
+      "uniqueFoodName": "ビーフストロガノフ",
+      "uniqueTier": "highLevel",
+      "baseDamageMultiplier": 9
+    },
+    {
+      "id": "move_exclusive_food_fish_01",
+      "name": "魚心あれば水心",
+      "system": "seafood",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "heal",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 魚心あれば水心\n* 対象：自身＋味方1体\n* SP：10\n* HP1/3回復\n* 攻撃+1\n---",
+      "uniqueFoodId": "food_fish",
+      "uniqueFoodName": "おさかな",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_shellfish_01",
+      "name": "パールショット",
+      "system": "seafood",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2,
+          "defenseIgnoreRatio": 0.3
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### パールショット\n* 対象：敵単体\n* 威力：2.2倍\n* SP：8\n* 命中：100%\n* 防御30%無視\n* 30%で防御-1\n---",
+      "uniqueFoodId": "food_shellfish",
+      "uniqueFoodName": "貝",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.2
+    },
+    {
+      "id": "move_exclusive_food_shrimp_01",
+      "name": "エビ反り",
+      "system": "seafood",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5,
+          "target": "self"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### エビ反り\n* 対象：敵単体\n* 威力：2.5倍\n* SP：8\n* 命中：100%\n* 使用後、自身の回避率上昇\n* そのターンまだ攻撃を受けていない場合、回避上昇量増加\n---",
+      "uniqueFoodId": "food_shrimp",
+      "uniqueFoodName": "エビ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.5
+    },
+    {
+      "id": "move_exclusive_food_shrimp_ajillo_01",
+      "name": "エビージョ",
+      "system": "seafood",
+      "rank": "C",
+      "attribute": "heat",
+      "target": "self",
+      "role": "attack",
+      "spCost": 11,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3,
+          "target": "self"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### エビージョ\n* 対象：敵単体\n* 属性：熱\n* 威力：3.0倍\n* SP：11\n* 使用後、自身の回避率上昇\n---",
+      "uniqueFoodId": "food_shrimp_ajillo",
+      "uniqueFoodName": "エビのアヒージョ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3
+    },
+    {
+      "id": "move_exclusive_food_clam_chowder_01",
+      "name": "あったかチャウダー",
+      "system": "seafood",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 14,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### あったかチャウダー\n* 対象：味方全体\n* SP：14\n* HP1/3回復\n* 防御+1\n---",
+      "uniqueFoodId": "food_clam_chowder",
+      "uniqueFoodName": "クラムチャウダー",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_crab_01",
+      "name": "カニ食べ行こう！",
+      "system": "seafood",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.5
+        }
+      ],
+      "isExclusive": true,
+      "description": "### カニ食べ行こう！\n* 対象：敵単体\n* 威力：3.5倍\n* SP：12\n* 50%で防御-1\n---",
+      "uniqueFoodId": "food_crab",
+      "uniqueFoodName": "カニ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.5
+    },
+    {
+      "id": "move_exclusive_food_seafood_soup_01",
+      "name": "濃厚魚介エキス",
+      "system": "seafood",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "buff",
+      "spCost": 15,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.2
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 濃厚魚介エキス\n* 対象：味方全体\n* SP：15\n* 攻撃+1\n* 防御+1\n* SPを最大SPの1/5回復\n---",
+      "uniqueFoodId": "food_seafood_soup",
+      "uniqueFoodName": "海鮮スープ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_white_fish_quiche_01",
+      "name": "白身包囲網",
+      "system": "seafood",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 14,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 白身包囲網\n* 対象：敵全体\n* 威力：2.0倍\n* SP：14\n* 敵全体防御-1\n---",
+      "uniqueFoodId": "food_white_fish_quiche",
+      "uniqueFoodName": "白身魚のキッシュ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2
+    },
+    {
+      "id": "move_exclusive_food_gambas_al_ajillo_01",
+      "name": "ガンバス・アル・アヒージョ",
+      "system": "seafood",
+      "rank": "C",
+      "attribute": "heat",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 17,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.8,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ガンバス・アル・アヒージョ\n* 対象：敵全体\n* 属性：熱\n* 威力：2.8倍\n* SP：17\n* 使用者HP1/4回復\n---",
+      "uniqueFoodId": "food_gambas_al_ajillo",
+      "uniqueFoodName": "ガンバス・アル・アヒージョ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.8
+    },
+    {
+      "id": "move_exclusive_food_simmered_flounder_01",
+      "name": "カレイなる町長",
+      "system": "seafood",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 15,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### カレイなる町長\n* 対象：味方全体\n* SP：15\n* 攻撃+1\n* 防御+1\n* HP1/4回復\n---",
+      "uniqueFoodId": "food_simmered_flounder",
+      "uniqueFoodName": "カレイの煮付け",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_shark_fin_soup_01",
+      "name": "とろみの極み",
+      "system": "seafood",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "debuff",
+      "spCost": 14,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "accuracyModifier",
+          "target": "singleEnemy",
+          "accuracyDelta": -20,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### とろみの極み\n* 対象：敵全体\n* SP：14\n* 攻撃-1\n* 防御-1\n* 命中率低下\n---",
+      "uniqueFoodId": "food_shark_fin_soup",
+      "uniqueFoodName": "フカヒレスープ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_grilled_lobster_01",
+      "name": "ロブスターテルミドール",
+      "system": "seafood",
+      "rank": "A",
+      "attribute": "heat",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 21,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5.2
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ロブスターテルミドール\n* 対象：敵単体\n* 属性：熱\n* 威力：5.2倍\n* SP：21\n* 防御-1\n---",
+      "uniqueFoodId": "food_grilled_lobster",
+      "uniqueFoodName": "ロブスターのグリル",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 5.2
+    },
+    {
+      "id": "move_exclusive_food_salmon_en_croute_01",
+      "name": "サーモン・アン・クルート！",
+      "system": "seafood",
+      "rank": "A",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 20,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.5,
+          "target": "self"
+        },
+        {
+          "type": "barrier",
+          "target": "self",
+          "hpRatio": 0.5
+        }
+      ],
+      "isExclusive": true,
+      "description": "### サーモン・アン・クルート！\n* 対象：敵単体\n* 威力：4.5倍\n* SP：20\n* 自身に最大HP50%分のバリア\n---",
+      "uniqueFoodId": "food_salmon_en_croute",
+      "uniqueFoodName": "サーモンアンクルート",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 4.5
+    },
+    {
+      "id": "move_exclusive_food_bisque_01",
+      "name": "甲殻類濃縮砲",
+      "system": "seafood",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 21,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 甲殻類濃縮砲\n* 対象：敵単体\n* 威力：5.0倍\n* SP：21\n* 敵防御-2\n---",
+      "uniqueFoodId": "food_bisque",
+      "uniqueFoodName": "ビスク",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 5
+    },
+    {
+      "id": "move_exclusive_food_aqua_pazza_01",
+      "name": "地中海の恵み",
+      "system": "seafood",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 22,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.6666666666666666
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.3333333333333333
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：地中海の恵み\n* 対象：味方全体\n* SP：22\n* HP2/3回復\n* SP1/3回復\n* 攻撃+1\n* 防御+1",
+      "uniqueFoodId": "food_aqua_pazza",
+      "uniqueFoodName": "アクアパッツァ",
+      "uniqueTier": "lv1"
+    },
+    {
+      "id": "move_exclusive_food_aqua_pazza_02",
+      "name": "アクアパッツァ",
+      "system": "seafood",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 30,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 6,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "allAllies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：アクアパッツァ\n* 対象：敵全体＋味方全体\n* 威力：6.0倍\n* SP：30\n* 味方全体HP1/2回復\n---\n# 🥬 野菜系統",
+      "uniqueFoodId": "food_aqua_pazza",
+      "uniqueFoodName": "アクアパッツァ",
+      "uniqueTier": "highLevel",
+      "baseDamageMultiplier": 6
+    },
+    {
+      "id": "move_exclusive_food_vegetables_01",
+      "name": "大猿化",
+      "system": "vegetable",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 大猿化\n* 対象：自身\n* SP：10\n* 攻撃+2\n* 防御+1\n* 3ターン継続\n* 効果終了時、最大HPの1/4を失う\n---",
+      "uniqueFoodId": "food_vegetables",
+      "uniqueFoodName": "やさい",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_tomato_01",
+      "name": "リコピンパワー",
+      "system": "vegetable",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "one"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### リコピンパワー\n* 対象：自身\n* SP：8\n* 攻撃+1\n* 防御+1\n* HP1/3回復\n* 弱体効果を1つ解除\n---",
+      "uniqueFoodId": "food_tomato",
+      "uniqueFoodName": "トマト",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_garlic_01",
+      "name": "にんにくマシマシ",
+      "system": "vegetable",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 9,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5,
+          "target": "self"
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### にんにくマシマシ\n* 対象：自身\n* SP：9\n* 攻撃+2\n* 次の攻撃技威力1.5倍\n* 3ターン防御-1\n---",
+      "uniqueFoodId": "food_garlic",
+      "uniqueFoodName": "ニンニク",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 1.5
+    },
+    {
+      "id": "move_exclusive_food_mushroom_01",
+      "name": "ベニテングショット",
+      "system": "vegetable",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 7,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8
+        },
+        {
+          "type": "randomChoice",
+          "choices": [
+            [
+              {
+                "type": "statStage",
+                "target": "singleEnemy",
+                "stat": "attack",
+                "stages": -2,
+                "durationTurns": 3
+              }
+            ],
+            [
+              {
+                "type": "statStage",
+                "target": "singleEnemy",
+                "stat": "defense",
+                "stages": -2,
+                "durationTurns": 3
+              }
+            ],
+            [
+              {
+                "type": "accuracyModifier",
+                "target": "singleEnemy",
+                "accuracyDelta": -40,
+                "durationTurns": 3
+              }
+            ],
+            [
+              {
+                "type": "damage",
+                "multiplier": 1.5
+              }
+            ]
+          ]
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ベニテングショット\n* 対象：敵単体\n* 威力：1.8倍\n* SP：7\n* 命中：100%\n* 以下からランダムで1つ\n* 攻撃-2\n* 防御-2\n* 命中率大低下\n* 追加1.5倍ダメージ\n---",
+      "uniqueFoodId": "food_mushroom",
+      "uniqueFoodName": "キノコ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 1.8
+    },
+    {
+      "id": "move_exclusive_food_olive_01",
+      "name": "オイルスプラッシュ",
+      "system": "vegetable",
+      "rank": "D",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.4,
+          "target": "allEnemies"
+        },
+        {
+          "type": "accuracyModifier",
+          "target": "allEnemies",
+          "accuracyDelta": -20,
+          "durationTurns": 3
+        },
+        {
+          "type": "evasionModifier",
+          "target": "allAllies",
+          "evasionChance": 0.3,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### オイルスプラッシュ\n* 対象：敵全体＋味方全体\n* 威力：1.4倍\n* SP：10\n* 命中：100%\n* 敵全体の命中率低下\n* 味方全体の回避率小アップ\n---",
+      "uniqueFoodId": "food_olive",
+      "uniqueFoodName": "オリーブ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 1.4
+    },
+    {
+      "id": "move_exclusive_food_herb_01",
+      "name": "おハーブですわ～",
+      "system": "vegetable",
+      "rank": "D",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 12,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "one"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### おハーブですわ～\n* 対象：味方全体\n* SP：12\n* HP1/3回復\n* 弱体効果を1つ解除\n---",
+      "uniqueFoodId": "food_herb",
+      "uniqueFoodName": "ハーブ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_chikuzenni_01",
+      "name": "筑前魂",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 15,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 筑前魂\n* 対象：味方全体\n* SP：15\n* 防御+2\n* HP1/4回復\n---",
+      "uniqueFoodId": "food_chikuzenni",
+      "uniqueFoodName": "筑前煮",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_fish_and_chips_01",
+      "name": "紳士の揚げ物",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5,
+          "target": "self"
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 紳士の揚げ物\n* 対象：敵単体\n* 威力：3.5倍\n* SP：12\n* 使用後、自身の防御+1\n---",
+      "uniqueFoodId": "food_fish_and_chips",
+      "uniqueFoodName": "フィッシュアンドチップス",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.5
+    },
+    {
+      "id": "move_exclusive_food_special_spice_01",
+      "name": "スパイス中毒",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 9,
+      "accuracy": 100,
+      "usageScaling": {
+        "property": "damageMultiplier",
+        "perUse": 0.5,
+        "max": 4.5
+      },
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        }
+      ],
+      "isExclusive": true,
+      "description": "### スパイス中毒\n* 対象：敵単体\n* 初期威力：2.5倍\n* SP：9\n* 使用するたび威力+0.5倍\n* 最大4.5倍\n* 戦闘終了まで累積\n---",
+      "uniqueFoodId": "food_special_spice",
+      "uniqueFoodName": "スペシャルスパイス",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.5
+    },
+    {
+      "id": "move_exclusive_food_meat_vegetable_stir_fry_01",
+      "name": "肉も野菜も食え！",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 15,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "allAllies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 肉も野菜も食え！\n* 対象：敵全体＋味方全体\n* 威力：2.2倍\n* SP：15\n* 味方全体HP1/4回復\n---",
+      "uniqueFoodId": "food_meat_vegetable_stir_fry",
+      "uniqueFoodName": "肉野菜炒め",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.2
+    },
+    {
+      "id": "move_exclusive_food_pot_au_feu_01",
+      "name": "あったかポトフ",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 18,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.1
+          }
+        },
+        {
+          "type": "regeneration",
+          "target": "self",
+          "hpRatio": 0.1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### あったかポトフ\n* 対象：味方全体\n* SP：18\n* HP1/2回復\n* 3ターン、毎ターンHP1/10回復\n---",
+      "uniqueFoodId": "food_pot_au_feu",
+      "uniqueFoodName": "ポトフ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_matsutake_soup_01",
+      "name": "土瓶蒸しの香り",
+      "system": "vegetable",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 17,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 土瓶蒸しの香り\n* 対象：味方全体\n* SP：17\n* 攻撃+1\n* 防御+1\n* HP1/3回復\n---",
+      "uniqueFoodId": "food_matsutake_soup",
+      "uniqueFoodName": "松茸のお吸い物",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_mushroom_persillade_01",
+      "name": "マッシュルーム・ペルシャード",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 19,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.8,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### マッシュルーム・ペルシャード\n* 対象：敵全体\n* 威力：2.8倍\n* SP：19\n* 敵全体攻撃-1\n* 敵全体防御-1\n---",
+      "uniqueFoodId": "food_mushroom_persillade",
+      "uniqueFoodName": "マッシュルーム・ペルシャード",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.8
+    },
+    {
+      "id": "move_exclusive_food_ratatouille_01",
+      "name": "プロヴァンスの風",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 20,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "all"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### プロヴァンスの風\n* 対象：味方全体\n* SP：20\n* HP1/2回復\n* 弱体効果をすべて解除\n---",
+      "uniqueFoodId": "food_ratatouille",
+      "uniqueFoodName": "ラタトゥイユ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_herb_grill_01",
+      "name": "ハーブインフェルノ",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "heat",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ハーブインフェルノ\n* 対象：敵全体\n* 属性：熱\n* 威力：3.5倍\n* SP：22\n---",
+      "uniqueFoodId": "food_herb_grill",
+      "uniqueFoodName": "香草焼き",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.5
+    },
+    {
+      "id": "move_exclusive_food_truffle_slice_01",
+      "name": "ダークダイヤモンド",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 20,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5,
+          "ignoreAllPositiveDefenseStages": true
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ダークダイヤモンド\n* 対象：敵単体\n* 威力：5.0倍\n* SP：20\n* 命中：100%\n* 敵の防御上昇効果を無視\n---",
+      "uniqueFoodId": "food_truffle_slice",
+      "uniqueFoodName": "トリュフスライス",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 5
+    },
+    {
+      "id": "move_exclusive_food_vegetable_quiche_01",
+      "name": "ベジタブルインパクト",
+      "system": "vegetable",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "attack",
+      "spCost": 19,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.5,
+          "target": "allAllies"
+        },
+        {
+          "type": "healHp",
+          "target": "allAllies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ベジタブルインパクト\n* 対象：敵単体\n* 威力：4.5倍\n* SP：19\n* 味方全体HP1/4回復\n---",
+      "uniqueFoodId": "food_vegetable_quiche",
+      "uniqueFoodName": "野菜のキッシュ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 4.5
+    },
+    {
+      "id": "move_exclusive_food_vegetable_terrine_01",
+      "name": "野菜の宝石箱",
+      "system": "vegetable",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 22,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：野菜の宝石箱\n* 対象：味方全体\n* SP：22\n* HP1/2回復\n* 攻撃+2\n* 防御+2",
+      "uniqueFoodId": "food_vegetable_terrine",
+      "uniqueFoodName": "野菜のテリーヌ",
+      "uniqueTier": "lv1"
+    },
+    {
+      "id": "move_exclusive_food_vegetable_terrine_02",
+      "name": "VEGETABLE EDEN",
+      "system": "vegetable",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 30,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "all"
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "mode": "setToMax",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "mode": "setToMax",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "regeneration",
+          "target": "self",
+          "hpRatio": 0.1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：VEGETABLE EDEN\n* 対象：味方全体\n* SP：30\n* HP全回復\n* 弱体効果すべて解除\n* 攻撃+3\n* 防御+3\n* 3ターン継続回復\n---\n# 🧀 乳製品系統",
+      "uniqueFoodId": "food_vegetable_terrine",
+      "uniqueFoodName": "野菜のテリーヌ",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "id": "move_exclusive_food_milk_01",
+      "name": "ミルクごくごく",
+      "system": "dairy",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "heal",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.6666666666666666
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ミルクごくごく\n* 対象：自身\n* SP：8\n* HP2/3回復\n* 防御+1\n---",
+      "uniqueFoodId": "food_milk",
+      "uniqueFoodName": "牛乳",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_butter_01",
+      "name": "butterダンス",
+      "system": "dairy",
+      "rank": "D",
+      "attribute": "none",
+      "target": "self",
+      "role": "support",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "evasionModifier",
+          "target": "self",
+          "evasionChance": 0.7,
+          "durationTurns": 3
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.25
+        },
+        {
+          "type": "reactive",
+          "target": "self",
+          "reactiveTrigger": "afterEvade",
+          "durationTurns": 3,
+          "effects": [
+            {
+              "type": "healSp",
+              "target": "self",
+              "valueType": "flat",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "isExclusive": true,
+      "description": "### butterダンス\n* 対象：自身\n* SP：8\n* 3ターン回避率大アップ\n* 回避成功時、SPを3回復\n---",
+      "uniqueFoodId": "food_butter",
+      "uniqueFoodName": "バター",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_cheese_01",
+      "name": "チー牛のいかり",
+      "system": "dairy",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 9,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.5
+        }
+      ],
+      "isExclusive": true,
+      "description": "### チー牛のいかり\n* 対象：敵単体\n* 基本威力：2.5倍\n* SP：9\n* 命中：95%\n* HP50%以下：3.5倍\n* HP25%以下：4.0倍\n---",
+      "uniqueFoodId": "food_cheese",
+      "uniqueFoodName": "チーズ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.5
+    },
+    {
+      "id": "move_exclusive_food_fresh_cream_01",
+      "name": "意外とぬるい",
+      "system": "dairy",
+      "rank": "D",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "debuff",
+      "spCost": 11,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "accuracyModifier",
+          "target": "singleEnemy",
+          "accuracyDelta": -10,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 意外とぬるい\n* 対象：敵全体\n* SP：11\n* 攻撃-1\n* 防御-1\n* 3ターン回復量25%低下\n---",
+      "uniqueFoodId": "food_fresh_cream",
+      "uniqueFoodName": "生クリーム",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_butter_sauce_01",
+      "name": "背徳のソース",
+      "system": "dairy",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.5,
+          "target": "singleAlly"
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 背徳のソース\n* 対象：味方1体\n* SP：10\n* 攻撃+2\n* 次の攻撃威力1.5倍\n* 防御-1\n---",
+      "uniqueFoodId": "food_butter_sauce",
+      "uniqueFoodName": "バターソース",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 1.5
+    },
+    {
+      "id": "move_exclusive_food_cheese_fondue_01",
+      "name": "チーズの沼",
+      "system": "dairy",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 13,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 1.8,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "accuracyModifier",
+          "target": "singleEnemy",
+          "accuracyDelta": -20,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### チーズの沼\n* 対象：敵全体\n* 威力：1.8倍\n* SP：13\n* 攻撃-1\n* 命中率低下\n---",
+      "uniqueFoodId": "food_cheese_fondue",
+      "uniqueFoodName": "チーズフォンデュ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 1.8
+    },
+    {
+      "id": "move_exclusive_food_butter_grilled_scallop_01",
+      "name": "ホタテバタースメル",
+      "system": "dairy",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 16,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ホタテバタースメル\n* 対象：味方全体\n* SP：16\n* 攻撃+2\n* HP1/4回復\n---",
+      "uniqueFoodId": "food_butter_grilled_scallop",
+      "uniqueFoodName": "ホタテのバター焼き",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_cheese_dakgalbi_01",
+      "name": "チーズマグマ",
+      "system": "dairy",
+      "rank": "C",
+      "attribute": "heat",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 17,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.7,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### チーズマグマ\n* 対象：敵全体\n* 属性：熱\n* 威力：2.7倍\n* SP：17\n* 30%で防御-1\n---",
+      "uniqueFoodId": "food_cheese_dakgalbi",
+      "uniqueFoodName": "チーズダッカルビ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.7
+    },
+    {
+      "id": "move_exclusive_food_hollandaise_sauce_01",
+      "name": "黄金のソース",
+      "system": "dairy",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "heal",
+      "spCost": 13,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.6666666666666666
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 黄金のソース\n* 対象：味方1体\n* SP：13\n* HP2/3回復\n* 攻撃+1\n* 防御+1\n---",
+      "uniqueFoodId": "food_hollandaise_sauce",
+      "uniqueFoodName": "オランデーズソース",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_choco_cheesecake_01",
+      "name": "極・濃厚スウィート",
+      "system": "dairy",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 21,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 極・濃厚スウィート\n* 対象：味方全体\n* SP：21\n* HP1/2回復\n* 攻撃+2\n---",
+      "uniqueFoodId": "food_choco_cheesecake",
+      "uniqueFoodName": "チョコチーズケーキ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_asparagus_hollandaise_sauce_01",
+      "name": "アスパラガス・オランデーズソース",
+      "system": "dairy",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 20,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### アスパラガス・オランデーズソース\n* 対象：味方全体\n* SP：20\n* HP1/2回復\n* 防御+2\n---",
+      "uniqueFoodId": "food_asparagus_hollandaise_sauce",
+      "uniqueFoodName": "アスパラガス・オランデーズソース",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_fettuccine_alfredo_01",
+      "name": "フェットチーネ・アルフレード",
+      "system": "dairy",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 20,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "allAllies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### フェットチーネ・アルフレード\n* 対象：敵全体＋味方全体\n* 威力：3.0倍\n* SP：20\n* 味方全体HP1/3回復\n---",
+      "uniqueFoodId": "food_fettuccine_alfredo",
+      "uniqueFoodName": "フェットチーネ・アルフレード",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3
+    },
+    {
+      "id": "move_exclusive_food_creme_brulee_01",
+      "name": "灼熱カラメリゼ",
+      "system": "dairy",
+      "rank": "S",
+      "attribute": "heat",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 23,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 4.5,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "allAllies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：灼熱カラメリゼ\n* 対象：敵全体＋味方全体\n* 属性：熱\n* 威力：4.5倍\n* SP：23\n* 味方全体HP1/3回復",
+      "uniqueFoodId": "food_creme_brulee",
+      "uniqueFoodName": "クレームブリュレ",
+      "uniqueTier": "lv1",
+      "baseDamageMultiplier": 4.5
+    },
+    {
+      "id": "move_exclusive_food_creme_brulee_02",
+      "name": "Crème de la Crème",
+      "system": "dairy",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 30,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.5
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：Crème de la Crème\n* 対象：味方全体\n* SP：30\n* HP全回復\n* SP1/2回復\n* 攻撃+2\n* 防御+2\n---\n# 🥚 タマゴ系統",
+      "uniqueFoodId": "food_creme_brulee",
+      "uniqueFoodName": "クレームブリュレ",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "id": "move_exclusive_food_egg_01",
+      "name": "レンチン大爆発！",
+      "system": "egg",
+      "rank": "D",
+      "attribute": "heat",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 95,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2.8,
+          "target": "allEnemies"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### レンチン大爆発！\n* 対象：敵全体\n* 属性：熱\n* 威力：2.8倍\n* SP：10\n* 命中：95%\n* 使用者も最大HPの20%ダメージを受ける\n---",
+      "uniqueFoodId": "food_egg",
+      "uniqueFoodName": "タマゴ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2.8
+    },
+    {
+      "id": "move_exclusive_food_fried_egg_01",
+      "name": "味付け戦争",
+      "system": "egg",
+      "rank": "D",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 11,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "defense",
+          "stages": -1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allEnemies",
+          "stat": "attack",
+          "stages": -1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 味付け戦争\n* 対象：敵全体\n* 基本威力：2.0倍\n* SP：11\n* 命中：100%\n* 使用時にランダムで味付けが決まる\n#### 醤油\n* 敵全体防御-1\n#### 塩\n* 威力2.5倍\n#### ソース\n* 敵全体攻撃-1\n---",
+      "uniqueFoodId": "food_fried_egg",
+      "uniqueFoodName": "目玉焼き",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 2
+    },
+    {
+      "id": "move_exclusive_food_boiled_egg_01",
+      "name": "美肌のススメ",
+      "system": "egg",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "heal",
+      "spCost": 9,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "all"
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 美肌のススメ\n* 対象：味方1体\n* SP：9\n* HP1/2回復\n* 弱体効果すべて解除\n* 防御+1\n---",
+      "uniqueFoodId": "food_boiled_egg",
+      "uniqueFoodName": "ゆで卵",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_egg_sandwich_01",
+      "name": "たまごぎっしり",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 11,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3,
+          "target": "self"
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### たまごぎっしり\n* 対象：敵単体\n* 威力：3.0倍\n* SP：11\n* 自身HP1/3回復\n---",
+      "uniqueFoodId": "food_egg_sandwich",
+      "uniqueFoodName": "たまごサンド",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3
+    },
+    {
+      "id": "move_exclusive_food_tkg_01",
+      "name": "TKG！TKG！",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "buff",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.3333333333333333
+        }
+      ],
+      "isExclusive": true,
+      "description": "### TKG！TKG！\n* 対象：自身\n* SP：8\n* 攻撃+2\n* SPを最大SPの1/3回復\n---",
+      "uniqueFoodId": "food_tkg",
+      "uniqueFoodName": "TKG",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_poached_egg_01",
+      "name": "ポーチドダイブ",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 12,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "defense",
+          "stages": -2,
+          "durationTurns": 3,
+          "chance": 0.3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ポーチドダイブ\n* 対象：敵単体\n* 威力：3.5倍\n* SP：12\n* 30%で防御-2\n---",
+      "uniqueFoodId": "food_poached_egg",
+      "uniqueFoodName": "ポーチドエッグ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.5
+    },
+    {
+      "id": "move_exclusive_food_ham_egg_01",
+      "name": "ハムエッグモーニング",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 14,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ハムエッグモーニング\n* 対象：味方全体\n* SP：14\n* HP1/3回復\n* 攻撃+1\n---",
+      "uniqueFoodId": "food_ham_egg",
+      "uniqueFoodName": "ハムエッグ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_omurice_01",
+      "name": "おいしくな～れ♡",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "heal",
+      "spCost": 16,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### おいしくな～れ♡\n* 対象：味方1体\n* SP：16\n* HP全回復\n* 攻撃+1\n---",
+      "uniqueFoodId": "food_omurice",
+      "uniqueFoodName": "オムライス",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_tsukimi_burger_01",
+      "name": "月が綺麗ですね",
+      "system": "egg",
+      "rank": "C",
+      "attribute": "none",
+      "target": "self",
+      "role": "attack",
+      "spCost": 13,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.5,
+          "target": "self"
+        },
+        {
+          "type": "statStage",
+          "target": "singleEnemy",
+          "stat": "attack",
+          "stages": -2,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "target": "self",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 月が綺麗ですね\n* 対象：敵単体\n* 威力：3.5倍\n* SP：13\n* 敵攻撃-2\n* 自身HP1/4回復\n---",
+      "uniqueFoodId": "food_tsukimi_burger",
+      "uniqueFoodName": "月見バーガー",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.5
+    },
+    {
+      "id": "move_exclusive_food_croque_madame_01",
+      "name": "ボンジュール、マダム",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 20,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ボンジュール、マダム\n* 対象：味方全体\n* SP：20\n* HP1/2回復\n* 攻撃+1\n* 防御+1\n---",
+      "uniqueFoodId": "food_croque_madame",
+      "uniqueFoodName": "クロックマダム",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_matsutake_chawanmushi_01",
+      "name": "秋、香る",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 22,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.6666666666666666
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.25
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 秋、香る\n* 対象：味方全体\n* SP：22\n* HP2/3回復\n* SP1/4回復\n---",
+      "uniqueFoodId": "food_matsutake_chawanmushi",
+      "uniqueFoodName": "松茸の茶碗蒸し",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_beef_stew_omurice_01",
+      "name": "ＤＲＥＡＭ",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 22,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.2,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "allAllies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ＤＲＥＡＭ\n* 対象：敵全体＋味方全体\n* 威力：3.2倍\n* SP：22\n* 味方全体HP1/3回復\n* 味方全体攻撃+1\n---",
+      "uniqueFoodId": "food_beef_stew_omurice",
+      "uniqueFoodName": "ビーフシチュー・オムライス",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.2
+    },
+    {
+      "id": "move_exclusive_food_eggs_benedict_01",
+      "name": "レボリューション",
+      "system": "egg",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 22,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "all"
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### レボリューション\n* 対象：味方全体\n* SP：22\n* 弱体効果すべて解除\n* 攻撃+2\n* 防御+2\n* HP1/3回復\n---",
+      "uniqueFoodId": "food_eggs_benedict",
+      "uniqueFoodName": "エッグベネディクト",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_egg_royale_01",
+      "name": "ロイヤルエッグ",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 23,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.6666666666666666
+          }
+        },
+        {
+          "type": "barrier",
+          "target": "self",
+          "hpRatio": 0.5
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：ロイヤルエッグ\n* 対象：味方全体\n* SP：23\n* HP2/3回復\n* 最大HP50%分のバリア付与",
+      "uniqueFoodId": "food_egg_royale",
+      "uniqueFoodName": "エッグロワイヤル",
+      "uniqueTier": "lv1"
+    },
+    {
+      "id": "move_exclusive_food_egg_royale_02",
+      "name": "エッグロワイヤル",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 30,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 5,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "allAllies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：エッグロワイヤル\n* 対象：敵全体＋味方全体\n* 威力：5.0倍\n* SP：30\n* 味方全体HP全回復\n---\n# 🍰 スイーツ系統",
+      "uniqueFoodId": "food_egg_royale",
+      "uniqueFoodName": "エッグロワイヤル",
+      "uniqueTier": "highLevel",
+      "baseDamageMultiplier": 5
+    },
+    {
+      "id": "move_exclusive_food_jelly_01",
+      "name": "ぷるぷるバリア",
+      "system": "sweet",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "support",
+      "spCost": 10,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "barrier",
+          "target": "self",
+          "hpRatio": 0.4
+        },
+        {
+          "type": "barrier",
+          "target": "self",
+          "hpRatio": 0.5
+        },
+        {
+          "type": "barrier",
+          "target": "self",
+          "hpRatio": 0.4
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ぷるぷるバリア\n* 対象：味方1体\n* SP：10\n* 最大HP50%分のバリアを付与\n* 3ターンまたはバリア破壊まで継続\n---",
+      "uniqueFoodId": "food_jelly",
+      "uniqueFoodName": "ゼリー",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_chocolate_01",
+      "name": "カカオエフェクト",
+      "system": "sweet",
+      "rank": "D",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "buff",
+      "spCost": 8,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.25
+        }
+      ],
+      "isExclusive": true,
+      "description": "### カカオエフェクト\n* 対象：味方1体\n* SP：8\n* 攻撃+2\n* SP1/4回復\n---",
+      "uniqueFoodId": "food_chocolate",
+      "uniqueFoodName": "チョコレート",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_fruit_platter_01",
+      "name": "フルーツバスケット",
+      "system": "sweet",
+      "rank": "D",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 15,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "one"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### フルーツバスケット\n* 対象：味方全体\n* SP：15\n* HP1/2回復\n* 弱体効果を1つ解除\n---",
+      "uniqueFoodId": "food_fruit_platter",
+      "uniqueFoodName": "フルーツ盛り合わせ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_pudding_01",
+      "name": "プリンプルリン",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 13,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### プリンプルリン\n* 対象：味方全体\n* SP：13\n* HP1/3回復\n* 防御+1\n---",
+      "uniqueFoodId": "food_pudding",
+      "uniqueFoodName": "プリン",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_cake_01",
+      "name": "ハッピーバースデー！",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleAlly",
+      "role": "heal",
+      "spCost": 0,
+      "accuracy": 100,
+      "oncePerBattle": true,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 1
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ハッピーバースデー！\n* 対象：味方1体\n* SP：0\n* HP全回復\n* SP全回復\n* 1戦につき1回のみ使用可能\n---",
+      "uniqueFoodId": "food_cake",
+      "uniqueFoodName": "ケーキ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_pie_01",
+      "name": "π",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 10,
+      "accuracy": 100,
+      "guaranteedHit": true,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 3.141592
+        }
+      ],
+      "isExclusive": true,
+      "description": "### π\n* 対象：敵単体\n* 威力：3.141592倍\n* SP：10\n* 必中\n---",
+      "uniqueFoodId": "food_pie",
+      "uniqueFoodName": "パイ",
+      "uniqueTier": "normal",
+      "baseDamageMultiplier": 3.141592
+    },
+    {
+      "id": "move_exclusive_food_fruit_jelly_01",
+      "name": "ぷるぷるフルーツ",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 14,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.3333333333333333
+          }
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "one"
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ぷるぷるフルーツ\n* 対象：味方全体\n* SP：14\n* HP1/3回復\n* 弱体効果を1つ解除\n* 防御+1\n---",
+      "uniqueFoodId": "food_fruit_jelly",
+      "uniqueFoodName": "フルーツゼリー",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_pudding_a_la_mode_01",
+      "name": "ア・ラ・モード！",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 17,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### ア・ラ・モード！\n* 対象：味方全体\n* SP：17\n* HP1/2回復\n* 攻撃+1\n---",
+      "uniqueFoodId": "food_pudding_a_la_mode",
+      "uniqueFoodName": "プリンアラモード",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_chocolate_cake_01",
+      "name": "濃厚カカオの誘惑",
+      "system": "sweet",
+      "rank": "C",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 16,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.25
+          }
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 濃厚カカオの誘惑\n* 対象：味方全体\n* SP：16\n* 攻撃+2\n* HP1/4回復\n---",
+      "uniqueFoodId": "food_chocolate_cake",
+      "uniqueFoodName": "チョコケーキ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_sachertorte_01",
+      "name": "キング・ザッハトルテ",
+      "system": "sweet",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 22,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.6666666666666666
+          }
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### キング・ザッハトルテ\n* 対象：味方全体\n* SP：22\n* HP2/3回復\n* 攻撃+2\n---",
+      "uniqueFoodId": "food_sachertorte",
+      "uniqueFoodName": "ザッハトルテ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_panna_cotta_01",
+      "name": "なんてこった！パンナコッタ",
+      "system": "sweet",
+      "rank": "A",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 24,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 0.5
+          }
+        },
+        {
+          "type": "revive",
+          "target": "singleAlly",
+          "hpRatio": 0.5
+        }
+      ],
+      "isExclusive": true,
+      "description": "### なんてこった！パンナコッタ\n* 対象：味方全体\n* SP：24\n* HP1/2回復\n* 戦闘不能の味方がいる場合、1体をHP1/2で復帰させる\n---",
+      "uniqueFoodId": "food_panna_cotta",
+      "uniqueFoodName": "パンナコッタ",
+      "uniqueTier": "normal"
+    },
+    {
+      "id": "move_exclusive_food_birds_nest_sugar_soup_01",
+      "name": "氷砂糖の雫",
+      "system": "sweet",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 24,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "all"
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：氷砂糖の雫\n* 対象：味方全体\n* SP：24\n* HP全回復\n* 弱体効果すべて解除",
+      "uniqueFoodId": "food_birds_nest_sugar_soup",
+      "uniqueFoodName": "燕の巣の氷砂糖煮",
+      "uniqueTier": "lv1"
+    },
+    {
+      "id": "move_exclusive_food_birds_nest_sugar_soup_02",
+      "name": "天上甘露・鳳凰天来",
+      "system": "sweet",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 35,
+      "accuracy": 100,
+      "oncePerBattle": true,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 1
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "all"
+        },
+        {
+          "type": "revive",
+          "target": "allAllies",
+          "hpRatio": 1
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "mode": "setToMax",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "mode": "setToMax",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：天上甘露・鳳凰天来\n* 対象：味方全体\n* SP：35\n* HP全回復\n* SP全回復\n* 弱体効果すべて解除\n* 戦闘不能の味方全員をHP満タンで復帰\n* 攻撃+3\n* 防御+3\n* 1戦につき1回のみ使用可能\n---\n# 👑✨ 黄金上層",
+      "uniqueFoodId": "food_birds_nest_sugar_soup",
+      "uniqueFoodName": "燕の巣の氷砂糖煮",
+      "uniqueTier": "highLevel"
+    },
+    {
+      "id": "move_exclusive_food_golden_egg_01",
+      "name": "黄金卵",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 20,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "barrier",
+          "target": "self",
+          "hpRatio": 0.5
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "stages": 2,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "stages": 2,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：黄金卵\n* 対象：味方全体\n* SP：20\n* HP全回復\n* 最大HP50%分のバリア\n* 攻撃+2\n* 防御+2",
+      "uniqueFoodId": "food_golden_egg",
+      "uniqueFoodName": "金卵",
+      "uniqueTier": "lv1"
+    },
+    {
+      "id": "move_exclusive_food_golden_egg_02",
+      "name": "THE GOLDEN EGG",
+      "system": "egg",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 35,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 7,
+          "target": "allEnemies"
+        },
+        {
+          "type": "healHp",
+          "target": "allAllies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "healSp",
+          "target": "allAllies",
+          "valueType": "maxSpRatio",
+          "amount": 1
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "attack",
+          "mode": "setToMax",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "self",
+          "stat": "defense",
+          "mode": "setToMax",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：THE GOLDEN EGG\n* 対象：敵全体＋味方全体\n* 威力：7.0倍\n* SP：35\n* 味方全体HP全回復\n* 味方全体SP全回復\n* 自身の攻撃+3\n* 自身の防御+3\n---",
+      "uniqueFoodId": "food_golden_egg",
+      "uniqueFoodName": "金卵",
+      "uniqueTier": "highLevel",
+      "baseDamageMultiplier": 7
+    },
+    {
+      "id": "move_exclusive_food_king_of_food_01",
+      "name": "KING OF FOOD",
+      "system": "none",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allAllies",
+      "role": "heal",
+      "spCost": 25,
+      "accuracy": 100,
+      "effects": [
+        {
+          "type": "healHp",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.5
+        },
+        {
+          "type": "cleanse",
+          "target": "self",
+          "mode": "all"
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "attack",
+          "mode": "setToMax",
+          "stages": 1,
+          "durationTurns": 3
+        },
+        {
+          "type": "statStage",
+          "target": "allAllies",
+          "stat": "defense",
+          "mode": "setToMax",
+          "stages": 1,
+          "durationTurns": 3
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：KING OF FOOD\n* 対象：味方全体\n* SP：25\n* HP全回復\n* SP1/2回復\n* 弱体効果すべて解除\n* 攻撃を最大段階まで上昇\n* 防御を最大段階まで上昇",
+      "uniqueFoodId": "food_king_of_food",
+      "uniqueFoodName": "キングオブフード",
+      "uniqueTier": "lv1"
+    },
+    {
+      "id": "move_exclusive_food_king_of_food_02",
+      "name": "究極のフルコース",
+      "system": "none",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 40,
+      "accuracy": 100,
+      "guaranteedHit": true,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 10,
+          "target": "allEnemies",
+          "defenseIgnoreRatio": 0.5
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：究極のフルコース\n* 対象：敵全体\n* 威力：10.0倍\n* SP：40\n* 必中\n* 防御50%無視\n---",
+      "uniqueFoodId": "food_king_of_food",
+      "uniqueFoodName": "キングオブフード",
+      "uniqueTier": "highLevel",
+      "baseDamageMultiplier": 10
+    },
+    {
+      "id": "move_exclusive_food_human_01",
+      "name": "いただきます",
+      "system": "none",
+      "rank": "S",
+      "attribute": "none",
+      "target": "singleEnemy",
+      "role": "attack",
+      "spCost": 30,
+      "accuracy": 100,
+      "guaranteedHit": true,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 15,
+          "defenseIgnoreRatio": 1
+        }
+      ],
+      "isExclusive": true,
+      "description": "### Lv1固有技：いただきます\n* 対象：敵単体\n* 威力：15.0倍\n* SP：30\n* 必中\n* 敵の防御を完全無視する",
+      "uniqueFoodId": "food_human",
+      "uniqueFoodName": "ニンゲン",
+      "uniqueTier": "lv1",
+      "baseDamageMultiplier": 15
+    },
+    {
+      "id": "move_exclusive_food_human_02",
+      "name": "頂点",
+      "system": "none",
+      "rank": "S",
+      "attribute": "none",
+      "target": "allEnemies",
+      "role": "attack",
+      "spCost": 45,
+      "accuracy": 100,
+      "guaranteedHit": true,
+      "priority": 1,
+      "effects": [
+        {
+          "type": "damage",
+          "multiplier": 15,
+          "target": "allEnemies",
+          "defenseIgnoreRatio": 1
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 0.25
+        },
+        {
+          "type": "barrier",
+          "target": "self",
+          "hpRatio": 0.4
+        },
+        {
+          "type": "barrier",
+          "target": "self",
+          "hpRatio": 0.4
+        },
+        {
+          "type": "healHp",
+          "target": "allEnemies",
+          "trigger": "afterDamage",
+          "heal": {
+            "valueType": "maxHpRatio",
+            "amount": 1
+          }
+        },
+        {
+          "type": "healSp",
+          "valueType": "maxSpRatio",
+          "amount": 1
+        }
+      ],
+      "isExclusive": true,
+      "description": "### 高Lv固有技：頂点\n* 対象：敵全体\n* 威力：15.0倍\n* SP：45\n* 必中\n* 敵の防御を完全無視する\n---\n# 固有技の設計思想\n## 基本ランク\n基本ランクであっても単純に弱い技にはしない。\n火力以外の以下の性能によって、高ランクのフードとの差別化を行う。\n* 吸収\n* 先制\n* SP回復\n* バリア\n* 回避\n* ランダム効果\n* 条件付き強化\n* 防御無視\n* 全体支援\n* 弱体解除\n## 人気ランク\n基本ランクより総合性能を高める。\n複数の効果を同時に持つ固有技を増やし、パーティ内での役割を明確にする。\n## 高級ランク\nA～S級相当の性能を基本とする。\n* 高威力\n* 全体攻撃\n* 強力な回復\n* 複数能力強化\n* 防御無視\n* バリア\n* 全体弱体解除\nなど、明確な高級フードらしい性能を持たせる。\n## 黄金ランク\n通常の共通技性能上限を突破してよい。\n* Lv1固有技でもボス級\n* 高Lv固有技はゲーム中でも最上位クラス\n* 6倍以上の攻撃\n* 全体全回復\n* 大規模バフ\n* 復活\n* HP・SP同時全回復\nなどを許可する。\n## 黄金上層\n通常のゲームバランス外の規格外性能とする。\n特に、\n* 金卵\n* キングオブフード\n* ニンゲン\nは、黄金ランクすら明確に上回る最終到達点として設計する。",
+      "uniqueFoodId": "food_human",
+      "uniqueFoodName": "ニンゲン",
+      "uniqueTier": "highLevel",
+      "baseDamageMultiplier": 15
+    }
+  ]
+}

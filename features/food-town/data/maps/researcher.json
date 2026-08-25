@@ -1,0 +1,81 @@
+{
+  "mapId": "researcher",
+  "background": {
+    "src": "/images/maps/food-town/researcher/background.png",
+    "width": 1672,
+    "height": 941
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/food-town/researcher/walkmask.png",
+    "width": 1672,
+    "height": 941
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 1221.0851657722392,
+    "y": 528.9856245452065,
+    "facing": "right"
+  },
+  "playerScale": 1,
+  "playerPerspective": {
+    "enabled": false,
+    "farY": 0,
+    "nearY": 941,
+    "farScale": 0.72,
+    "nearScale": 1
+  },
+  "playerMoveSpeedMultiplier": 1,
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "default",
+      "position": {
+        "x": 1221.0851657722392,
+        "y": 528.9856245452065
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-food-town-outdoor",
+      "position": {
+        "x": 1194.1858172639622,
+        "y": 521.9068003001638
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "food-town-cooking-researcher",
+      "foodId": "food_curry",
+      "position": {
+        "x": 414.60796457158466,
+        "y": 455.28764837638715
+      },
+      "displayName": "料理研究家",
+      "displayScale": 1.5,
+      "dialogueId": "researcher-greeting",
+      "interactionRadius": 90
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "interior-exit",
+      "label": "外へ出る",
+      "bounds": {
+        "x": 1312.0421241131526,
+        "y": 350.1778720211025,
+        "width": 311.82772535019103,
+        "height": 230.02924094960878
+      },
+      "destinationMapId": "food-town-outdoor",
+      "destinationSpawnId": "from-researcher"
+    }
+  ],
+  "eventPoints": [],
+  "safeAreas": []
+}

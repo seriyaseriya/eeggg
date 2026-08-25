@@ -126,26 +126,32 @@ const canAssignIngredients = ({
   return assign(0);
 };
 
-const nextNormalLayerByLayer: Partial<Record<FoodRankLayer["layer"], FoodRankLayer["layer"]>> = {
-  basicLower: "basicMiddle",
-  basicMiddle: "basicUpper",
-  popularLowest: "popularLower",
-  popularLower: "popularMiddle",
-  popularMiddle: "popularUpper",
-  premiumLower: "premiumUpper",
-};
+const isEachParentSystemNormalCookingRule = (
+  rule: NormalCookingRule,
+): rule is Extract<NormalCookingRule, { candidateSource: "eachParentSystem" }> =>
+  rule.candidateSource === "eachParentSystem";
 
-const getNextNormalRankLayer = (
-  foodDefinition: MiracleCookingFoodDefinition,
-): FoodRankLayer | null => {
-  const nextLayer = nextNormalLayerByLayer[foodDefinition.layer];
-  if (!nextLayer) return null;
-
-  return {
-    rank: foodDefinition.rank,
-    layer: nextLayer,
-  } as FoodRankLayer;
-};
+const getNextNormalRankLayers = ({
+  foodDefinition,
+  normalCookingRules,
+}: {
+  foodDefinition: MiracleCookingFoodDefinition;
+  normalCookingRules: readonly NormalCookingRule[];
+}): FoodRankLayer[] =>
+  normalCookingRules
+    .filter(isEachParentSystemNormalCookingRule)
+    .filter(
+      (rule) =>
+        rule.currentRank === foodDefinition.rank &&
+        rule.currentLayer === foodDefinition.layer,
+    )
+    .map(
+      (rule) =>
+        ({
+          rank: rule.nextRank ?? rule.currentRank,
+          layer: rule.nextLayer,
+        }) as FoodRankLayer,
+    );
 
 export const findFoodBySystemRankTier = ({
   foodDefinitions,
@@ -163,7 +169,7 @@ export const findFoodBySystemRankTier = ({
       foodDefinition.system === system &&
       foodDefinition.rank === rank &&
       foodDefinition.layer === layer &&
-      foodDefinition.acquisitionMethods.includes("normalCooking"),
+      foodDefinition.layer !== "popularLowest",
   ) ?? null;
 
 const addCandidate = (
@@ -303,9 +309,11 @@ export const createReincarnationCandidates = ({
 
 export const createNormalCandidates = ({
   foodDefinitions,
+  normalCookingRules,
   parentDefinitions,
 }: {
   foodDefinitions: readonly MiracleCookingFoodDefinition[];
+  normalCookingRules: readonly NormalCookingRule[];
   parentDefinitions: readonly MiracleCookingFoodDefinition[];
 }): MiracleCookingCandidate[] => {
   if (parentDefinitions.length !== 2) return [];
@@ -314,14 +322,18 @@ export const createNormalCandidates = ({
   const candidates: MiracleCookingCandidate[] = [];
   const systems = [parentADefinition.system, parentBDefinition.system];
   const rankLayers = [
-    getNextNormalRankLayer(parentADefinition),
-    getNextNormalRankLayer(parentBDefinition),
+    ...getNextNormalRankLayers({
+      foodDefinition: parentADefinition,
+      normalCookingRules,
+    }),
+    ...getNextNormalRankLayers({
+      foodDefinition: parentBDefinition,
+      normalCookingRules,
+    }),
   ];
 
   for (const system of systems) {
     for (const rankLayer of rankLayers) {
-      if (!rankLayer) continue;
-
       const foodDefinition = findFoodBySystemRankTier({
         foodDefinitions,
         system,
@@ -390,6 +402,7 @@ export const createMiracleCookingCandidates = (input: CreateMiracleCookingCandid
       ...createReincarnationCandidates({ parentDefinitions }),
       ...createNormalCandidates({
         foodDefinitions: input.foodDefinitions,
+        normalCookingRules: input.normalCookingRules,
         parentDefinitions,
       }),
       ...createSpecialCandidates({

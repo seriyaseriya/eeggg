@@ -4,6 +4,7 @@ import { getMiracleCookingKindLabel } from "@/features/cooking/logic/miracleCook
 import { foodCatalog } from "@/features/food/data/foods";
 import { getFoodRankLabel, getFoodSystemLabel } from "@/features/food/logic/foodDisplayLabels";
 import type { FoodId, FoodInstance, FoodInstanceId, FoodMasterSkeleton } from "@/features/food/types";
+import { resolveFoodPortrait } from "@/features/portraits/logic/resolveFoodPortrait";
 import type { MiracleCookingPreview } from "@/features/save/logic/createMiracleCookingPreview";
 
 export type MiracleCookingPreviewPanelProps = {
@@ -42,11 +43,12 @@ export const MiracleCookingPreviewPanel = ({
   preview,
 }: MiracleCookingPreviewPanelProps) => {
   const resultDefinition = getFoodDefinition(preview.resultFoodId);
+  const resultPortrait = resolveFoodPortrait(resultDefinition.id, resultDefinition.name);
 
   return (
     <div className="grid min-h-0 gap-4 overflow-y-auto p-5 lg:grid-cols-[1fr_1fr_1fr]">
       <section className="rounded-[22px] border-2 border-[#d0a263] bg-[#fff9e6] p-4">
-        <h3 className="text-lg font-black">使用する料理</h3>
+        <h3 className="text-lg font-black">使用する親フード</h3>
         <div className="mt-3 grid gap-2">
           {preview.consumedParents.map((parent) => {
             const label = getParentLabel(parent);
@@ -69,14 +71,15 @@ export const MiracleCookingPreviewPanel = ({
       </section>
 
       <section className="rounded-[22px] border-2 border-[#d0a263] bg-[#fff9e6] p-4">
-        <h3 className="text-lg font-black">生まれる料理</h3>
+        <h3 className="text-lg font-black">生まれるフード</h3>
         <div className="mt-3 overflow-hidden rounded-[18px] border-2 border-[#d0a263] bg-[#fff4d4] p-3">
           <Image
-            src={resultDefinition.spritePath}
+            src={resultPortrait.portraitSrc}
             alt={resultDefinition.name}
             width={160}
             height={160}
             className="mx-auto h-28 w-28 object-contain"
+            draggable={false}
           />
           <p className="mt-2 text-center text-2xl font-black">{resultDefinition.name}</p>
           <p className="mt-1 text-center text-xs font-bold text-[#7a4a25]">
@@ -90,7 +93,7 @@ export const MiracleCookingPreviewPanel = ({
         </dl>
         {preview.willInheritHeroIdentity ? (
           <p className="mt-3 rounded-[14px] bg-[#dff0c5] px-3 py-2 text-sm font-black text-[#31582f]">
-            主人公情報を引き継ぎます
+            主人公情報を引き継ぎます。
             {preview.child.heroName ? ` 名前: ${preview.child.heroName}` : ""}
           </p>
         ) : null}

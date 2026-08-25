@@ -1,5 +1,5 @@
 import type { FoodDefinition, FoodInstance, FoodStats } from "@/features/food/types";
-import type { FoodInstanceId, MoveId } from "@/features/game/types/ids";
+import type { FoodInstanceId, MoveId, SkillId } from "@/features/game/types/ids";
 
 export type CreateLevelOneFoodInstanceInput = {
   foodDefinition: Pick<FoodDefinition, "baseStats" | "id" | "levelRewards">;
@@ -7,7 +7,10 @@ export type CreateLevelOneFoodInstanceInput = {
   createdAt: string;
   parentInstanceIds?: readonly FoodInstanceId[];
   inheritedStatBonuses?: FoodStats;
+  foodSystemStatBonuses?: FoodStats;
   knownMoveIds?: readonly MoveId[];
+  knownBenefitIds?: readonly SkillId[];
+  equippedSkillIds?: readonly SkillId[];
   miracleCookingCount?: number;
 };
 
@@ -36,8 +39,11 @@ const getInitialKnownMoveIds = (
 export const createLevelOneFoodInstance = ({
   createdAt,
   foodDefinition,
+  foodSystemStatBonuses = zeroFoodStats(),
   inheritedStatBonuses = zeroFoodStats(),
   instanceId,
+  knownBenefitIds = [],
+  equippedSkillIds = [],
   knownMoveIds = getInitialKnownMoveIds(foodDefinition),
   miracleCookingCount = 0,
   parentInstanceIds = [],
@@ -52,7 +58,10 @@ export const createLevelOneFoodInstance = ({
     stats: foodDefinition.baseStats,
     progressionStatBonuses: zeroFoodStats(),
     inheritedStatBonuses: { ...inheritedStatBonuses },
+    foodSystemStatBonuses: { ...foodSystemStatBonuses },
     knownMoveIds: [...knownMoveIds],
+    knownBenefitIds: [...knownBenefitIds],
+    equippedSkillIds: [...equippedSkillIds],
     modifierIds: [],
     miracleCookingCount,
     parentInstanceIds: [...parentInstanceIds],

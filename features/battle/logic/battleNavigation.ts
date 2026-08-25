@@ -1,13 +1,18 @@
+import type { BattleEngine } from "@/features/battle/types";
+
 export type BattleRequest =
   | {
+      battleEngine?: BattleEngine;
       encounterId: string;
       returnScene: "dungeon";
       dungeonId: string;
       mapId: string;
       enemySymbolId: string;
+      encounterRandomRolls?: readonly number[];
       playerPosition: readonly [number, number, number];
     }
   | {
+      battleEngine?: BattleEngine;
       battleSource: "enemy-symbol" | "sparring" | "boss-gate";
       encounterId: string;
       returnScene: "stage";
@@ -29,14 +34,20 @@ export const createDungeonBattleRequest = ({
   enemySymbolId,
   mapId,
   playerPosition,
+  encounterRandomRolls,
+  battleEngine,
 }: {
+  battleEngine?: BattleEngine;
   dungeonId: string;
   encounterId: string;
   enemySymbolId: string;
   mapId: string;
+  encounterRandomRolls?: readonly number[];
   playerPosition: readonly [number, number, number];
 }): BattleRequest => ({
+  battleEngine,
   encounterId,
+  encounterRandomRolls,
   returnScene: "dungeon",
   dungeonId,
   mapId,
@@ -57,7 +68,9 @@ export const createStageBattleRequest = ({
   sparringVictoryIds,
   stageClearDefinitionId,
   stageId,
+  battleEngine,
 }: {
+  battleEngine?: BattleEngine;
   battleSource: "enemy-symbol" | "sparring" | "boss-gate";
   bossGateId?: string;
   defeatedBossGateIds: readonly string[];
@@ -72,6 +85,7 @@ export const createStageBattleRequest = ({
   stageId: string;
 }): BattleRequest => ({
   battleSource,
+  battleEngine,
   bossGateId,
   defeatedBossGateIds,
   defeatedEnemySymbolIds,

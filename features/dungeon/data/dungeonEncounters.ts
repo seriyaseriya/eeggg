@@ -1,39 +1,122 @@
-import type { BattleRewardDefinition, BattleType } from "@/features/battle/types";
-import { foodId, type FoodId } from "@/features/game/types/ids";
+import type { BattleRewardDefinition, BattleType, EnemyBattleScaling } from "@/features/battle/types";
+import { foodId, type FoodId, type RecipeId, type SkillId } from "@/features/game/types/ids";
+import type { FoodStats } from "@/features/food/types";
 
 export type DungeonEncounterEnemyDefinition = {
   foodId: FoodId;
   experience: number;
+  rewardExperience?: number;
+  rewardFe?: number;
+  inheritedStatBonuses?: FoodStats;
+  battleScaling?: EnemyBattleScaling;
+  equippedSkillIds?: readonly SkillId[];
 };
 
 export type DungeonEncounterDefinition = {
   id: string;
   battleStateType: BattleType;
   enemies: readonly DungeonEncounterEnemyDefinition[];
+  enemyPartyCandidates?: readonly (readonly DungeonEncounterEnemyDefinition[])[];
+  rareEnemyPartyCandidate?: {
+    rollThreshold: number;
+    enemies: readonly DungeonEncounterEnemyDefinition[];
+  };
   rewardDefinition: BattleRewardDefinition;
+  firstVictoryRecipeId?: RecipeId;
 };
+
+const enemyPaceStats = {
+  sakuraRoadNormal: { hp: 300, attack: -4, defense: 6, sp: 0 },
+  princeRa: { hp: 1350, attack: -10, defense: 20, sp: 8 },
+  sushiSparring: { hp: 760, attack: -12, defense: 12, sp: 8 },
+  sakuraRoadMidboss: { hp: 980, attack: -14, defense: 18, sp: 8 },
+  premiumSushiBoss: { hp: 1200, attack: -28, defense: -15, sp: 12 },
+} as const;
+const enemyBattleScaling = {
+  princeRa: { maxHpMultiplier: 1.8 },
+  sushiSparring: { maxHpMultiplier: 1.45, defenseMultiplier: 1.05 },
+} as const;
+const sakuraRoadNormalEnemyReward = (level: number) => ({
+  rewardExperience: 40 + level * 10,
+  rewardFe: 35,
+});
+
+const sakuraRoadEnemy = (targetFoodId: FoodId, level: 2 | 3 | 4): DungeonEncounterEnemyDefinition => {
+  const experienceByLevel = { 2: 18, 3: 42, 4: 72 } as const;
+  return {
+    foodId: targetFoodId,
+    experience: experienceByLevel[level],
+    inheritedStatBonuses: enemyPaceStats.sakuraRoadNormal,
+    ...sakuraRoadNormalEnemyReward(level),
+  };
+};
+
+const sakuraRoadEnemyCandidates = [
+  sakuraRoadEnemy(foodId("food_white_rice"), 2),
+  sakuraRoadEnemy(foodId("food_fish"), 3),
+  sakuraRoadEnemy(foodId("food_udon"), 4),
+  sakuraRoadEnemy(foodId("food_vegetables"), 2),
+] as const;
 
 export const dungeonEncounterDefinitions = [
   {
     id: "sakura-road-normal-1",
     battleStateType: "normal",
-    enemies: [{ foodId: foodId("food_jelly"), experience: 0 }],
-    rewardDefinition: { partyExperience: 80, earnedFe: 40 },
+    enemies: [sakuraRoadEnemyCandidates[0]],
+    enemyPartyCandidates: [
+      [sakuraRoadEnemyCandidates[0]],
+      [sakuraRoadEnemyCandidates[1]],
+      [sakuraRoadEnemyCandidates[2]],
+      [sakuraRoadEnemyCandidates[3]],
+      [sakuraRoadEnemyCandidates[0], sakuraRoadEnemyCandidates[2]],
+      [sakuraRoadEnemyCandidates[1], sakuraRoadEnemyCandidates[3]],
+    ],
+    rewardDefinition: { partyExperience: 60, earnedFe: 35 },
   },
   {
     id: "sakura-road-normal-2",
     battleStateType: "normal",
-    enemies: [
-      { foodId: foodId("food_chicken"), experience: 90 },
-      { foodId: foodId("food_fish"), experience: 90 },
+    enemies: [sakuraRoadEnemyCandidates[1], sakuraRoadEnemyCandidates[2]],
+    enemyPartyCandidates: [
+      [sakuraRoadEnemyCandidates[0]],
+      [sakuraRoadEnemyCandidates[1], sakuraRoadEnemyCandidates[2]],
+      [sakuraRoadEnemyCandidates[0], sakuraRoadEnemyCandidates[2], sakuraRoadEnemyCandidates[3]],
+      [sakuraRoadEnemyCandidates[1], sakuraRoadEnemyCandidates[3]],
     ],
-    rewardDefinition: { partyExperience: 120, earnedFe: 70 },
+    rareEnemyPartyCandidate: {
+      rollThreshold: 0.05,
+      enemies: [{
+        foodId: foodId("food_chikuzenni"),
+        experience: 110,
+        rewardExperience: 120,
+        rewardFe: 50,
+      }],
+    },
+    rewardDefinition: { partyExperience: 130, earnedFe: 70 },
   },
   {
-    id: "sakura-road-normal-3",
+    id: "sakura-road-midboss-conveyor-sushi",
+    battleStateType: "boss",
+    enemies: [{
+      foodId: foodId("food_conveyor_belt_sushi"),
+      experience: 398,
+      inheritedStatBonuses: enemyPaceStats.sakuraRoadMidboss,
+      rewardExperience: 500,
+      rewardFe: 300,
+    }],
+    rewardDefinition: { partyExperience: 500, earnedFe: 300 },
+    firstVictoryRecipeId: "recipe_food_vinegared-rice" as RecipeId,
+  },
+  {
+    id: "sakura-town-prince-ra-first-battle",
     battleStateType: "normal",
-    enemies: [{ foodId: foodId("food_toast"), experience: 220 }],
-    rewardDefinition: { partyExperience: 180, earnedFe: 110 },
+    enemies: [{
+      foodId: foodId("food_ramen"),
+      experience: 86,
+      inheritedStatBonuses: enemyPaceStats.princeRa,
+      battleScaling: enemyBattleScaling.princeRa,
+    }],
+    rewardDefinition: { partyExperience: 0, earnedFe: 0 },
   },
   {
     id: "sakura-shopping-white-rice",
@@ -204,9 +287,27 @@ export const dungeonEncounterDefinitions = [
     rewardDefinition: { partyExperience: 155, earnedFe: 82 },
   },
   {
+    id: "sakura-town-premium-tuna-sushi-battle",
+    battleStateType: "normal",
+    enemies: [{ foodId: foodId("food_conveyor_belt_sushi"), experience: 170, inheritedStatBonuses: enemyPaceStats.sushiSparring, battleScaling: enemyBattleScaling.sushiSparring }],
+    rewardDefinition: { partyExperience: 160, earnedFe: 80 },
+  },
+  {
+    id: "sakura-town-premium-egg-sushi-battle",
+    battleStateType: "normal",
+    enemies: [{ foodId: foodId("food_egg_sushi"), experience: 170, inheritedStatBonuses: enemyPaceStats.sushiSparring, battleScaling: enemyBattleScaling.sushiSparring }],
+    rewardDefinition: { partyExperience: 160, earnedFe: 80 },
+  },
+  {
+    id: "sakura-town-premium-salmon-roe-sushi-battle",
+    battleStateType: "normal",
+    enemies: [{ foodId: foodId("food_salmon_roe_sushi"), experience: 170, inheritedStatBonuses: enemyPaceStats.sushiSparring, battleScaling: enemyBattleScaling.sushiSparring }],
+    rewardDefinition: { partyExperience: 160, earnedFe: 80 },
+  },
+  {
     id: "sakura-stage-boss-premium-sushi",
     battleStateType: "boss",
-    enemies: [{ foodId: foodId("food_premium_sushi"), experience: 260 }],
+    enemies: [{ foodId: foodId("food_premium_sushi"), experience: 260, inheritedStatBonuses: enemyPaceStats.premiumSushiBoss }],
     rewardDefinition: { partyExperience: 240, earnedFe: 150 },
   },
 ] as const satisfies readonly DungeonEncounterDefinition[];
@@ -240,4 +341,29 @@ export const getDungeonEncounterDefinition = (
   const definition = definitions.find((candidate) => candidate.id === encounterId);
   if (!definition) throw new RangeError(`DungeonEncounterDefinition not found: ${encounterId}.`);
   return definition;
+};
+
+const assertRandomRoll = (roll: number, label: string) => {
+  if (!Number.isFinite(roll) || roll < 0 || roll >= 1) {
+    throw new RangeError(`${label} must be >= 0 and < 1: ${roll}.`);
+  }
+};
+
+export const resolveDungeonEncounterEnemies = (
+  encounter: DungeonEncounterDefinition,
+  randomRolls: readonly number[] = [],
+): readonly DungeonEncounterEnemyDefinition[] => {
+  const rareRoll = randomRolls[0] ?? 1;
+  const partyRoll = randomRolls[1] ?? 0;
+  assertRandomRoll(rareRoll, "Dungeon encounter rare roll");
+  assertRandomRoll(partyRoll, "Dungeon encounter party roll");
+
+  if (encounter.rareEnemyPartyCandidate && rareRoll < encounter.rareEnemyPartyCandidate.rollThreshold) {
+    return encounter.rareEnemyPartyCandidate.enemies;
+  }
+  if (encounter.enemyPartyCandidates && encounter.enemyPartyCandidates.length > 0) {
+    const index = Math.min(encounter.enemyPartyCandidates.length - 1, Math.floor(partyRoll * encounter.enemyPartyCandidates.length));
+    return encounter.enemyPartyCandidates[index];
+  }
+  return encounter.enemies;
 };

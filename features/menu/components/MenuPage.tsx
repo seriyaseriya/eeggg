@@ -1,8 +1,17 @@
 ﻿"use client";
 
-import Image from "next/image";
-import type { FoodId, FoodInstanceId } from "@/features/game/types/ids";
+import { AdventureDiaryPage, type AdventureDiaryPageData } from "@/features/adventure-diary/components/AdventureDiaryPage";
+import { EncyclopediaPage, type EncyclopediaPageData } from "@/features/encyclopedia/components/EncyclopediaPage";
+import { MenuOptionsPanel } from "@/features/menu/components/MenuOptionsPanel";
+import { OwnedFoodPage, type OwnedFoodPageData } from "@/features/owned-food/components/OwnedFoodPage";
+import {
+  SkillEquipmentEditor,
+  type SkillEquipmentEditorProps,
+} from "@/features/skills/components/SkillEquipmentEditor";
+import type { FoodInstanceId } from "@/features/game/types/ids";
 import type { MenuTabDefinition } from "@/features/menu/components/MenuTabs";
+import { RECIPE_MAP_DEFINITION, createRecipeMapViewModel, type RecipeMapNodeId } from "@/features/recipe-map";
+import type { RecipeMapProgressSnapshot } from "@/features/recipe-map/logic/recipeMapTypes";
 
 export type MenuFormationFoodViewModel = {
   instanceId: FoodInstanceId;
@@ -26,63 +35,13 @@ export type MenuFormationPageData = {
   onSetCursorIndex: (index: number) => void;
 };
 
-export type MenuFoodListItemViewModel = {
-  instanceId: FoodInstanceId;
-  name: string;
-  level: number;
-  rank: string;
-  system: string;
-  spritePath: string;
-  isPartyMember: boolean;
-  isCursor: boolean;
-};
+export type MenuFoodListPageData = OwnedFoodPageData;
 
-export type MenuFoodDetailViewModel = MenuFoodListItemViewModel & {
-  experience: number;
-  hp: number;
-  attack: number;
-  defense: number;
-  sp: number;
-  knownMoveNames: readonly string[];
-  miracleCookingCount: number;
-};
+export type MenuEncyclopediaPageData = EncyclopediaPageData;
 
-export type MenuFoodListPageData = {
-  foods: readonly MenuFoodListItemViewModel[];
-  detail: MenuFoodDetailViewModel | null;
-  isDetailOpen: boolean;
-  onOpenDetail: (instanceId: FoodInstanceId) => void;
-  onSetCursorIndex: (index: number) => void;
-};
-
-export type MenuEncyclopediaItemViewModel = {
-  foodId: FoodId;
-  encyclopediaNo: number;
-  name: string;
-  spritePath: string;
-  isDiscovered: boolean;
-  isCursor: boolean;
-};
-
-export type MenuEncyclopediaDetailViewModel = {
-  foodId: FoodId;
-  encyclopediaNo: number;
-  name: string;
-  spritePath: string;
-  rank: string;
-  system: string;
-  description: string;
-  normalRecipeName: string | null;
-};
-
-export type MenuEncyclopediaPageData = {
-  foods: readonly MenuEncyclopediaItemViewModel[];
-  detail: MenuEncyclopediaDetailViewModel | null;
-  discoveredCount: number;
-  totalCount: number;
-  isDetailOpen: boolean;
-  onOpenDetail: (foodId: FoodId) => void;
-  onSetCursorIndex: (index: number) => void;
+export type MenuRecipeMapPageData = {
+  progress: RecipeMapProgressSnapshot;
+  onWarp: (nodeId: RecipeMapNodeId) => void;
 };
 
 export type MenuSavePageData = {
@@ -95,22 +54,21 @@ export type MenuSavePageData = {
   onSave: () => void;
 };
 
+export type MenuSkillEquipmentPageData = SkillEquipmentEditorProps;
+
 export type MenuPageProps = {
+  adventureDiary?: AdventureDiaryPageData;
   encyclopedia?: MenuEncyclopediaPageData;
   foodList?: MenuFoodListPageData;
   formation?: MenuFormationPageData;
+  recipeMap?: MenuRecipeMapPageData;
   save?: MenuSavePageData;
+  skills?: MenuSkillEquipmentPageData;
   tab: MenuTabDefinition;
 };
 
 const pageClassName =
-  "flex min-h-[22rem] flex-col rounded-[18px] border-2 border-[#d1a467] bg-[#fff8dc] p-5 shadow-inner";
-
-const FoodPortrait = ({ name, spritePath }: { name: string; spritePath: string }) => (
-  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[18px] border-2 border-[#d0a263] bg-[#fff1bd]">
-    <Image src={spritePath} alt={name} width={64} height={64} className="h-full w-full object-contain" />
-  </div>
-);
+  "flex min-h-0 flex-col rounded-[18px] border-2 border-[#d1a467] bg-[#fff8dc] p-5 shadow-inner";
 
 const FoodSummaryCard = ({
   food,
@@ -212,138 +170,6 @@ const FormationPage = ({ formation }: { formation: MenuFormationPageData }) => (
   </>
 );
 
-const FoodListPage = ({ foodList }: { foodList: MenuFoodListPageData }) => (
-  <>
-    <section className={pageClassName}>
-      <p className="text-xs font-black tracking-[0.18em] text-[#9b6a37]">フード</p>
-      <h2 className="mt-2 text-3xl font-black text-[#4f2c17]">フード一覧</h2>
-      <div className="mt-5 grid max-h-[30rem] gap-3 overflow-auto pr-1">
-        {foodList.foods.map((food, index) => (
-          <button
-            key={food.instanceId}
-            type="button"
-            onClick={() => foodList.onOpenDetail(food.instanceId)}
-            onMouseEnter={() => foodList.onSetCursorIndex(index)}
-            className={`flex items-center gap-3 rounded-[16px] border-2 p-3 text-left text-sm font-bold transition ${
-              food.isCursor ? "border-[#31582f] bg-[#dff0c5] ring-4 ring-[#ffd36a]" : "border-[#d0a263] bg-[#fff4d4]"
-            }`}
-          >
-            <FoodPortrait name={food.name} spritePath={food.spritePath} />
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-base font-black text-[#4f2c17]">
-                {food.isPartyMember ? "★" : ""}{food.name}
-              </span>
-              <span className="mt-1 block text-xs text-[#7a4a25]">Lv.{food.level} / {food.rank} / {food.system}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-    </section>
-    <section className={pageClassName}>
-      <p className="text-xs font-black tracking-[0.18em] text-[#9b6a37]">詳細</p>
-      <h2 className="mt-2 text-3xl font-black text-[#4f2c17]">フード詳細</h2>
-      {foodList.detail ? (
-        <article className="mt-5 grid gap-4">
-          <div className="flex items-center gap-4 rounded-[18px] border-2 border-[#d0a263] bg-[#fff4d4] p-4">
-            <FoodPortrait name={foodList.detail.name} spritePath={foodList.detail.spritePath} />
-            <div>
-              <h3 className="text-2xl font-black">{foodList.detail.name}</h3>
-              <p className="mt-1 text-sm font-bold text-[#7a4a25]">Lv.{foodList.detail.level} / {foodList.detail.rank} / {foodList.detail.system}</p>
-              {foodList.detail.isPartyMember ? <p className="mt-2 text-sm font-black text-[#31582f]">パーティ中</p> : null}
-            </div>
-          </div>
-          <dl className="grid grid-cols-[auto_1fr_auto_1fr] gap-x-3 gap-y-2 rounded-[18px] border-2 border-[#d0a263] bg-[#fff9e6] p-4 text-sm font-bold">
-            <dt>経験値</dt><dd>{foodList.detail.experience}</dd>
-            <dt>ミラクル調理回数</dt><dd>{foodList.detail.miracleCookingCount}</dd>
-            <dt>HP</dt><dd>{foodList.detail.hp}</dd>
-            <dt>攻撃</dt><dd>{foodList.detail.attack}</dd>
-            <dt>防御</dt><dd>{foodList.detail.defense}</dd>
-            <dt>SP</dt><dd>{foodList.detail.sp}</dd>
-          </dl>
-          <div className="rounded-[18px] border-2 border-[#d0a263] bg-[#fff9e6] p-4">
-            <h4 className="text-base font-black">覚えている技</h4>
-            {foodList.detail.knownMoveNames.length > 0 ? (
-              <ul className="mt-3 grid gap-2 text-sm font-bold">
-                {foodList.detail.knownMoveNames.map((moveName) => <li key={moveName} className="rounded-[12px] bg-[#fff1bd] px-3 py-2">{moveName}</li>)}
-              </ul>
-            ) : (
-              <p className="mt-3 text-sm font-bold text-[#7a4a25]">まだ技を覚えていません。</p>
-            )}
-          </div>
-        </article>
-      ) : (
-        <p className="mt-5 rounded-[16px] border-2 border-dashed border-[#d0a263] bg-[#fff1bd] px-4 py-8 text-center text-sm font-black text-[#7a4a25]">
-          左の一覧からフードを選ぶと詳細を確認できます。
-        </p>
-      )}
-    </section>
-  </>
-);
-
-const EncyclopediaPage = ({ encyclopedia }: { encyclopedia: MenuEncyclopediaPageData }) => (
-  <>
-    <section className={pageClassName}>
-      <p className="text-xs font-black tracking-[0.18em] text-[#9b6a37]">図鑑</p>
-      <div className="mt-2 flex items-end justify-between gap-3">
-        <h2 className="text-3xl font-black text-[#4f2c17]">図鑑</h2>
-        <p className="rounded-full border-2 border-[#d0a263] bg-[#fff1bd] px-3 py-1 text-sm font-black">
-          {encyclopedia.discoveredCount} / {encyclopedia.totalCount}
-        </p>
-      </div>
-      <div className="mt-5 grid max-h-[30rem] gap-3 overflow-auto pr-1">
-        {encyclopedia.foods.map((food, index) => (
-          <button
-            key={food.foodId}
-            type="button"
-            onClick={() => encyclopedia.onOpenDetail(food.foodId)}
-            onMouseEnter={() => encyclopedia.onSetCursorIndex(index)}
-            className={`flex items-center gap-3 rounded-[16px] border-2 p-3 text-left text-sm font-bold transition ${
-              food.isCursor ? "border-[#31582f] bg-[#dff0c5] ring-4 ring-[#ffd36a]" : "border-[#d0a263] bg-[#fff4d4]"
-            }`}
-          >
-            {food.isDiscovered ? (
-              <FoodPortrait name={food.name} spritePath={food.spritePath} />
-            ) : (
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[18px] border-2 border-[#d0a263] bg-[#e0cda4] text-lg font-black">？？？</div>
-            )}
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs font-black text-[#8a5d30]">No.{food.encyclopediaNo}</span>
-              <span className="block truncate text-base font-black text-[#4f2c17]">{food.isDiscovered ? food.name : "？？？"}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-    </section>
-    <section className={pageClassName}>
-      <p className="text-xs font-black tracking-[0.18em] text-[#9b6a37]">詳細</p>
-      <h2 className="mt-2 text-3xl font-black text-[#4f2c17]">図鑑詳細</h2>
-      {encyclopedia.detail ? (
-        <article className="mt-5 grid gap-4">
-          <div className="flex items-center gap-4 rounded-[18px] border-2 border-[#d0a263] bg-[#fff4d4] p-4">
-            <FoodPortrait name={encyclopedia.detail.name} spritePath={encyclopedia.detail.spritePath} />
-            <div>
-              <p className="text-sm font-black text-[#8a5d30]">No.{encyclopedia.detail.encyclopediaNo}</p>
-              <h3 className="text-2xl font-black">{encyclopedia.detail.name}</h3>
-              <p className="mt-1 text-sm font-bold text-[#7a4a25]">{encyclopedia.detail.rank} / {encyclopedia.detail.system}</p>
-            </div>
-          </div>
-          <p className="rounded-[18px] border-2 border-[#d0a263] bg-[#fff9e6] p-4 text-sm font-bold leading-7">
-            {encyclopedia.detail.description}
-          </p>
-          <div className="rounded-[18px] border-2 border-[#d0a263] bg-[#fff9e6] p-4 text-sm font-bold">
-            <p className="text-base font-black">通常調理レシピ</p>
-            <p className="mt-2">{encyclopedia.detail.normalRecipeName ?? "なし"}</p>
-          </div>
-        </article>
-      ) : (
-        <p className="mt-5 rounded-[16px] border-2 border-dashed border-[#d0a263] bg-[#fff1bd] px-4 py-12 text-center text-3xl font-black text-[#7a4a25]">
-          ？？？
-        </p>
-      )}
-    </section>
-  </>
-);
-
 const SavePage = ({ save }: { save: MenuSavePageData }) => (
   <>
     <section className={pageClassName}>
@@ -386,11 +212,67 @@ const SavePage = ({ save }: { save: MenuSavePageData }) => (
   </>
 );
 
-export const MenuPage = ({ encyclopedia, foodList, formation, save, tab }: MenuPageProps) => {
+const SkillPage = ({ skills }: { skills: MenuSkillEquipmentPageData }) => (
+  <section className={`${pageClassName} lg:col-span-2`}>
+    <SkillEquipmentEditor {...skills} />
+  </section>
+);
+
+const OptionsPage = () => (
+  <section className={`${pageClassName} lg:col-span-2`}>
+    <p className="text-xs font-black tracking-[0.18em] text-[#9b6a37]">オプション</p>
+    <h2 className="mt-2 text-3xl font-black text-[#4f2c17]">オプション</h2>
+    <div className="mt-5 min-h-0">
+      <MenuOptionsPanel />
+    </div>
+  </section>
+);
+
+const RecipeMapWarpPage = ({ recipeMap }: { recipeMap: MenuRecipeMapPageData }) => {
+  const viewModel = createRecipeMapViewModel({
+    definition: RECIPE_MAP_DEFINITION,
+    progress: recipeMap.progress,
+    selectedNodeId: recipeMap.progress.currentNodeId,
+  });
+
+  return (
+    <section className={`${pageClassName} lg:col-span-2`}>
+      <p className="text-xs font-black tracking-[0.18em] text-[#9b6a37]">レシピマップ</p>
+      <h2 className="mt-2 text-3xl font-black text-[#4f2c17]">ワープ</h2>
+      <div className="mt-5 grid gap-3 overflow-y-auto pr-1 sm:grid-cols-3">
+        {viewModel.nodes.filter((node) => node.warpAllowed).map((node) => {
+          const canWarp = viewModel.warpNodeIds.includes(node.id);
+          return (
+            <button
+              key={node.id}
+              type="button"
+              disabled={!canWarp}
+              onClick={() => {
+                if (canWarp && window.confirm(`${node.displayName}へ移動しますか？`)) recipeMap.onWarp(node.id);
+              }}
+              className={`min-h-28 rounded-[18px] border-2 p-4 text-left transition ${
+                canWarp ? "border-[#31582f] bg-[#dff0c5]" : "border-[#d0a263] bg-[#fff4d4] opacity-60"
+              }`}
+            >
+              <span className="block text-lg font-black">{canWarp ? node.displayName : "？？？"}</span>
+              <span className="mt-2 block text-xs font-bold text-[#7a4a25]">{canWarp ? "ワープ" : "ワープ不可"}</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+};
+
+export const MenuPage = ({ adventureDiary, encyclopedia, foodList, formation, recipeMap, save, skills, tab }: MenuPageProps) => {
   if (tab.id === "formation" && formation) return <FormationPage formation={formation} />;
-  if (tab.id === "foods" && foodList) return <FoodListPage foodList={foodList} />;
-  if (tab.id === "encyclopedia" && encyclopedia) return <EncyclopediaPage encyclopedia={encyclopedia} />;
+  if (tab.id === "skills" && skills) return <SkillPage skills={skills} />;
+  if (tab.id === "foods" && foodList) return <OwnedFoodPage foodList={foodList} pageClassName={pageClassName} />;
+  if (tab.id === "encyclopedia" && encyclopedia) return <EncyclopediaPage encyclopedia={encyclopedia} pageClassName={pageClassName} />;
+  if (tab.id === "adventure-log" && adventureDiary) return <section className={`${pageClassName} lg:col-span-2`}><AdventureDiaryPage diary={adventureDiary} /></section>;
+  if (tab.id === "recipe-map" && recipeMap) return <RecipeMapWarpPage recipeMap={recipeMap} />;
   if (tab.id === "save" && save) return <SavePage save={save} />;
+  if (tab.id === "options") return <OptionsPage />;
 
   return (
     <>

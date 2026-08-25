@@ -1,0 +1,177 @@
+{
+  "mapId": "sakura-shrine",
+  "background": {
+    "src": "/images/maps/sakura-town/sakura-shrine/background.png",
+    "width": 1672,
+    "height": 941
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/sakura-town/sakura-shrine/walkmask.png",
+    "width": 1672,
+    "height": 941
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 495.99218010559343,
+    "y": 809.9475834847449,
+    "facing": "right"
+  },
+  "playerScale": 1,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 941,
+    "farScale": 0.65,
+    "nearScale": 1
+  },
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "sakura-shrine-player-spawn",
+      "position": {
+        "x": 495.99218010559343,
+        "y": 809.9475834847449
+      },
+      "facing": "right"
+    },
+    {
+      "id": "default",
+      "position": {
+        "x": 500.23937744050335,
+        "y": 814.1948348263858
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-sakura-sacred-tree-plaza",
+      "position": {
+        "x": 487.4976234155807,
+        "y": 811.3633159297149
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-sakura-bamboo-grove",
+      "position": {
+        "x": 1507.5296184282336,
+        "y": 548.3150269465162
+      },
+      "facing": "left"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "shrine-caretaker",
+      "foodId": "food_white_rice",
+      "position": {
+        "x": 1000.9381765053665,
+        "y": 623.2659774649809
+      },
+      "displayName": "神社の管理役",
+      "dialogueId": "sakura-town-shrine-visit",
+      "interactionRadius": 96,
+      "storyEventIds": [
+        "sakura-town-shrine-visit"
+      ]
+    },
+    {
+      "id": "shrine-conveyor-sushi-pilgrim",
+      "foodId": "food_conveyor_belt_sushi",
+      "position": {
+        "x": 485.5033654720757,
+        "y": 625.9321163816628
+      },
+      "displayName": "回転寿司",
+      "dialogueId": "sakura-shrine-conveyor-sushi",
+      "interactionRadius": 96
+    },
+    {
+      "id": "shrine-vinegared-rice-pilgrim",
+      "foodId": "food_vinegared_rice",
+      "position": {
+        "x": 759.7902776514462,
+        "y": 691.3062721711842
+      },
+      "displayName": "酢飯",
+      "dialogueId": "sakura-shrine-vinegared-rice",
+      "interactionRadius": 96
+    },
+    {
+      "id": "shrine-fish-sparring",
+      "foodId": "food_fish",
+      "position": {
+        "x": 796.4308827542296,
+        "y": 516.1466268532836
+      },
+      "displayName": "おさかな",
+      "dialogueId": "sakura-shrine-sparring-fish",
+      "interactionRadius": 104,
+      "battleEncounterId": "sakura-shrine-sparring-fish",
+      "postVictoryDialogueId": "sakura-shrine-sparring-fish-victory"
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "to-sacred-tree-plaza",
+      "bounds": {
+        "x": 0,
+        "y": 859.9437482044809,
+        "width": 853.0697006245554,
+        "height": 81.05625179551907
+      },
+      "destinationMapId": "sakura-sacred-tree-plaza",
+      "destinationSpawnId": "spawn-02"
+    },
+    {
+      "id": "to-bamboo-grove",
+      "bounds": {
+        "x": 1390.2023965859435,
+        "y": 333.5323475333536,
+        "width": 240.74622311571193,
+        "height": 150.37860389469807
+      },
+      "destinationMapId": "sakura-bamboo-grove",
+      "destinationSpawnId": "from-sakura-shrine"
+    }
+  ],
+  "eventPoints": [
+    {
+      "id": "shrine-omikuji-stand",
+      "eventId": "shrine-omikuji-stand",
+      "activation": "interact",
+      "bounds": {
+        "x": 1041.1759430320828,
+        "y": 564.3683937213983,
+        "width": 376.9760275091478,
+        "height": 168.113213865656
+      }
+    },
+    {
+      "id": "shrine-ema-note",
+      "eventId": "shrine-ema-note",
+      "activation": "interact",
+      "bounds": {
+        "x": 426.37959307432675,
+        "y": 406.7082384702708,
+        "width": 275.8343929635121,
+        "height": 152.84875284317286
+      }
+    },
+    {
+      "id": "shrine-bell-note",
+      "eventId": "shrine-bell-note",
+      "activation": "interact",
+      "bounds": {
+        "x": 852.010332288362,
+        "y": 226.29317578484086,
+        "width": 252.27782488827972,
+        "height": 200.18307546584134
+      }
+    }
+  ],
+  "safeAreas": []
+}

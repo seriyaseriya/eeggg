@@ -10,6 +10,8 @@ export type RunBattleRoundInput = {
   random: {
     hitRolls: readonly number[];
     damageRolls: readonly number[];
+    effectChanceRolls?: readonly number[];
+    randomRolls?: readonly number[];
     moveRolls: readonly number[];
     targetRolls: readonly number[];
   };
@@ -30,6 +32,7 @@ export const runBattleRound = ({
     state,
     playerQueue: createBattleActionQueue(state),
     enemyActions,
+    moveDefinitions,
   });
 
   return runBattleTurn({
@@ -39,6 +42,8 @@ export const runBattleRound = ({
     random: {
       hitRolls: random.hitRolls,
       damageRolls: random.damageRolls,
+      effectChanceRolls: random.effectChanceRolls,
+      randomRolls: random.randomRolls,
     },
   }).state;
 };

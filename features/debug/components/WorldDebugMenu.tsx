@@ -6,7 +6,7 @@ type DebugSakuraRoadMapId = "sakura-road-1" | "sakura-road-2" | "sakura-road-3";
 type DebugEncounterId =
   | "sakura-road-normal-1"
   | "sakura-road-normal-2"
-  | "sakura-road-normal-3";
+  | "sakura-road-midboss-conveyor-sushi";
 
 type DebugSakuraStageMap = {
   id: string;
@@ -35,7 +35,7 @@ const sakuraRoadMaps = [
 const encounters = [
   { id: "sakura-road-normal-1", label: "Encounter 1" },
   { id: "sakura-road-normal-2", label: "Encounter 2" },
-  { id: "sakura-road-normal-3", label: "Encounter 3" },
+  { id: "sakura-road-midboss-conveyor-sushi", label: "Mid Boss" },
 ] as const;
 
 export const WorldDebugMenu = ({

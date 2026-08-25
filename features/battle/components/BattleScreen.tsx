@@ -1,6 +1,7 @@
 ﻿"use client";
 
-import { useState, type KeyboardEvent } from "react";
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type {
   BattleActionSelection,
   BattleCombatantViewModel,
@@ -10,9 +11,16 @@ import type {
   BattleRewardViewModel,
   BattleSelectableTargetMode,
   BattleViewModel,
+  MoveVisualEffectTrigger,
 } from "@/features/battle/types";
+import { BATTLE_BACKGROUND_DEFINITION } from "@/features/battle/data/battleBackgroundDefinitions";
 import { getSelectableTargets } from "@/features/battle/logic/getSelectableTargets";
+import { getBattleVfxDefinition } from "@/features/battle-vfx/data/battleVfxDefinitions";
+import { BattleVfxPlayer, preloadBattleVfxFrames } from "@/features/battle-vfx/components/BattleVfxPlayer";
+import { getMoveVisualEffectBindings } from "@/features/battle-vfx/logic/moveVisualEffects";
+import type { BattleVfxAnchorPoint, BattleVfxDefinition } from "@/features/battle-vfx/types";
 import type { FoodInstanceId, MoveId } from "@/features/game/types/ids";
+import { FOOD_PORTRAIT_FALLBACK_SRC, resolveFoodPortrait } from "@/features/portraits/logic/foodPortraitDefinitions";
 import { BattleDamageNumber } from "./BattleDamageNumber";
 import { BattleHealNumber } from "./BattleHealNumber";
 import { BattleLogPanel } from "./BattleLogPanel";
@@ -64,6 +72,8 @@ export type BattleScreenProps = {
   onUndoLastAction?: () => void;
 };
 
+const isBattleDevelopmentUiEnabled = process.env.NODE_ENV === "development";
+
 type BattleMenuCommand = "attack" | "guard" | "move" | "surrender";
 type TargetCommand = "attack" | "move";
 type ConfirmableCommand = BattleMenuCommand;
@@ -96,6 +106,90 @@ type BattleSelectionUiState =
 
 type TargetVisualState = "candidate" | "selected" | "dimmed" | "none";
 type ActorVisualState = "current" | "waiting" | "none";
+type BattleKeyboardEvent = Pick<KeyboardEvent, "key" | "preventDefault" | "repeat" | "stopPropagation" | "target">;
+
+type ActiveBattleVfx = {
+  key: string;
+  definition: BattleVfxDefinition;
+  anchorPoint: BattleVfxAnchorPoint;
+};
+
+const getVisualEffectTriggerForLog = (log: BattleLogViewModelEntry | undefined): MoveVisualEffectTrigger | null => {
+  switch (log?.entry.type) {
+    case "move-used":
+      return "moveUsed";
+    case "damage":
+      return "hit";
+    case "heal":
+    case "hp-drained":
+    case "regeneration-heal":
+      return "heal";
+    case "barrier-started":
+      return "barrier";
+    case "revived":
+      return "revive";
+    case "stat-stage-changed":
+      return log.entry.nextStage > log.entry.previousStage ? "buff" : "debuff";
+    case "stat-stage-duration-refreshed":
+    case "evasion-up-started":
+    case "evasion-up-duration-refreshed":
+    case "guard-started":
+    case "cleansed":
+      return "buff";
+    default:
+      return null;
+  }
+};
+
+const getTargetIdsForVisualEffectLog = (
+  log: BattleLogViewModelEntry,
+  moveContext: Extract<BattleLogViewModelEntry["entry"], { type: "move-used" }>,
+): FoodInstanceId[] => {
+  switch (log.entry.type) {
+    case "move-used":
+      return [...log.entry.targetIds];
+    case "damage":
+    case "heal":
+    case "sp-recovered":
+    case "barrier-started":
+    case "barrier-absorbed":
+    case "recoil-damage":
+    case "cleansed":
+    case "regeneration-heal":
+    case "revived":
+    case "evasion-up-started":
+    case "evasion-up-duration-refreshed":
+    case "evasion-up-expired":
+    case "stat-stage-changed":
+    case "stat-stage-duration-refreshed":
+    case "stat-stage-expired":
+    case "rest-started":
+    case "rest-recovered":
+    case "miss":
+    case "evaded":
+    case "critical":
+      return [log.entry.targetId];
+    case "hp-drained":
+      return [log.entry.actorId];
+    default:
+      return [...moveContext.targetIds];
+  }
+};
+
+const findMoveUsedContext = (
+  currentLog: BattleLogViewModelEntry | undefined,
+  logs: readonly BattleLogViewModelEntry[],
+) => {
+  if (!currentLog) return null;
+  const currentIndex = logs.findIndex((log) => log.key === currentLog.key);
+  if (currentIndex < 0) return null;
+  for (let index = currentIndex; index >= 0; index -= 1) {
+    const entry = logs[index].entry;
+    if (entry.type === "move-used") return entry;
+    if (entry.type === "attack-started" || entry.type === "turn-start" || entry.type === "battle-start") return null;
+  }
+  return null;
+};
 
 const commandLabels = [
   { command: "attack", label: "こうげき" },
@@ -109,6 +203,12 @@ const attributeLabels: Record<BattleMoveViewModel["attribute"], string> = {
   cold: "冷",
   grass: "草",
   none: "無",
+};
+
+const moveDisabledReasonLabels: Record<NonNullable<BattleMoveViewModel["disabledReason"]>, string> = {
+  sp: "SP不足",
+  oncePerBattle: "使用済み",
+  cooldown: "再使用待ち",
 };
 
 const commandMessages: Record<BattleMenuCommand, string> = {
@@ -142,8 +242,6 @@ const statusLabels = (combatant: BattleCombatantViewModel) => {
 
   return labels.length > 0 ? labels : ["通常"];
 };
-
-const combatantInitial = (name: string) => name.trim().slice(0, 1) || "食";
 
 const findCombatant = (viewModel: BattleViewModel, instanceId: FoodInstanceId) =>
   [...viewModel.playerCombatants, ...viewModel.enemyCombatants].find(
@@ -268,6 +366,7 @@ const BattleCombatant = ({
   healNumber,
   isCameraFocused,
   isPresentedActor,
+  elementRef,
   onTargetSelect,
   resultPresentation,
   spRecoveryNumber,
@@ -280,6 +379,7 @@ const BattleCombatant = ({
   healNumber?: HealNumberPresentation | null;
   isCameraFocused: boolean;
   isPresentedActor: boolean;
+  elementRef?: (element: HTMLElement | null) => void;
   onTargetSelect?: () => void;
   resultPresentation?: BattleResultPresentation | null;
   spRecoveryNumber?: SpRecoveryNumberPresentation | null;
@@ -296,6 +396,9 @@ const BattleCombatant = ({
         `result${activeResultPresentation.kind === "sp-recovery" ? "spRecovery" : activeResultPresentation.kind}`
       ] ?? "")
     : "";
+  const portrait = resolveFoodPortrait(combatant.foodId, combatant.name);
+  const [failedPortraitSrc, setFailedPortraitSrc] = useState<string | null>(null);
+  const portraitSrc = failedPortraitSrc === portrait.portraitSrc ? FOOD_PORTRAIT_FALLBACK_SRC : portrait.portraitSrc;
 
   return (
     <article
@@ -307,22 +410,30 @@ const BattleCombatant = ({
         actorVisualState !== "none" ? styles[`actor${actorVisualState}`] : ""
       } ${isPresentedActor ? styles.presentationActor : ""} ${isCameraFocused ? styles.cameraFocusedCombatant : ""} ${resultClassName}`}
       onClick={isTargetable ? onTargetSelect : undefined}
+      ref={elementRef}
       role={isTargetable ? "button" : undefined}
       tabIndex={isTargetable ? -1 : undefined}
     >
       <div aria-label={`${combatant.name}の表示`} className={styles.characterToken} role="img">
-        {targetVisualState === "selected" ? (
-          <span aria-hidden="true" className={styles.targetCursor}>
-            ▶
-          </span>
-        ) : null}
-        {actorVisualState === "current" ? (
-          <span aria-hidden="true" className={styles.actorCursor}>
-            笆ｶ
-          </span>
-        ) : null}
-        <span className={styles.characterFace}>{combatantInitial(combatant.name)}</span>
-        <span className={styles.characterShadow} />
+        <div className={styles.characterPortraitLayer}>
+          {targetVisualState === "selected" ? (
+            <span aria-hidden="true" className={styles.targetCursor}>
+              ▶
+            </span>
+          ) : null}
+          <Image
+            src={portraitSrc}
+            alt={combatant.name}
+            fill
+            sizes="12vw"
+            className={styles.characterPortrait}
+            draggable={false}
+            onError={() => {
+              if (portraitSrc === FOOD_PORTRAIT_FALLBACK_SRC) return;
+              setFailedPortraitSrc(portrait.portraitSrc);
+            }}
+          />
+        </div>
       </div>
       {shouldShowDamageNumber ? <BattleDamageNumber value={damageNumber.value} /> : null}
       {shouldShowHealNumber ? <BattleHealNumber value={healNumber.value} /> : null}
@@ -415,6 +526,7 @@ const BattleMovePanel = ({
           <button
             aria-selected={selectedMoveIndex === index}
             className={`${styles.moveButton} ${selectedMoveIndex === index ? styles.selectedButton : ""}`}
+            disabled={!move.isUsable}
             key={move.id}
             onClick={() => onMoveSelect(index)}
             role="option"
@@ -425,6 +537,14 @@ const BattleMovePanel = ({
             <span className={styles.moveMeta}>{attributeLabels[move.attribute]}</span>
             <span className={styles.moveMeta}>命中 {move.accuracy}%</span>
             {move.powerLabel ? <span className={styles.moveMeta}>{move.powerLabel}</span> : null}
+            {!move.isUsable && move.disabledReason ? (
+              <span className={styles.moveMeta}>
+                {moveDisabledReasonLabels[move.disabledReason]}
+                {move.disabledReason === "cooldown" && move.cooldownRemainingTurns
+                  ? ` ${move.cooldownRemainingTurns}`
+                  : ""}
+              </span>
+            ) : null}
           </button>
         ))
       ) : (
@@ -662,6 +782,9 @@ export const BattleScreen = ({
     mode: "command",
     selectedMenuIndex: 0,
   });
+  const screenElementRef = useRef<HTMLElement | null>(null);
+  const combatantElementRefs = useRef(new Map<FoodInstanceId, HTMLElement>());
+  const [activeBattleVfx, setActiveBattleVfx] = useState<ActiveBattleVfx[]>([]);
   const commandActor = getCommandActor(viewModel);
   const availableMoves = commandActor?.knownMoves.slice(0, 4) ?? [];
   const selectedCommand = getSelectedCommand(uiState);
@@ -691,6 +814,47 @@ export const BattleScreen = ({
     activePlayerIds.every((instanceId) =>
       viewModel.playerActionReservations.some((reservation) => reservation.actorId === instanceId),
     );
+
+  const setCombatantElementRef = useCallback(
+    (combatantId: FoodInstanceId) => (element: HTMLElement | null) => {
+      if (element) combatantElementRefs.current.set(combatantId, element);
+      else combatantElementRefs.current.delete(combatantId);
+    },
+    [],
+  );
+
+  const completeActiveBattleVfx = useCallback(() => {
+    setActiveBattleVfx([]);
+  }, []);
+
+  const getVfxAnchorPoint = useCallback(
+    (
+      anchor: BattleVfxDefinition["defaultAnchor"],
+      actorId: FoodInstanceId,
+      targetIds: readonly FoodInstanceId[],
+    ): BattleVfxAnchorPoint => {
+      const screenElement = screenElementRef.current;
+      if (!screenElement) return { x: 0, y: 0 };
+
+      const screenRect = screenElement.getBoundingClientRect();
+      const anchorCombatantId = anchor === "screen" ? undefined : anchor === "user" ? actorId : targetIds[0] ?? actorId;
+      const anchorElement = anchorCombatantId ? combatantElementRefs.current.get(anchorCombatantId) : undefined;
+
+      if (!anchorElement) {
+        return {
+          x: screenRect.width / 2,
+          y: screenRect.height * 0.44,
+        };
+      }
+
+      const anchorRect = anchorElement.getBoundingClientRect();
+      return {
+        x: anchorRect.left - screenRect.left + anchorRect.width / 2,
+        y: anchorRect.top - screenRect.top + anchorRect.height * 0.42,
+      };
+    },
+    [],
+  );
 
   const confirmSelection = (command: ConfirmableCommand, targetIds: FoodInstanceId[] = [], moveId?: MoveId) => {
     if (commandActor) {
@@ -766,7 +930,10 @@ export const BattleScreen = ({
     if (command.command === "surrender" && !viewModel.canSurrender) return;
 
     if (command.command === "move") {
-      setUiState({ mode: "move", selectedMoveIndex: 0 });
+      setUiState({
+        mode: "move",
+        selectedMoveIndex: Math.max(0, availableMoves.findIndex((move) => move.isUsable)),
+      });
       return;
     }
 
@@ -781,6 +948,7 @@ export const BattleScreen = ({
   const selectMove = (index: number) => {
     const move = availableMoves[index];
     if (!move) return;
+    if (!move.isUsable) return;
     openTargetSelection("move", move.id);
   };
 
@@ -835,7 +1003,7 @@ export const BattleScreen = ({
     }
   };
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+  const handleKeyDown = (event: BattleKeyboardEvent) => {
     if (isBattleKeyboardInputTarget(event.target)) return;
 
     if (event.key === "Escape") {
@@ -915,10 +1083,20 @@ export const BattleScreen = ({
     const offset = keyboardAction === "move-down" || keyboardAction === "move-right" ? 1 : -1;
 
     if (uiState.mode === "move") {
-      const moveCount = Math.max(availableMoves.length, 1);
+      const usableMoveIndexes = availableMoves
+        .map((move, index) => (move.isUsable ? index : -1))
+        .filter((index) => index >= 0);
+      const moveCount = Math.max(usableMoveIndexes.length, 1);
       setUiState((current) =>
         current.mode === "move"
-          ? { ...current, selectedMoveIndex: (current.selectedMoveIndex + offset + moveCount) % moveCount }
+          ? {
+              ...current,
+              selectedMoveIndex:
+                usableMoveIndexes[
+                  (Math.max(0, usableMoveIndexes.indexOf(current.selectedMoveIndex)) + offset + moveCount) %
+                    moveCount
+                ] ?? current.selectedMoveIndex,
+            }
           : current,
       );
       return;
@@ -955,16 +1133,68 @@ export const BattleScreen = ({
     }
   };
 
-  return (
-    <main className={styles.screen} onKeyDownCapture={handleKeyDown} tabIndex={0}>
-      <div className={styles.skyWash} />
-      <div className={styles.debugBadge} aria-hidden="true">
-        DEV / phase: {viewModel.phase} / turn: {viewModel.turnNumber} / side: {viewModel.currentSide}
-      </div>
-      <div className={cameraLayerClassName}>
-        <BattleActionOrderIndicator currentActor={commandActor} viewModel={viewModel} />
+  useEffect(() => {
+    window.addEventListener("keydown", handleKeyDown, { capture: true });
+    return () => window.removeEventListener("keydown", handleKeyDown, { capture: true });
+  });
 
-      <section aria-label="敵パーティ" className={`${styles.party} ${styles.enemyParty}`}>
+  useEffect(() => {
+    const trigger = getVisualEffectTriggerForLog(currentLog);
+    if (!currentLog || !trigger) return undefined;
+
+    const moveContext = findMoveUsedContext(currentLog, viewModel.logs);
+    if (!moveContext) return undefined;
+    const actor = findCombatant(viewModel, moveContext.actorId);
+    const move = findMove(actor, moveContext.moveId);
+    const targetIds = getTargetIdsForVisualEffectLog(currentLog, moveContext);
+    const nextVfx = getMoveVisualEffectBindings(move)
+      .filter((binding) => binding.trigger === trigger)
+      .map((binding, index) => {
+        const definition = getBattleVfxDefinition(binding.visualEffectId);
+        if (!definition) return null;
+        const anchor = binding.anchor ?? definition.defaultAnchor;
+        return {
+          key: `${currentLog.key}:${index}:${binding.visualEffectId}`,
+          definition,
+          anchorPoint: getVfxAnchorPoint(anchor, moveContext.actorId, targetIds),
+        } satisfies ActiveBattleVfx;
+      })
+      .filter((vfx): vfx is ActiveBattleVfx => Boolean(vfx));
+
+    if (nextVfx.length < 1) return undefined;
+    nextVfx.forEach((vfx) => preloadBattleVfxFrames(vfx.definition));
+    const animationFrameId = requestAnimationFrame(() => {
+      setActiveBattleVfx(nextVfx);
+    });
+    return () => cancelAnimationFrame(animationFrameId);
+  }, [currentLog, getVfxAnchorPoint, viewModel]);
+
+  return (
+    <main
+      className={styles.screen}
+      style={{
+        "--battle-background-image": `url(${BATTLE_BACKGROUND_DEFINITION.imagePath})`,
+        "--battle-background-fallback-image": `url(${BATTLE_BACKGROUND_DEFINITION.fallbackImagePath})`,
+        "--battle-background-position": BATTLE_BACKGROUND_DEFINITION.position,
+      } as CSSProperties}
+      ref={screenElementRef}
+      tabIndex={-1}
+    >
+      <div className={styles.skyWash} />
+      {isBattleDevelopmentUiEnabled ? (
+        <div className={styles.debugBadge} aria-hidden="true">
+          DEV / phase: {viewModel.phase} / turn: {viewModel.turnNumber} / side: {viewModel.currentSide}
+        </div>
+      ) : null}
+      <div className={cameraLayerClassName}>
+        {isBattleDevelopmentUiEnabled ? (
+          <BattleActionOrderIndicator currentActor={commandActor} viewModel={viewModel} />
+        ) : null}
+
+      <section
+        aria-label="敵パーティ"
+        className={`${styles.party} ${styles.enemyParty} ${styles[`count${viewModel.enemyCombatants.length}`] ?? ""}`}
+      >
         {viewModel.enemyCombatants.map((combatant) => (
           <BattleCombatant
             actionBadge={combatant.reservedActionLabel ?? undefined}
@@ -974,6 +1204,7 @@ export const BattleScreen = ({
             healNumber={activeHealNumber}
             isCameraFocused={activeCameraCombatant?.instanceId === combatant.instanceId}
             isPresentedActor={activeAdvancedActorId === combatant.instanceId}
+            elementRef={setCombatantElementRef(combatant.instanceId)}
             key={
               activeResultPresentation?.targetId === combatant.instanceId
                 ? `${combatant.instanceId}:${activeResultPresentationKey}`
@@ -996,7 +1227,10 @@ export const BattleScreen = ({
         <span />
       </div>
 
-      <section aria-label="味方パーティ" className={`${styles.party} ${styles.playerParty}`}>
+      <section
+        aria-label="味方パーティ"
+        className={`${styles.party} ${styles.playerParty} ${styles[`count${viewModel.playerCombatants.length}`] ?? ""}`}
+      >
         {viewModel.playerCombatants.map((combatant) => (
           <BattleCombatant
             actionBadge={combatant.reservedActionLabel ?? undefined}
@@ -1006,6 +1240,7 @@ export const BattleScreen = ({
             healNumber={activeHealNumber}
             isCameraFocused={activeCameraCombatant?.instanceId === combatant.instanceId}
             isPresentedActor={activeAdvancedActorId === combatant.instanceId}
+            elementRef={setCombatantElementRef(combatant.instanceId)}
             key={
               activeResultPresentation?.targetId === combatant.instanceId
                 ? `${combatant.instanceId}:${activeResultPresentationKey}`
@@ -1024,6 +1259,16 @@ export const BattleScreen = ({
         ))}
       </section>
       </div>
+
+      {activeBattleVfx.map((vfx) => (
+        <BattleVfxPlayer
+          anchorPoint={vfx.anchorPoint}
+          definition={vfx.definition}
+          key={vfx.key}
+          onComplete={completeActiveBattleVfx}
+          playKey={vfx.key}
+        />
+      ))}
 
       <div className={styles.lowerUi}>
         <BattleLogPanel canAdvance={canAdvanceBattle} logs={visibleLogs} onAdvance={onAdvanceBattle} />

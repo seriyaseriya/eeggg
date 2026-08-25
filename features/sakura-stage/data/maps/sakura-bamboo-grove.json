@@ -1,0 +1,138 @@
+{
+  "mapId": "sakura-bamboo-grove",
+  "background": {
+    "src": "/images/maps/sakura-town/sakura-bamboo-grove/background.png",
+    "width": 1672,
+    "height": 941
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/sakura-town/sakura-bamboo-grove/walkmask.png",
+    "width": 1672,
+    "height": 941
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 747.8038246694057,
+    "y": 795.4869156803654,
+    "facing": "right"
+  },
+  "playerScale": 1,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 941,
+    "farScale": 0.65,
+    "nearScale": 1
+  },
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "sakura-bamboo-grove-player-spawn",
+      "position": {
+        "x": 747.8038246694057,
+        "y": 795.4869156803654
+      },
+      "facing": "right"
+    },
+    {
+      "id": "default",
+      "position": {
+        "x": 749.2196651278376,
+        "y": 795.4868616736345
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-sakura-shrine",
+      "position": {
+        "x": 744.9723597794657,
+        "y": 788.4081454420536
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "bamboo-friendly-vegetables",
+      "foodId": "food_udon",
+      "position": {
+        "x": 560,
+        "y": 670
+      },
+      "displayName": "うどん",
+      "dialogueId": "sakura-bamboo-friendly-vegetables",
+      "interactionRadius": 96
+    },
+    {
+      "id": "sakura-town-salmon-roe-sushi-challenger",
+      "foodId": "food_salmon_roe_sushi",
+      "position": {
+        "x": 816.8900422957977,
+        "y": 488.78311465344734
+      },
+      "displayName": "いくら寿司",
+      "dialogueId": "sakura-town-salmon-roe-sushi-normal",
+      "interactionRadius": 96,
+      "battleEncounterId": "sakura-town-premium-salmon-roe-sushi-battle",
+      "battleRequiredProgress": "collect-three-sushi",
+      "preBattleDialogueId": "sakura-town-salmon-roe-sushi-battle-before",
+      "postVictoryDialogueId": "sakura-town-salmon-roe-sushi-battle-victory",
+      "storyVictoryFlagId": "sakuraTown.premiumSushi.salmonRoe"
+    },
+    {
+      "id": "bamboo-vegetables-sparring",
+      "foodId": "food_vegetables",
+      "position": {
+        "x": 1227.0345643078042,
+        "y": 480.28295831817354
+      },
+      "displayName": "やさい",
+      "dialogueId": "sakura-bamboo-sparring-vegetables",
+      "interactionRadius": 104,
+      "battleEncounterId": "sakura-bamboo-sparring-vegetables",
+      "postVictoryDialogueId": "sakura-bamboo-sparring-vegetables-victory"
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "to-shrine",
+      "bounds": {
+        "x": 46.20699083707541,
+        "y": 834.5814947231349,
+        "width": 1322.827130047043,
+        "height": 106.41850527686506
+      },
+      "destinationMapId": "sakura-shrine",
+      "destinationSpawnId": "from-sakura-bamboo-grove"
+    }
+  ],
+  "eventPoints": [
+    {
+      "id": "bamboo-guide-sign-note",
+      "eventId": "bamboo-guide-sign-note",
+      "activation": "interact",
+      "bounds": {
+        "x": 721.3655744042204,
+        "y": 314.9498419592505,
+        "width": 190,
+        "height": 135
+      }
+    },
+    {
+      "id": "bamboo-hidden-wind-note",
+      "eventId": "bamboo-hidden-wind-note",
+      "activation": "interact",
+      "bounds": {
+        "x": 230,
+        "y": 330,
+        "width": 351.87489198653805,
+        "height": 255.05443309987265
+      }
+    }
+  ],
+  "safeAreas": []
+}

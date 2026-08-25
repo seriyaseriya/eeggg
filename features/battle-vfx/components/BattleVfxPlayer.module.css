@@ -1,0 +1,22 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.frame {
+  position: absolute;
+  left: var(--battle-vfx-x);
+  top: var(--battle-vfx-y);
+  width: calc(11rem * var(--battle-vfx-scale));
+  max-width: 54vw;
+  height: auto;
+  object-fit: contain;
+  image-rendering: auto;
+  transform: translate(-50%, -50%) translate(var(--battle-vfx-offset-x), var(--battle-vfx-offset-y));
+  transform-origin: center center;
+  pointer-events: none;
+  user-select: none;
+}

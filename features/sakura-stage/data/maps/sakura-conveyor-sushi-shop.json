@@ -1,0 +1,77 @@
+{
+  "mapId": "sakura-conveyor-sushi-shop",
+  "background": {
+    "src": "/images/maps/sakura-town/sakura-conveyor-sushi-shop/background.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/sakura-town/sakura-conveyor-sushi-shop/walkmask.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 162.48044611754239,
+    "y": 792.049855095863,
+    "facing": "right"
+  },
+  "playerScale": 1.5,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 1024,
+    "farScale": 0.65,
+    "nearScale": 1
+  },
+  "playerMoveSpeedMultiplier": 1,
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "sakura-conveyor-sushi-shop-player-spawn",
+      "position": {
+        "x": 162.48044611754239,
+        "y": 792.049855095863
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "sakura-town-conveyor-sushi-shopkeeper",
+      "foodId": "food_conveyor_belt_sushi",
+      "position": {
+        "x": 1154.9300941009146,
+        "y": 874.754758794053
+      },
+      "displayName": "回転寿司",
+      "displayScale": 1.6,
+      "dialogueId": "sakura-town-conveyor-sushi-shop",
+      "interactionRadius": 96,
+      "battleEncounterId": "sakura-town-premium-tuna-sushi-battle",
+      "battleRequiredProgress": "collect-three-sushi",
+      "preBattleDialogueId": "sakura-town-conveyor-sushi-battle-before",
+      "postVictoryDialogueId": "sakura-town-conveyor-sushi-battle-victory",
+      "storyVictoryFlagId": "sakuraTown.premiumSushi.tuna"
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "exit-01",
+      "bounds": {
+        "x": 0,
+        "y": 462.0972100484563,
+        "width": 252.31584169877783,
+        "height": 252.6968759819406
+      },
+      "destinationMapId": "sakura-residential-area",
+      "destinationSpawnId": "from-sakura-conveyor-sushi-shop"
+    }
+  ],
+  "eventPoints": [],
+  "safeAreas": []
+}

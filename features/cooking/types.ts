@@ -73,6 +73,7 @@ export type NormalCookingRule =
       };
       currentRank: FoodRank;
       currentLayer: FoodLayer;
+      nextRank?: FoodRank;
       nextLayer: FoodLayer;
       candidateSource: "eachParentSystem";
       maxCandidateCount: 6;

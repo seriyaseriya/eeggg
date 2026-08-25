@@ -6,11 +6,23 @@ import type {
   NormalCookingRule,
   SpecialCookingRule,
 } from "@/features/cooking/types";
-import type { FoodId, FoodInstance, FoodInstanceId, FoodMasterSkeleton, FoodStats, ModifierDefinition } from "@/features/food/types";
+import type {
+  ExperienceTableDefinition,
+  FoodId,
+  FoodInstance,
+  FoodInstanceId,
+  FoodMasterSkeleton,
+  FoodStats,
+  GrowthCurveDefinition,
+  ModifierDefinition,
+} from "@/features/food/types";
 import type { MoveId } from "@/features/game/types/ids";
+import type { SkillId } from "@/features/game/types/ids";
+import { getCurrentFoodStats } from "@/features/food/logic/growth";
+import { getModifierStatBonuses } from "@/features/food/logic/modifier";
+import { getMiracleGenerationStatBonus } from "@/features/food/logic/statBonusMasters";
 import {
   addMiracleCookingChild,
-  applyMiracleCookingDiscovery,
   removeParentFoodInstances,
   updatePartyAfterMiracleCooking,
 } from "@/features/save/logic/applyMiracleCookingResult";
@@ -28,6 +40,8 @@ export type ExecuteMiracleCookingInput = {
   parentFoodInstanceIds: readonly FoodInstanceId[];
   candidate: MiracleCookingCandidate;
   foodDefinitions: readonly FoodMasterSkeleton[];
+  experienceTables: readonly ExperienceTableDefinition[];
+  growthCurves: readonly GrowthCurveDefinition[];
   normalCookingRules: readonly NormalCookingRule[];
   specialCookingRules: readonly SpecialCookingRule[];
   goldenCookingRules: readonly GoldenCookingRule[];
@@ -65,8 +79,13 @@ export type MiracleCookingResult = {
   };
   inheritance: {
     inheritedStatBonuses: FoodStats;
+    foodSystemStatBonuses: FoodStats;
+    miracleGenerationStatBonuses: FoodStats;
+    modifierStatBonuses: FoodStats;
     inheritedMoveIds: readonly MoveId[];
+    inheritedBenefitIds: readonly SkillId[];
   };
+  finalStats: FoodStats;
   modifierGrant: MiracleCookingModifierGrant;
 };
 
@@ -173,6 +192,9 @@ export type MiracleCookingChildCreationResult = {
 
 export const createMiracleCookingChild = ({
   createdAt,
+  experienceTables,
+  foodDefinitions,
+  growthCurves,
   moveDefinitions,
   modifierGrant,
   newInstanceId,
@@ -180,6 +202,9 @@ export const createMiracleCookingChild = ({
   resultDefinition,
 }: {
   resultDefinition: FoodMasterSkeleton;
+  foodDefinitions: readonly FoodMasterSkeleton[];
+  experienceTables: readonly ExperienceTableDefinition[];
+  growthCurves: readonly GrowthCurveDefinition[];
   parentInstances: readonly FoodInstance[];
   moveDefinitions: readonly { id: MoveId }[];
   modifierGrant: MiracleCookingModifierGrant;
@@ -192,6 +217,9 @@ export const createMiracleCookingChild = ({
     parentInstances,
   });
   const miracleCookingInheritance = createMiracleCookingInheritance({
+    experienceTables,
+    foodDefinitions,
+    growthCurves,
     parentInstances,
   });
 
@@ -213,20 +241,32 @@ export const createMiracleCookingResult = ({
   childFoodInstance,
   consumedParentFoodInstanceIds,
   consumedParentFoodInstances,
+  experienceTables,
+  growthCurves,
   isNewFoodDiscovery,
   miracleCookingInheritance,
   kind,
   modifierGrant,
+  resultDefinition,
+  modifierDefinitions,
 }: {
   consumedParentFoodInstanceIds: readonly FoodInstanceId[];
   consumedParentFoodInstances: readonly FoodInstance[];
   childFoodInstance: FoodInstance;
+  experienceTables: readonly ExperienceTableDefinition[];
+  growthCurves: readonly GrowthCurveDefinition[];
   miracleCookingInheritance: ReturnType<typeof createMiracleCookingInheritance>;
   kind: MiracleCookingCandidate["kind"];
   isNewFoodDiscovery: boolean;
   modifierGrant: MiracleCookingModifierGrant;
+  resultDefinition: FoodMasterSkeleton;
+  modifierDefinitions: readonly ModifierDefinition[];
 }): MiracleCookingResult => {
   const consumedHero = consumedParentFoodInstances.find((parent) => parent.isHero === true);
+  const experienceTable = experienceTables.find((table) => table.id === resultDefinition.experienceTableId);
+  if (!experienceTable) throw new RangeError(`ExperienceTable not found: ${String(resultDefinition.experienceTableId)}.`);
+  const growthCurve = growthCurves.find((curve) => curve.id === resultDefinition.growthCurveId);
+  if (!growthCurve) throw new RangeError(`GrowthCurve not found: ${String(resultDefinition.growthCurveId)}.`);
 
   return {
     kind,
@@ -244,16 +284,31 @@ export const createMiracleCookingResult = ({
     },
     inheritance: {
       inheritedStatBonuses: { ...miracleCookingInheritance.stats.inheritedBonuses },
+      foodSystemStatBonuses: { ...miracleCookingInheritance.stats.foodSystemBonuses },
+      miracleGenerationStatBonuses: getMiracleGenerationStatBonus(childFoodInstance.miracleCookingCount),
+      modifierStatBonuses: getModifierStatBonuses(childFoodInstance.modifierIds, modifierDefinitions),
       inheritedMoveIds: [...miracleCookingInheritance.skills.inheritedSkillIds],
+      inheritedBenefitIds: [...miracleCookingInheritance.skills.inheritedBenefitIds],
     },
+    finalStats: getCurrentFoodStats(
+      resultDefinition,
+      {
+        ...childFoodInstance,
+        modifierDefinitions,
+      },
+      experienceTable,
+      growthCurve,
+    ),
     modifierGrant,
   };
 };
 
 export const validateMiracleCookingExecution = ({
   candidate,
+  experienceTables,
   foodDefinitions,
   goldenCookingRules,
+  growthCurves,
   normalCookingRules,
   parentFoodInstanceIds,
   saveData,
@@ -277,7 +332,12 @@ export const validateMiracleCookingExecution = ({
   });
   void resultDefinition;
 
-  createMiracleCookingInheritance({ parentInstances });
+  createMiracleCookingInheritance({
+    experienceTables,
+    foodDefinitions,
+    growthCurves,
+    parentInstances,
+  });
 };
 
 export const executeMiracleCooking = (input: ExecuteMiracleCookingInput): MiracleCookingExecutionResult => {
@@ -295,6 +355,9 @@ export const executeMiracleCooking = (input: ExecuteMiracleCookingInput): Miracl
   });
   const { childFoodInstance, miracleCookingInheritance } = createMiracleCookingChild({
     createdAt: input.createdAt,
+    experienceTables: input.experienceTables,
+    foodDefinitions: input.foodDefinitions,
+    growthCurves: input.growthCurves,
     moveDefinitions: input.moveDefinitions,
     modifierGrant,
     newInstanceId: input.newInstanceId,
@@ -305,8 +368,9 @@ export const executeMiracleCooking = (input: ExecuteMiracleCookingInput): Miracl
     ownedFoods: input.saveData.ownedFoods,
     parentFoodInstanceIds: input.parentFoodInstanceIds,
   });
-  const nextOwnedFoods = addMiracleCookingChild({
+  const childAddition = addMiracleCookingChild({
     ownedFoods: ownedFoodsWithoutParents,
+    discoveredFoodIds: input.saveData.discoveredFoodIds,
     childFoodInstance,
   });
   const nextPartyInstanceIds = updatePartyAfterMiracleCooking({
@@ -315,32 +379,32 @@ export const executeMiracleCooking = (input: ExecuteMiracleCookingInput): Miracl
     parentFoodInstanceIds: input.parentFoodInstanceIds,
     partyInstanceIds: input.saveData.partyInstanceIds,
   });
-  const { isNewFoodDiscovery, nextDiscoveredFoodIds } = applyMiracleCookingDiscovery({
-    discoveredFoodIds: input.saveData.discoveredFoodIds,
-    resultFoodId: childFoodInstance.foodId,
-  });
   const miracleCookingResult = createMiracleCookingResult({
     childFoodInstance,
     consumedParentFoodInstanceIds: input.parentFoodInstanceIds,
     consumedParentFoodInstances: parentInstances,
-    isNewFoodDiscovery,
+    experienceTables: input.experienceTables,
+    growthCurves: input.growthCurves,
+    isNewFoodDiscovery: childAddition.isNewFoodDiscovery,
     miracleCookingInheritance,
     kind: input.candidate.kind,
     modifierGrant,
+    modifierDefinitions: input.modifierDefinitions,
+    resultDefinition,
   });
 
   return {
     nextPlayerSaveData: {
       ...input.saveData,
       heroInstanceId: childFoodInstance.isHero === true ? childFoodInstance.instanceId : input.saveData.heroInstanceId,
-      ownedFoods: [...nextOwnedFoods],
+      ownedFoods: [...childAddition.nextOwnedFoods],
       partyInstanceIds: [...nextPartyInstanceIds],
-      discoveredFoodIds: [...nextDiscoveredFoodIds],
+      discoveredFoodIds: [...childAddition.nextDiscoveredFoodIds],
     },
     miracleCookingResult,
     childFoodInstance,
     consumedParentFoodInstanceIds: input.parentFoodInstanceIds,
-    isNewFoodDiscovery,
+    isNewFoodDiscovery: childAddition.isNewFoodDiscovery,
     kind: input.candidate.kind,
     modifierGrant,
     resultFoodId: childFoodInstance.foodId,

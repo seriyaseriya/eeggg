@@ -8,6 +8,12 @@ import type {
   MoveDefinition,
 } from "@/features/battle/types";
 import { createBattleLogViewModelEntries } from "@/features/battle/logic/createBattleLogViewModelEntries";
+import { normalizeMoveEffects } from "@/features/battle/logic/moveEffects";
+import {
+  getMoveRuntimeState,
+  getMoveUnavailableReason,
+  getUsageScaledDamageMultiplier,
+} from "@/features/battle/logic/moveRuntime";
 import type { MoveId } from "@/features/game/types/ids";
 
 const toRatio = (current: number, max: number) => {
@@ -17,30 +23,58 @@ const toRatio = (current: number, max: number) => {
 };
 
 const toPowerLabel = (moveDefinition: MoveDefinition) => {
-  if (moveDefinition.role === "attack") return `威力 ${moveDefinition.damageMultiplier}`;
+  if (moveDefinition.role === "attack") {
+    const effects = normalizeMoveEffects(moveDefinition);
+    const damageEffect = effects.find((effect) => effect.type === "damage");
+    if (damageEffect?.type === "damage") return `威力 ${damageEffect.multiplier}`;
+    const multiHitEffect = effects.find((effect) => effect.type === "multiHit");
+    if (multiHitEffect?.type === "multiHit") {
+      return `威力 ${multiHitEffect.damage.multiplier} x${multiHitEffect.maxHits ?? multiHitEffect.minHits}`;
+    }
+    return undefined;
+  }
   if (moveDefinition.role === "heal") return "回復";
   return undefined;
 };
 
-const toMoveViewModel = (moveDefinition: MoveDefinition): BattleMoveViewModel => ({
-  id: moveDefinition.id,
-  name: moveDefinition.name,
-  attribute: moveDefinition.attribute,
-  role: moveDefinition.role,
-  target: moveDefinition.target,
-  spCost: moveDefinition.spCost,
-  accuracy: moveDefinition.accuracy,
-  powerLabel: toPowerLabel(moveDefinition),
-});
+const toMoveViewModel = (
+  moveDefinition: MoveDefinition,
+  combatant: BattleCombatantState,
+): BattleMoveViewModel => {
+  const unavailableReason = getMoveUnavailableReason(combatant, moveDefinition);
+  const runtime = getMoveRuntimeState(combatant, moveDefinition.id);
+  const damageEffect = normalizeMoveEffects(moveDefinition).find((effect) => effect.type === "damage");
+  const powerLabel =
+    damageEffect?.type === "damage" && moveDefinition.usageScaling
+      ? `威力 ${getUsageScaledDamageMultiplier(combatant, moveDefinition, damageEffect.multiplier)}`
+      : toPowerLabel(moveDefinition);
+
+  return {
+    id: moveDefinition.id,
+    name: moveDefinition.name,
+    attribute: moveDefinition.attribute,
+    role: moveDefinition.role,
+    target: moveDefinition.target,
+    spCost: moveDefinition.spCost,
+    accuracy: moveDefinition.accuracy,
+    powerLabel,
+    isUsable: unavailableReason === null,
+    disabledReason: unavailableReason ?? undefined,
+    cooldownRemainingTurns: runtime.cooldownRemainingTurns,
+    visualEffectId: moveDefinition.visualEffectId,
+    visualEffects: moveDefinition.visualEffects?.map((binding) => ({ ...binding })),
+  };
+};
 
 const toKnownMoves = (
+  combatant: BattleCombatantState,
   knownMoveIds: readonly MoveId[],
   moveDefinitionsById: ReadonlyMap<MoveId, MoveDefinition>,
 ) =>
   knownMoveIds
     .map((moveId) => moveDefinitionsById.get(moveId))
     .filter((moveDefinition): moveDefinition is MoveDefinition => Boolean(moveDefinition))
-    .map(toMoveViewModel);
+    .map((moveDefinition) => toMoveViewModel(moveDefinition, combatant));
 
 const isPlayerAction = (state: BattleState, action: BattleActionSelection) =>
   state.playerCombatants.some((combatant) => combatant.instanceId === action.actorId);
@@ -84,6 +118,7 @@ const toCombatantViewModel = (
   currentCommandActorId: BattleCombatantState["instanceId"] | null,
 ): BattleCombatantViewModel => ({
   instanceId: combatant.instanceId,
+  foodId: combatant.foodId,
   side: combatant.side,
   partyIndex: combatant.partyIndex,
   name: combatant.name,
@@ -108,7 +143,7 @@ const toCombatantViewModel = (
   defenseStageRemainingTurns: combatant.statStages.defense.remainingTurns,
   hasEvasionUp: combatant.evasionUp.isActive,
   evasionUpRemainingTurns: combatant.evasionUp.remainingTurns,
-  knownMoves: toKnownMoves(combatant.knownMoveIds, moveDefinitionsById),
+  knownMoves: toKnownMoves(combatant, combatant.knownMoveIds, moveDefinitionsById),
   reservedActionLabel,
   isCurrentCommandActor: currentCommandActorId === combatant.instanceId,
 });

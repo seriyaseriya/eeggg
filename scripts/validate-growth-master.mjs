@@ -45,8 +45,25 @@ const foodsSource = readFileSync(resolve(root, "features/food/data/foods.ts"), "
 const foodsModule = loadTypeScriptModule("features/food/data/foods.ts", idPrelude);
 const experienceTablesModule = loadTypeScriptModule("features/food/data/experienceTables.ts", idPrelude);
 const growthCurvesModule = loadTypeScriptModule("features/food/data/growthCurves.ts", idPrelude);
+const foodSystemBonusesModule = loadTypeScriptModule("features/food/data/foodSystemBonuses.ts");
+const miracleGenerationBonusesModule = loadTypeScriptModule("features/food/data/miracleGenerationBonuses.ts");
+const modifiersModule = loadTypeScriptModule("features/food/data/modifiers.ts", `${idPrelude}
+const modifierId = (value) => value;
+`);
 const experienceLogicModule = loadTypeScriptModule("features/food/logic/experience.ts");
 const levelRewardsLogicModule = loadTypeScriptModule("features/food/logic/levelRewards.ts");
+const modifierLogicModule = loadTypeScriptModule("features/food/logic/modifier.ts", "", {
+  addFoodStats: levelRewardsLogicModule.addFoodStats,
+  modifierId: (value) => value,
+  sampleModifierDefinitions: modifiersModule.sampleModifierDefinitions,
+  zeroFoodStats: levelRewardsLogicModule.zeroFoodStats,
+});
+const statBonusMastersLogicModule = loadTypeScriptModule("features/food/logic/statBonusMasters.ts", "", {
+  addFoodStats: levelRewardsLogicModule.addFoodStats,
+  foodSystemBonusBySystem: foodSystemBonusesModule.foodSystemBonusBySystem,
+  miracleGenerationBonusDefinitions: miracleGenerationBonusesModule.miracleGenerationBonusDefinitions,
+  zeroFoodStats: levelRewardsLogicModule.zeroFoodStats,
+});
 const experienceGainLogicModule = loadTypeScriptModule("features/food/logic/experienceGain.ts", "", {
   addPartialFoodStats: levelRewardsLogicModule.addPartialFoodStats,
   getLevelFromExperience: experienceLogicModule.getLevelFromExperience,
@@ -65,17 +82,28 @@ const growthLogicModule = loadTypeScriptModule("features/food/logic/growth.ts", 
   addFoodStats: levelRewardsLogicModule.addFoodStats,
   getEarnedLevelRewardSummary: levelRewardsLogicModule.getEarnedLevelRewardSummary,
   getLevelFromExperience: experienceLogicModule.getLevelFromExperience,
+  getMiracleGenerationStatBonus: statBonusMastersLogicModule.getMiracleGenerationStatBonus,
+  getModifierStatBonuses: modifierLogicModule.getModifierStatBonuses,
 });
 
 const foodCatalog = foodsModule.foodCatalog;
 const experienceTables = experienceTablesModule.experienceTables;
 const growthCurves = growthCurvesModule.growthCurves;
+const foodSystemBonusDefinitions = foodSystemBonusesModule.foodSystemBonusDefinitions;
+const miracleGenerationBonusDefinitions = miracleGenerationBonusesModule.miracleGenerationBonusDefinitions;
+const modifierDefinitions = modifiersModule.sampleModifierDefinitions;
 const { getLevelFromExperience } = experienceLogicModule;
 const { getEarnedLevelRewardSummary, zeroFoodStats } = levelRewardsLogicModule;
+const {
+  calculateParentFoodSystemStatBonuses,
+  getFoodSystemStatBonus,
+  getMiracleGenerationStatBonus,
+} = statBonusMastersLogicModule;
 const { calculateExperienceGain } = experienceGainLogicModule;
 const { calculateBattleRewardResult } = battleRewardLogicModule;
 const { applyBattleRewardToFoodInstance, applyBattleRewardsToFoodInstances } = applyBattleRewardLogicModule;
 const { addPermanentStatBonuses, calculateNormalLevelStats, getCurrentFoodStats } = growthLogicModule;
+const { getModifierStatBonuses } = modifierLogicModule;
 
 const errors = [];
 const warnings = [];
@@ -177,6 +205,8 @@ const levelLogicIssues = [];
 const normalGrowthIssues = [];
 const rewardLogicIssues = [];
 const currentStatsIssues = [];
+const foodSystemBonusIssues = [];
+const miracleGenerationBonusIssues = [];
 const experienceGainIssues = [];
 const battleRewardIssues = [];
 const applyBattleRewardIssues = [];
@@ -219,6 +249,89 @@ const isWithinNormalGrowthRange = (food, stats) =>
   statsKeys.every((stat) => stats[stat] >= food.baseStats[stat] && stats[stat] <= food.maxStats[stat]);
 const hasAnyPositiveStat = (stats) => statsKeys.some((stat) => stats[stat] > 0);
 
+const foodSystems = ["bread", "rice", "noodle", "meat", "seafood", "vegetable", "dairy", "egg", "sweet", "none"];
+const foodSystemBonusSystems = foodSystemBonusDefinitions.map((definition) => definition.system);
+for (const system of foodSystems) {
+  if (!foodSystemBonusSystems.includes(system)) {
+    foodSystemBonusIssues.push(`FoodSystemBonusMaster missing system: ${system}`);
+  }
+}
+for (const system of duplicates(foodSystemBonusSystems)) {
+  foodSystemBonusIssues.push(`FoodSystemBonusMaster duplicate system: ${system}`);
+}
+for (const definition of foodSystemBonusDefinitions) {
+  if (!foodSystems.includes(definition.system)) {
+    foodSystemBonusIssues.push(`FoodSystemBonusMaster unknown system: ${definition.system}`);
+  }
+  if (!isIntegerFoodStats(definition.statBonuses) || !isNonNegativeFoodStats(definition.statBonuses)) {
+    foodSystemBonusIssues.push(`FoodSystemBonusMaster has invalid stat bonuses: ${definition.system}`);
+  }
+}
+const breadSystemBonus = getFoodSystemStatBonus("bread");
+const riceSystemBonus = getFoodSystemStatBonus("rice");
+const parentSystemBonus = calculateParentFoodSystemStatBonuses({
+  foodDefinitions: [
+    { id: "food_bread", system: "bread" },
+    { id: "food_white_rice", system: "rice" },
+  ],
+  parentInstances: [
+    { foodId: "food_bread" },
+    { foodId: "food_white_rice" },
+  ],
+});
+if (
+  !isSameStats(parentSystemBonus, {
+    hp: breadSystemBonus.hp + riceSystemBonus.hp,
+    attack: breadSystemBonus.attack + riceSystemBonus.attack,
+    defense: breadSystemBonus.defense + riceSystemBonus.defense,
+    sp: breadSystemBonus.sp + riceSystemBonus.sp,
+  })
+) {
+  foodSystemBonusIssues.push("Parent FoodSystem bonuses should sum both parents.");
+}
+
+const generationMinimums = miracleGenerationBonusDefinitions.map((definition) => definition.minimumMiracleCookingCount);
+for (const minimum of duplicates(generationMinimums)) {
+  miracleGenerationBonusIssues.push(`MiracleGenerationBonusMaster duplicate minimum: ${minimum}`);
+}
+if (!generationMinimums.includes(0)) {
+  miracleGenerationBonusIssues.push("MiracleGenerationBonusMaster must include minimum 0.");
+}
+for (const definition of miracleGenerationBonusDefinitions) {
+  if (
+    !Number.isSafeInteger(definition.minimumMiracleCookingCount) ||
+    definition.minimumMiracleCookingCount < 0
+  ) {
+    miracleGenerationBonusIssues.push(`Invalid miracle generation minimum: ${definition.minimumMiracleCookingCount}`);
+  }
+  if (!isIntegerFoodStats(definition.statBonuses) || !isNonNegativeFoodStats(definition.statBonuses)) {
+    miracleGenerationBonusIssues.push(`Invalid miracle generation stat bonuses: ${definition.minimumMiracleCookingCount}`);
+  }
+  if (definition.statBonuses.sp !== 0) {
+    miracleGenerationBonusIssues.push(`MiracleGenerationBonusMaster SP must stay 0: ${definition.minimumMiracleCookingCount}`);
+  }
+}
+const expectedGenerationBonuses = new Map([
+  [0, { hp: 0, attack: 0, defense: 0, sp: 0 }],
+  [4, { hp: 0, attack: 0, defense: 0, sp: 0 }],
+  [5, { hp: 1, attack: 1, defense: 1, sp: 0 }],
+  [9, { hp: 1, attack: 1, defense: 1, sp: 0 }],
+  [10, { hp: 2, attack: 2, defense: 2, sp: 0 }],
+  [19, { hp: 2, attack: 2, defense: 2, sp: 0 }],
+  [20, { hp: 4, attack: 3, defense: 3, sp: 0 }],
+  [39, { hp: 4, attack: 3, defense: 3, sp: 0 }],
+  [40, { hp: 6, attack: 5, defense: 5, sp: 0 }],
+  [80, { hp: 6, attack: 5, defense: 5, sp: 0 }],
+]);
+for (const [count, expectedBonus] of expectedGenerationBonuses) {
+  if (!isSameStats(getMiracleGenerationStatBonus(count), expectedBonus)) {
+    miracleGenerationBonusIssues.push(`Miracle generation count ${count} resolved to the wrong bonus.`);
+  }
+}
+if (!isSameStats(getMiracleGenerationStatBonus(-1), expectedGenerationBonuses.get(0))) {
+  miracleGenerationBonusIssues.push("Negative miracleCookingCount should resolve as 0.");
+}
+
 for (const table of experienceTables) {
   for (const expectedLevel of [1, 15, 30]) {
     const experience = table.cumulativeExperienceByLevel[expectedLevel - 1];
@@ -247,8 +360,19 @@ for (const food of foodCatalog) {
       normalGrowthIssues.push(`${food.id}: Lv30 normal stats must equal maxStats`);
     }
 
-    const rewardSummary = getEarnedLevelRewardSummary(food, level);
-    const currentStats = addPermanentStatBonuses(normalLevelStats, rewardSummary.progressionStatBonuses, zeroFoodStats());
+    const progressionStatBonuses = zeroFoodStats();
+    const inheritedStatBonuses = zeroFoodStats();
+    const foodSystemStatBonuses = zeroFoodStats();
+    const miracleGenerationStatBonuses = zeroFoodStats();
+    const modifierStatBonuses = zeroFoodStats();
+    const currentStats = addPermanentStatBonuses(
+      normalLevelStats,
+      progressionStatBonuses,
+      inheritedStatBonuses,
+      foodSystemStatBonuses,
+      miracleGenerationStatBonuses,
+      modifierStatBonuses,
+    );
     if (!isIntegerFoodStats(currentStats) || !isNonNegativeFoodStats(currentStats)) {
       currentStatsIssues.push(`${food.id}: invalid current stats at Lv${level}`);
     }
@@ -257,7 +381,10 @@ for (const food of foodCatalog) {
       food,
       {
         experience: table.cumulativeExperienceByLevel[level - 1],
-        inheritedStatBonuses: zeroFoodStats(),
+        progressionStatBonuses,
+        inheritedStatBonuses,
+        foodSystemStatBonuses,
+        miracleCookingCount: 0,
       },
       table,
       curve,
@@ -265,6 +392,31 @@ for (const food of foodCatalog) {
     if (!isSameStats(instanceDrivenStats, currentStats)) {
       currentStatsIssues.push(`${food.id}: getCurrentFoodStats mismatch at Lv${level}`);
     }
+  }
+
+  const bonusDrivenStats = getCurrentFoodStats(
+    food,
+    {
+      experience: table.cumulativeExperienceByLevel[0],
+      progressionStatBonuses: { hp: 1, attack: 2, defense: 3, sp: 4 },
+      inheritedStatBonuses: { hp: 5, attack: 6, defense: 7, sp: 8 },
+      foodSystemStatBonuses: { hp: 9, attack: 10, defense: 11, sp: 12 },
+      miracleCookingCount: 10,
+      modifierIds: ["modifier_spicy"],
+      modifierDefinitions,
+    },
+    table,
+    curve,
+  );
+  const spicyModifierStatBonuses = getModifierStatBonuses(["modifier_spicy"], modifierDefinitions);
+  const expectedBonusDrivenStats = {
+    hp: Math.min(food.maxStats.hp, food.baseStats.hp + 17 + spicyModifierStatBonuses.hp),
+    attack: Math.min(food.maxStats.attack, food.baseStats.attack + 20 + spicyModifierStatBonuses.attack),
+    defense: Math.min(food.maxStats.defense, food.baseStats.defense + 23 + spicyModifierStatBonuses.defense),
+    sp: Math.min(food.maxStats.sp, food.baseStats.sp + 24 + spicyModifierStatBonuses.sp),
+  };
+  if (!isSameStats(bonusDrivenStats, expectedBonusDrivenStats)) {
+    currentStatsIssues.push(`${food.id}: getCurrentFoodStats must use saved permanent bonuses and modifier stat bonuses`);
   }
 
   const lv1Rewards = getEarnedLevelRewardSummary(food, 1);
@@ -840,6 +992,8 @@ for (const item of levelLogicIssues) errors.push(`Invalid level logic: ${item}`)
 for (const item of normalGrowthIssues) errors.push(`Invalid normal growth logic: ${item}`);
 for (const item of rewardLogicIssues) errors.push(`Invalid level reward logic: ${item}`);
 for (const item of currentStatsIssues) errors.push(`Invalid current stats logic: ${item}`);
+for (const item of foodSystemBonusIssues) errors.push(`Invalid FoodSystemBonusMaster: ${item}`);
+for (const item of miracleGenerationBonusIssues) errors.push(`Invalid MiracleGenerationBonusMaster: ${item}`);
 for (const item of experienceGainIssues) errors.push(`Invalid experience gain logic: ${item}`);
 for (const item of battleRewardIssues) errors.push(`Invalid battle reward logic: ${item}`);
 for (const item of applyBattleRewardIssues) errors.push(`Invalid apply battle reward logic: ${item}`);
@@ -913,6 +1067,8 @@ console.log(`Level logic issues: ${levelLogicIssues.length}`);
 console.log(`Normal growth logic issues: ${normalGrowthIssues.length}`);
 console.log(`Level reward logic issues: ${rewardLogicIssues.length}`);
 console.log(`Current stats logic issues: ${currentStatsIssues.length}`);
+console.log(`FoodSystemBonusMaster issues: ${foodSystemBonusIssues.length}`);
+console.log(`MiracleGenerationBonusMaster issues: ${miracleGenerationBonusIssues.length}`);
 console.log(`Experience gain logic issues: ${experienceGainIssues.length}`);
 console.log(`Battle reward logic issues: ${battleRewardIssues.length}`);
 console.log(`Apply battle reward logic issues: ${applyBattleRewardIssues.length}`);

@@ -1,0 +1,67 @@
+import type { AdventureDiaryEntryDefinition } from "@/features/adventure-diary/logic/adventureDiary";
+
+export const adventureDiaryEntryDefinitions = [
+  {
+    id: "chapter1_departure",
+    title: "旅立ち",
+    body: "今日からボクの旅が始まる！\nキングオブフードを目指して、いろんな料理と出会うぞ！",
+    category: "chapter1",
+    order: 10,
+  },
+  {
+    id: "chapter1_sakura_road_arrival",
+    title: "サクラ街道到着",
+    body: "サクラ街道にやってきた！\nきれいな道だけど、修行中のフードもたくさんいるみたいだ。",
+    category: "chapter1",
+    order: 20,
+    hint: "サクラ街道へ向かおう。",
+  },
+  {
+    id: "chapter1_conveyor_sushi_defeated",
+    title: "回転寿司撃破",
+    body: "サクラ街道の回転寿司に勝った！\n目が回りそうな戦いだったけど、またひとつ強くなれた気がする！",
+    category: "chapter1",
+    order: 30,
+    hint: "サクラ街道の強敵に挑もう。",
+  },
+  {
+    id: "chapter1_sakura_town_arrival",
+    title: "サクラの町到着",
+    body: "サクラの町に着いた！\n町じゅう桜だらけだ。なんだかいい匂いもするぞ！",
+    category: "chapter1",
+    order: 40,
+    hint: "サクラの町を目指そう。",
+  },
+  {
+    id: "chapter1_three_sushi_collected",
+    title: "三種の寿司",
+    body: "最高のスシが3種類そろった！\nマグロ、たまご、いくら！ これなら御神木も元気になるはず！",
+    category: "chapter1",
+    order: 50,
+    hint: "三種類の寿司を集めよう。",
+  },
+  {
+    id: "chapter1_premium_sushi_defeated",
+    title: "特上握り寿司撃破",
+    body: "特上握り寿司との勝負に勝った！\nまだまだ旅は続く。もっと強くなって、世界中の料理に会いに行こう！",
+    category: "chapter1",
+    order: 60,
+    hint: "特上握り寿司との勝負に勝とう。",
+  },
+  {
+    id: "first_normal_cooking",
+    title: "初めての通常調理",
+    body: "はじめて自分でフードを調理した！\n窯から新しい仲間が出てきた瞬間、ちょっと感動した！",
+    category: "cooking",
+    order: 70,
+    hint: "通常調理を成功させよう。",
+  },
+  {
+    id: "first_miracle_cooking",
+    title: "初めてのミラクル調理",
+    body: "はじめてのミラクル調理！\n2体のフードから新しいフードが生まれた。料理って本当に不思議だ！",
+    category: "cooking",
+    order: 80,
+    hint: "ミラクル調理を成功させよう。",
+  },
+] as const satisfies readonly AdventureDiaryEntryDefinition[];

@@ -11,9 +11,7 @@ export type MiracleCookingModifierGrantRolls = {
   normalModifierRoll: number;
 };
 
-const MODIFIER_GRANT_THRESHOLD = 0.7;
-const LEGENDARY_MODIFIER_THRESHOLD = 0.99;
-const LEGENDARY_MODIFIER_RARITY = "legendary";
+const FORMAL_MODIFIER_GRANT_THRESHOLD = 0.8;
 
 const assertRoll = (roll: number, label: string) => {
   if (!Number.isFinite(roll) || roll < 0 || roll >= 1) {
@@ -24,33 +22,20 @@ const assertRoll = (roll: number, label: string) => {
 export const getNormalMiracleCookingModifierDefinitions = (
   modifierDefinitions: readonly ModifierDefinition[],
 ): readonly ModifierDefinition[] =>
-  modifierDefinitions.filter((modifierDefinition) => modifierDefinition.rarity !== LEGENDARY_MODIFIER_RARITY);
+  modifierDefinitions.filter((modifierDefinition) => modifierDefinition.rarity !== "legendary");
 
-const getLegendaryMiracleCookingModifierDefinition = (
-  modifierDefinitions: readonly ModifierDefinition[],
-): ModifierDefinition => {
-  const legendaryDefinitions = modifierDefinitions.filter(
-    (modifierDefinition) => modifierDefinition.rarity === LEGENDARY_MODIFIER_RARITY,
-  );
-  if (legendaryDefinitions.length !== 1) {
-    throw new RangeError("Miracle cooking modifier master must contain exactly one legendary modifier.");
-  }
-  return legendaryDefinitions[0];
-};
-
-const selectWeightedNormalModifier = ({
+const selectWeightedModifier = ({
   modifierDefinitions,
   normalModifierRoll,
 }: {
   modifierDefinitions: readonly ModifierDefinition[];
   normalModifierRoll: number;
 }): ModifierDefinition => {
-  const normalModifierDefinitions = getNormalMiracleCookingModifierDefinitions(modifierDefinitions);
-  if (normalModifierDefinitions.length === 0) {
-    throw new RangeError("Miracle cooking modifier master must contain normal modifier candidates.");
+  if (modifierDefinitions.length === 0) {
+    throw new RangeError("Miracle cooking modifier master must contain modifier candidates.");
   }
 
-  const totalWeight = normalModifierDefinitions.reduce((total, modifierDefinition) => {
+  const totalWeight = modifierDefinitions.reduce((total, modifierDefinition) => {
     if (!Number.isFinite(modifierDefinition.selectionWeight) || modifierDefinition.selectionWeight <= 0) {
       throw new RangeError(`Modifier selectionWeight must be positive: ${modifierDefinition.id}.`);
     }
@@ -59,12 +44,12 @@ const selectWeightedNormalModifier = ({
 
   const threshold = normalModifierRoll * totalWeight;
   let accumulatedWeight = 0;
-  for (const modifierDefinition of normalModifierDefinitions) {
+  for (const modifierDefinition of modifierDefinitions) {
     accumulatedWeight += modifierDefinition.selectionWeight;
     if (threshold < accumulatedWeight) return modifierDefinition;
   }
 
-  return normalModifierDefinitions[normalModifierDefinitions.length - 1];
+  return modifierDefinitions[modifierDefinitions.length - 1];
 };
 
 export const createMiracleCookingModifierGrant = ({
@@ -79,18 +64,12 @@ export const createMiracleCookingModifierGrant = ({
   assertRoll(rarityRoll, "rarityRoll");
   assertRoll(normalModifierRoll, "normalModifierRoll");
 
-  if (grantRoll < MODIFIER_GRANT_THRESHOLD) {
+  if (grantRoll < FORMAL_MODIFIER_GRANT_THRESHOLD) {
     return { grantedModifierId: null };
   }
 
-  if (rarityRoll >= LEGENDARY_MODIFIER_THRESHOLD) {
-    return {
-      grantedModifierId: getLegendaryMiracleCookingModifierDefinition(modifierDefinitions).id,
-    };
-  }
-
   return {
-    grantedModifierId: selectWeightedNormalModifier({
+    grantedModifierId: selectWeightedModifier({
       modifierDefinitions,
       normalModifierRoll,
     }).id,

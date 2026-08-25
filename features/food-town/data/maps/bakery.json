@@ -1,0 +1,81 @@
+{
+  "mapId": "bakery",
+  "background": {
+    "src": "/images/maps/food-town/bakery/background.png",
+    "width": 1672,
+    "height": 941
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/food-town/bakery/walkmask.png",
+    "width": 1672,
+    "height": 941
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 1223.9289074751698,
+    "y": 639.908103110298,
+    "facing": "right"
+  },
+  "playerScale": 1.7,
+  "playerPerspective": {
+    "enabled": false,
+    "farY": 0,
+    "nearY": 941,
+    "farScale": 0.72,
+    "nearScale": 1
+  },
+  "playerMoveSpeedMultiplier": 1.5,
+  "verticalSpeedMultiplier": 1.05,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "default",
+      "position": {
+        "x": 1223.9289074751698,
+        "y": 639.908103110298
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-food-town-outdoor",
+      "position": {
+        "x": 1219.8606491766857,
+        "y": 550.4084379900679
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "toast",
+      "foodId": "food_toast",
+      "position": {
+        "x": 811.636517577104,
+        "y": 491.158839192368
+      },
+      "displayName": "トースト",
+      "displayScale": 1.7,
+      "dialogueId": "bakery-toast",
+      "interactionRadius": 90
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "interior-exit",
+      "label": "外へ出る",
+      "bounds": {
+        "x": 1315.0645991244116,
+        "y": 407.5243073706221,
+        "width": 295.92906266335604,
+        "height": 189.0491783193935
+      },
+      "destinationMapId": "food-town-outdoor",
+      "destinationSpawnId": "from-bakery"
+    }
+  ],
+  "eventPoints": [],
+  "safeAreas": []
+}

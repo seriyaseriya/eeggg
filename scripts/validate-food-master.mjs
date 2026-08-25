@@ -22,7 +22,7 @@ const expectedSystemCounts = {
 const validRankLayers = {
   basic: new Set(["basicLower", "basicMiddle", "basicUpper"]),
   popular: new Set(["popularLowest", "popularLower", "popularMiddle", "popularUpper"]),
-  premium: new Set(["premiumLower", "premiumUpper"]),
+  premium: new Set(["premiumLower", "premiumMiddle", "premiumUpper"]),
   golden: new Set(["goldenLower", "goldenUpper"]),
 };
 

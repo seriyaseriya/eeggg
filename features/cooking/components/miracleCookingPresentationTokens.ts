@@ -1,0 +1,15 @@
+export const miracleCookingPresentationTokens = {
+  parentFoodSizePx: 132,
+  absorbDurationMs: 1000,
+  potShakeStrengthPx: 3,
+  steamStrengthOpacity: 0.78,
+  glowStrengthPx: 44,
+  chargeDurationMs: 1050,
+  revealFoodSizePx: 360,
+  sparkleIntensity: 0.72,
+  specialCombinationGlowPx: 30,
+  specialCombinationFloatPx: 4,
+  parentDetailWidthRem: 44,
+  parentDetailPortraitSizePx: 220,
+  skillFoodListMaxHeightRem: 32,
+} as const;

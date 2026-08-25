@@ -1,0 +1,177 @@
+{
+  "mapId": "sakura-castle-town",
+  "background": {
+    "src": "/images/maps/sakura-town/sakura-castle-town/background.png",
+    "width": 1672,
+    "height": 941
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/sakura-town/sakura-castle-town/walkmask.png",
+    "width": 1672,
+    "height": 941
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 790.7290055939604,
+    "y": 838.7439398762962,
+    "facing": "right"
+  },
+  "playerScale": 1,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 941,
+    "farScale": 0.65,
+    "nearScale": 1
+  },
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "sakura-castle-town-player-spawn",
+      "position": {
+        "x": 790.7290055939604,
+        "y": 838.7439398762962
+      },
+      "facing": "right"
+    },
+    {
+      "id": "default",
+      "position": {
+        "x": 748.256060123704,
+        "y": 840.1596183145352
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-sakura-sacred-tree-plaza",
+      "position": {
+        "x": 760.9979761688194,
+        "y": 844.4618428233582
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-sakura-castle",
+      "position": {
+        "x": 814.79645715845,
+        "y": 730.4242058168091
+      },
+      "facing": "left"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "castle-town-conveyor-sushi",
+      "foodId": "food_conveyor_belt_sushi",
+      "position": {
+        "x": 310.90636085592143,
+        "y": 820.4972598690194
+      },
+      "displayName": "回転寿司",
+      "dialogueId": "sakura-castle-town-conveyor-sushi",
+      "interactionRadius": 96
+    },
+    {
+      "id": "castle-town-tkg",
+      "foodId": "food_tkg",
+      "position": {
+        "x": 594.5362413589231,
+        "y": 779.5164109400581
+      },
+      "displayName": "TKG",
+      "dialogueId": "sakura-castle-town-tkg",
+      "interactionRadius": 96
+    },
+    {
+      "id": "castle-town-fish",
+      "foodId": "food_fish",
+      "position": {
+        "x": 969.0527333090776,
+        "y": 772.9167116722758
+      },
+      "displayName": "おさかな",
+      "dialogueId": "sakura-castle-town-fish",
+      "interactionRadius": 96
+    },
+    {
+      "id": "castle-town-egg-sushi-sparring",
+      "foodId": "food_egg_sushi",
+      "position": {
+        "x": 1097.5273785701293,
+        "y": 822.384471075132
+      },
+      "displayName": "たまご寿司",
+      "dialogueId": "sakura-castle-town-sparring-egg-sushi",
+      "interactionRadius": 96,
+      "battleEncounterId": "sakura-castle-town-sparring-egg-sushi",
+      "postVictoryDialogueId": "sakura-castle-town-sparring-egg-sushi-victory"
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "to-sacred-tree-plaza",
+      "bounds": {
+        "x": 8.494502683282008,
+        "y": 889.4406039657996,
+        "width": 1663.505497316718,
+        "height": 51.559396034200404
+      },
+      "destinationMapId": "sakura-sacred-tree-plaza",
+      "destinationSpawnId": "from-sakura-castle-town"
+    },
+    {
+      "id": "to-sakura-castle",
+      "bounds": {
+        "x": 574.8753354102237,
+        "y": 554.9756649934053,
+        "width": 500,
+        "height": 175
+      },
+      "destinationMapId": "sakura-castle",
+      "destinationSpawnId": "from-sakura-castle-town",
+      "confirmBeforeMove": true,
+      "requiredStoryFlagId": "sakuraTown.event.castleGateOpened",
+      "lockedDialogueId": "sakura-castle-front-gate-blocked"
+    }
+  ],
+  "eventPoints": [
+    {
+      "id": "castle-town-gate-note",
+      "eventId": "castle-town-gate-note",
+      "activation": "interact",
+      "bounds": {
+        "x": 574.8753354102237,
+        "y": 554.9756649934053,
+        "width": 500,
+        "height": 175
+      }
+    },
+    {
+      "id": "castle-town-challenger-reception-note",
+      "eventId": "castle-town-challenger-reception-note",
+      "activation": "interact",
+      "bounds": {
+        "x": 1167.7672935237401,
+        "y": 652.1836044092231,
+        "width": 314.5271511733672,
+        "height": 208.9289882549573
+      }
+    },
+    {
+      "id": "castle-town-castle-sign-note",
+      "eventId": "castle-town-castle-sign-note",
+      "activation": "interact",
+      "bounds": {
+        "x": 200.956518896671,
+        "y": 579.5117578338185,
+        "width": 329.95124897671445,
+        "height": 178.25080015235585
+      }
+    }
+  ],
+  "safeAreas": []
+}

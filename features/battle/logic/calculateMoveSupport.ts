@@ -1,13 +1,14 @@
 import type { BattleCombatantState, MoveDefinition, MoveEffect } from "@/features/battle/types";
 import { getMoveEffectCategory } from "@/features/battle/logic/getMoveEffectCategory";
+import { normalizeMoveEffects } from "@/features/battle/logic/moveEffects";
 import type { FoodInstanceId, MoveId } from "@/features/game/types/ids";
 
 type SingleTargetSupportMoveDefinition = MoveDefinition & {
-  target: "singleAlly" | "self";
+  target: "singleAlly" | "allAllies" | "self";
 };
 
-type SpRecoveryEffect = Extract<MoveEffect, { type: "spRecovery" }>;
-type EvasionUpEffect = Extract<MoveEffect, { type: "normalAttackEvasion" }>;
+type SpRecoveryEffect = Extract<MoveEffect, { type: "healSp" }>;
+type EvasionUpEffect = Extract<MoveEffect, { type: "evasionModifier" }>;
 
 export type CalculateMoveSupportInput = {
   actor: BattleCombatantState;
@@ -97,21 +98,17 @@ function assertSingleTargetSupportMove(move: MoveDefinition): asserts move is Si
     throw new RangeError("calculateMoveSupport only supports support moves.");
   }
 
-  if (move.target !== "singleAlly" && move.target !== "self") {
-    throw new RangeError("calculateMoveSupport currently supports only singleAlly and self moves.");
+  if (move.target !== "singleAlly" && move.target !== "allAllies" && move.target !== "self") {
+    throw new RangeError("calculateMoveSupport currently supports only ally and self moves.");
   }
 }
 
 const getSingleSupportEffect = (move: MoveDefinition): SpRecoveryEffect | EvasionUpEffect => {
-  const effects = move.effects.filter(
+  const effects = normalizeMoveEffects(move).filter(
     (effect): effect is SpRecoveryEffect | EvasionUpEffect =>
-      effect.type === "spRecovery" || effect.type === "normalAttackEvasion",
+      effect.type === "healSp" || effect.type === "evasionModifier",
   );
-
-  if (effects.length !== 1) {
-    throw new RangeError("Support moves must include exactly one support effect.");
-  }
-
+  if (effects.length !== 1) throw new RangeError("Support moves must include exactly one support effect.");
   return effects[0];
 };
 
@@ -129,6 +126,10 @@ const calculateSpRecoveryAmount = (effect: SpRecoveryEffect, target: BattleComba
   }
 
   if (effect.valueType === "maxSpRatio") {
+    if (effect.amount > 1) {
+      throw new RangeError("maxSpRatio SP recovery amount must be 1 or less.");
+    }
+
     return Math.floor(target.maxSp * effect.amount);
   }
 
@@ -163,7 +164,7 @@ export const calculateMoveSupport = ({
   }
 
   const effect = getSingleSupportEffect(move);
-  if (effect.type === "spRecovery") {
+  if (effect.type === "healSp") {
     const recoveryAmount = calculateSpRecoveryAmount(effect, target);
     if (!Number.isInteger(recoveryAmount) || recoveryAmount <= 0) {
       throw new RangeError("Calculated SP recovery amount must be a positive integer.");

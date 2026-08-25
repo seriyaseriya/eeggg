@@ -1,0 +1,100 @@
+{
+  "mapId": "sakura-shopping-street",
+  "background": {
+    "src": "/images/maps/sakura-town/sakura-shopping-street/background.png",
+    "width": 1656,
+    "height": 950
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/sakura-town/sakura-shopping-street/walkmask.png",
+    "width": 1656,
+    "height": 950
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 919.411185941836,
+    "y": 583.2027489425915,
+    "facing": "right"
+  },
+  "playerScale": 1,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 950,
+    "farScale": 0.65,
+    "nearScale": 1
+  },
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "sakura-shopping-street-player-spawn",
+      "position": {
+        "x": 919.411185941836,
+        "y": 583.2027489425915
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "sakura-town-egg-sushi-challenger",
+      "foodId": "food_egg_sushi",
+      "position": {
+        "x": 490.7722636934195,
+        "y": 587.0559801730695
+      },
+      "displayName": "たまご寿司",
+      "dialogueId": "sakura-town-egg-sushi-normal",
+      "interactionRadius": 96,
+      "battleEncounterId": "sakura-town-premium-egg-sushi-battle",
+      "battleRequiredProgress": "collect-three-sushi",
+      "preBattleDialogueId": "sakura-town-egg-sushi-battle-before",
+      "postVictoryDialogueId": "sakura-town-egg-sushi-battle-victory",
+      "storyVictoryFlagId": "sakuraTown.premiumSushi.egg"
+    },
+    {
+      "id": "shopping-chikuzenni-visitor",
+      "foodId": "food_chikuzenni",
+      "position": {
+        "x": 208.92873953974888,
+        "y": 826.8332659756561
+      },
+      "displayName": "筑前煮",
+      "interactionRadius": 96
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy-01",
+      "foodId": "food_white_rice",
+      "displayName": "White Rice",
+      "encounterId": "sakura-shopping-white-rice",
+      "spawnPosition": {
+        "x": 1040.436929440852,
+        "y": 871.7038738588817
+      },
+      "detectRadius": 280,
+      "chaseRadius": 520,
+      "contactRadius": 46,
+      "moveSpeedPixelsPerSecond": 150
+    }
+  ],
+  "exits": [
+    {
+      "id": "exit-01",
+      "bounds": {
+        "x": 754.4065744688551,
+        "y": 344.63705455948246,
+        "width": 358.0173023689588,
+        "height": 178.99406423751367
+      },
+      "destinationMapId": "sakura-sacred-tree-plaza",
+      "destinationSpawnId": "from-sakura-shopping-street"
+    }
+  ],
+  "eventPoints": [],
+  "safeAreas": []
+}

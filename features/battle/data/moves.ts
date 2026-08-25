@@ -6,9 +6,28 @@ import type {
   MoveRole,
   MoveTarget,
 } from "@/features/battle/types";
-import { foodCatalog } from "@/features/food/data/foods";
+import generatedCommonMoves from "@/features/battle/data/generated/commonMoves.json";
+import generatedUniqueMoves from "@/features/battle/data/generated/uniqueMoves.json";
+import moveBalanceOverrides from "@/features/battle/data/moveBalanceOverrides.json";
+import { applyBaseMoveVfxAssignments } from "@/features/battle-vfx/data/moveVfxAssignments";
+import {
+  applyMoveBalanceOverrides,
+  type MoveBalanceOverrideMap,
+} from "@/features/battle/logic/moveBalanceOverrides";
 import type { FoodSystem } from "@/features/food/types";
 import { moveId } from "@/features/game/types/ids";
+
+type GeneratedCommonMoveMaster = {
+  moves: MoveDefinition[];
+};
+
+const generatedCommonMoveDefinitions = applyBaseMoveVfxAssignments(
+  (generatedCommonMoves as unknown as GeneratedCommonMoveMaster).moves,
+);
+const generatedUniqueMoveDefinitions = applyBaseMoveVfxAssignments(
+  (generatedUniqueMoves as unknown as GeneratedCommonMoveMaster).moves,
+);
+const moveBalanceOverrideDefinitions = moveBalanceOverrides as unknown as MoveBalanceOverrideMap;
 
 type CommonMoveProfile = {
   system: FoodSystem;
@@ -18,6 +37,13 @@ type CommonMoveProfile = {
   target: MoveTarget;
   spCost: number;
   accuracy: number;
+  guaranteedHit?: boolean;
+  priority?: number;
+  oncePerBattle?: boolean;
+  cooldownTurns?: number;
+  usageScaling?: MoveDefinition["usageScaling"];
+  visualEffectId?: string;
+  visualEffects?: MoveDefinition["visualEffects"];
   damageMultiplier?: number;
   heal?: {
     valueType: "flat" | "maxHpRatio" | "attackRatio";
@@ -37,8 +63,24 @@ const stageEffect = (
   durationTurns,
 });
 
+const damageEffect = (multiplier: number): MoveEffect => ({
+  type: "damage",
+  multiplier,
+});
+
+const healHpEffect = (heal: NonNullable<CommonMoveProfile["heal"]>): MoveEffect => ({
+  type: "healHp",
+  heal,
+});
+
+const healSpEffect = (amount: number): MoveEffect => ({
+  type: "healSp",
+  valueType: "flat",
+  amount,
+});
+
 const evasionEffect = (durationTurns: EffectDurationTurns): MoveEffect => ({
-  type: "normalAttackEvasion",
+  type: "evasionModifier",
   evasionChance: 50,
   durationTurns,
 });
@@ -53,31 +95,46 @@ const commonMove = (id: string, name: string, profile: CommonMoveProfile): MoveD
     role: profile.role,
     spCost: profile.spCost,
     accuracy: profile.accuracy,
+    guaranteedHit: profile.guaranteedHit,
+    priority: profile.priority,
+    oncePerBattle: profile.oncePerBattle,
+    cooldownTurns: profile.cooldownTurns,
+    usageScaling: profile.usageScaling,
+    visualEffectId: profile.visualEffectId,
+    visualEffects: profile.visualEffects,
     effects: profile.effects,
     isExclusive: false,
     description: `仮データ: ${profile.label}系統の共通技。正式な技名と効果量は後で調整する。`,
   };
 
   if (profile.role === "attack") {
-    return {
+    const move = {
       ...base,
-      role: "attack",
-      damageMultiplier: profile.damageMultiplier ?? 1,
+      role: "attack" as const,
+    };
+    if (profile.damageMultiplier === undefined) return move as MoveDefinition;
+    return {
+      ...move,
+      damageMultiplier: profile.damageMultiplier,
     };
   }
 
   if (profile.role === "heal") {
-    return {
+    const move = {
       ...base,
-      role: "heal",
-      heal: profile.heal ?? { valueType: "flat", amount: 12 },
+      role: "heal" as const,
+    };
+    if (profile.heal === undefined) return move as MoveDefinition;
+    return {
+      ...move,
+      heal: profile.heal,
     };
   }
 
   return base as MoveDefinition;
 };
 
-const systemCommonMoveDefinitions = [
+const legacySystemCommonMoveDefinitions = [
   commonMove("move_common_bread_01", "パン共通技1", {
     system: "bread",
     label: "パン",
@@ -86,8 +143,7 @@ const systemCommonMoveDefinitions = [
     target: "singleEnemy",
     spCost: 0,
     accuracy: 95,
-    damageMultiplier: 1,
-    effects: [],
+    effects: [damageEffect(1)],
   }),
   commonMove("move_common_bread_02", "パン共通技2", {
     system: "bread",
@@ -97,8 +153,7 @@ const systemCommonMoveDefinitions = [
     target: "singleEnemy",
     spCost: 3,
     accuracy: 92,
-    damageMultiplier: 1.1,
-    effects: [],
+    effects: [damageEffect(1.1), stageEffect("defense", -1, 3)],
   }),
   commonMove("move_common_bread_03", "パン共通技3", {
     system: "bread",
@@ -193,7 +248,7 @@ const systemCommonMoveDefinitions = [
     target: "singleAlly",
     spCost: 5,
     accuracy: 100,
-    effects: [{ type: "spRecovery", valueType: "flat", amount: 4 }],
+    effects: [healSpEffect(4)],
   }),
   commonMove("move_common_rice_06", "ご飯共通技6", {
     system: "rice",
@@ -590,8 +645,7 @@ const systemCommonMoveDefinitions = [
     target: "singleAlly",
     spCost: 2,
     accuracy: 100,
-    heal: { valueType: "flat", amount: 12 },
-    effects: [],
+    effects: [healHpEffect({ valueType: "flat", amount: 12 })],
   }),
   commonMove("move_common_sweet_02", "スイーツ共通技2", {
     system: "sweet",
@@ -601,7 +655,7 @@ const systemCommonMoveDefinitions = [
     target: "singleAlly",
     spCost: 4,
     accuracy: 100,
-    effects: [{ type: "spRecovery", valueType: "flat", amount: 4 }],
+    effects: [healSpEffect(4)],
   }),
   commonMove("move_common_sweet_03", "スイーツ共通技3", {
     system: "sweet",
@@ -710,6 +764,12 @@ const systemCommonMoveDefinitions = [
   }),
 ] satisfies MoveDefinition[];
 
+void legacySystemCommonMoveDefinitions;
+
+const legacyNoneCommonMoveDefinitions = legacySystemCommonMoveDefinitions.filter(
+  (move) => move.system === "none",
+);
+
 const genericMoveDefinitions = [
   commonMove("move_generic_none_attack", "汎用無属性攻撃", {
     system: "none",
@@ -756,29 +816,415 @@ const genericMoveDefinitions = [
   }),
 ] satisfies MoveDefinition[];
 
-const exclusiveMoveDefinitions = foodCatalog.flatMap((food) => {
-  const exclusiveMoveCount = food.exclusiveMoveCount as 1 | 2;
-
-  return Array.from({ length: exclusiveMoveCount }, (_, index): MoveDefinition => ({
-    id: moveId(`move_exclusive_${food.id}_${String(index + 1).padStart(2, "0")}`),
-    name: `${food.name}のとくい技${exclusiveMoveCount > 1 ? index + 1 : ""}`,
-    system: food.system,
+const phase3AEffectFixtureMoveDefinitions = [
+  commonMove("move_validation_barrier", "Barrier validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    visualEffects: [{ visualEffectId: "vfx_juice_box_water", trigger: "barrier", anchor: "user" }],
+    effects: [{ type: "barrier", hpRatio: 0.5 }],
+  }),
+  commonMove("move_validation_damage_reduction", "Damage reduction validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "damageReduction", ratio: 0.25, durationTurns: 3 }],
+  }),
+  commonMove("move_validation_defense_ignore", "Defense ignore validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
     attribute: "none",
     target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "damage", multiplier: 1, defenseIgnoreRatio: 0.5 }],
+  }),
+  commonMove("move_validation_drain", "Drain validation", {
+    system: "none",
+    label: "validation",
     role: "attack",
-    spCost: 8 + index * 4,
-    accuracy: 95,
-    damageMultiplier: 1.4 + index * 0.25,
-    effects: [],
-    isExclusive: true,
-    description: `専用技: ${food.name}の力をいかした攻撃。`,
-  }));
-});
-
-export const sampleMoveDefinitions = [
-  ...systemCommonMoveDefinitions,
-  ...genericMoveDefinitions,
-  ...exclusiveMoveDefinitions,
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    visualEffects: [
+      { visualEffectId: "vfx_juice_box_fire", trigger: "hit", anchor: "target" },
+      { visualEffectId: "vfx_juice_box_water", trigger: "heal", anchor: "user" },
+    ],
+    effects: [{ type: "damage", multiplier: 1 }, { type: "drain", ratio: 0.5 }],
+  }),
+  commonMove("move_validation_recoil", "Recoil validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "damage", multiplier: 1 }, { type: "recoil", valueType: "damageRatio", ratio: 0.25 }],
+  }),
+  commonMove("move_validation_cleanse", "Cleanse validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "cleanse", mode: "all" }],
+  }),
+  commonMove("move_validation_regeneration", "Regeneration validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "regeneration", hpRatio: 0.1, durationTurns: 3 }],
+  }),
+  commonMove("move_validation_next_attack_boost", "Next attack boost validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "nextAttackBoost", multiplier: 1.5, untilUsed: true }],
+  }),
+  commonMove("move_validation_revive", "Revive validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "singleAlly",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "revive", hpRatio: 0.5 }],
+  }),
 ] satisfies MoveDefinition[];
+
+const phase3BEffectFixtureMoveDefinitions = [
+  commonMove("move_validation_priority", "Priority validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    priority: 2,
+    effects: [damageEffect(1)],
+  }),
+  commonMove("move_validation_multihit_fixed", "Fixed multi-hit validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "multiHit", minHits: 2, damage: { type: "damage", multiplier: 0.5 } }],
+  }),
+  commonMove("move_validation_multihit_ranged", "Ranged multi-hit validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "multiHit", minHits: 2, maxHits: 4, damage: { type: "damage", multiplier: 0.4 } }],
+  }),
+  commonMove("move_validation_hp_conditional", "HP conditional validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [
+      {
+        type: "conditional",
+        condition: { type: "selfHpAtMost", ratio: 0.5 },
+        effects: [{ type: "damage", multiplier: 1.5 }],
+        whenFalse: [{ type: "damage", multiplier: 1 }],
+      },
+    ],
+  }),
+  commonMove("move_validation_attribute_conditional", "Attribute conditional validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [
+      {
+        type: "conditional",
+        condition: { type: "targetAttribute", attribute: "grass" },
+        effects: [{ type: "damage", multiplier: 1.4 }],
+        whenFalse: [{ type: "damage", multiplier: 1 }],
+      },
+    ],
+  }),
+  commonMove("move_validation_random_choice", "Random choice validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    effects: [
+      {
+        type: "randomChoice",
+        choices: [
+          [{ type: "statStage", stat: "attack", stages: 1, durationTurns: 3 }],
+          [{ type: "statStage", stat: "defense", stages: 1, durationTurns: 3 }],
+        ],
+      },
+    ],
+  }),
+  commonMove("move_validation_random_pick", "Random pick validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    effects: [
+      {
+        type: "randomPick",
+        count: 2,
+        pool: [
+          [{ type: "statStage", stat: "attack", stages: 1, durationTurns: 3 }],
+          [{ type: "statStage", stat: "defense", stages: 1, durationTurns: 3 }],
+          [{ type: "barrier", hpRatio: 0.1 }],
+        ],
+      },
+    ],
+  }),
+  commonMove("move_validation_all_enemies", "All enemies validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "allEnemies",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "damage", target: "allEnemies", multiplier: 0.6 }],
+  }),
+  commonMove("move_validation_all_enemies_all_allies", "All enemies and all allies validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "allEnemies",
+    spCost: 1,
+    accuracy: 100,
+    effects: [
+      { type: "damage", target: "allEnemies", multiplier: 0.5 },
+      { type: "healHp", target: "allAllies", heal: { valueType: "maxHpRatio", amount: 0.1 } },
+    ],
+  }),
+  commonMove("move_validation_before_after_damage", "Trigger validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [
+      { type: "statStage", target: "self", stat: "attack", stages: 1, durationTurns: 3, trigger: "beforeDamage" },
+      { type: "damage", multiplier: 1 },
+      { type: "statStage", target: "self", stat: "defense", stages: 1, durationTurns: 3, trigger: "afterDamage" },
+    ],
+  }),
+] satisfies MoveDefinition[];
+
+const phase3CEffectFixtureMoveDefinitions = [
+  commonMove("move_validation_once_per_battle", "Once per battle validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    oncePerBattle: true,
+    effects: [{ type: "barrier", hpRatio: 0.1 }],
+  }),
+  commonMove("move_validation_cooldown", "Cooldown validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    cooldownTurns: 3,
+    effects: [healSpEffect(1)],
+  }),
+  commonMove("move_validation_usage_scaling", "Usage scaling validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    usageScaling: { property: "damageMultiplier", perUse: 0.5, max: 4.5 },
+    effects: [{ type: "damage", multiplier: 2.5 }],
+  }),
+  commonMove("move_validation_after_evade", "After evade validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    effects: [
+      evasionEffect(3),
+      {
+        type: "reactive",
+        target: "self",
+        reactiveTrigger: "afterEvade",
+        durationTurns: 3,
+        effects: [{ type: "healSp", target: "self", valueType: "flat", amount: 3 }],
+      },
+    ],
+  }),
+  commonMove("move_validation_copy_buffs", "Copy buffs validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "copyBuffs", stats: ["attack", "defense"] }],
+  }),
+  commonMove("move_validation_change_attribute", "Change attribute validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "changeAttribute", attribute: "heat", durationTurns: 3 }],
+  }),
+  commonMove("move_validation_guaranteed_hit", "Guaranteed hit validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 0,
+    guaranteedHit: true,
+    effects: [{ type: "damage", multiplier: 1 }],
+  }),
+  commonMove("move_validation_repeat_move", "Repeat move validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [
+      { type: "damage", multiplier: 0.7 },
+      { type: "repeatMove", chance: 1, repeatCount: 1, consumeSp: false },
+    ],
+  }),
+  commonMove("move_validation_set_to_max", "Set to max validation", {
+    system: "none",
+    label: "validation",
+    role: "buff",
+    attribute: "none",
+    target: "self",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "statStage", mode: "setToMax", stat: "attack", stages: 1, durationTurns: 3 }],
+  }),
+  commonMove("move_validation_remove_buff", "Remove buff validation", {
+    system: "none",
+    label: "validation",
+    role: "support",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "removeBuff", mode: "all" }],
+  }),
+  commonMove("move_validation_positive_defense_ignore", "Positive defense ignore validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "singleEnemy",
+    spCost: 1,
+    accuracy: 100,
+    effects: [{ type: "damage", multiplier: 1, ignorePositiveDefenseStages: 1 }],
+  }),
+  commonMove("move_validation_random_flavor", "Random flavor validation", {
+    system: "none",
+    label: "validation",
+    role: "attack",
+    attribute: "none",
+    target: "allEnemies",
+    spCost: 1,
+    accuracy: 100,
+    visualEffects: [{ visualEffectId: "vfx_codemanu_vfx_effect_wheel_1", trigger: "hit", anchor: "screen" }],
+    effects: [
+      {
+        type: "randomChoice",
+        choices: [
+          [
+            { type: "damage", target: "allEnemies", multiplier: 2 },
+            { type: "statStage", target: "allEnemies", stat: "defense", stages: -1, durationTurns: 3 },
+          ],
+          [{ type: "damage", target: "allEnemies", multiplier: 2.5 }],
+          [
+            { type: "damage", target: "allEnemies", multiplier: 2 },
+            { type: "statStage", target: "allEnemies", stat: "attack", stages: -1, durationTurns: 3 },
+          ],
+        ],
+      },
+    ],
+  }),
+] satisfies MoveDefinition[];
+
+export const baseSampleMoveDefinitions = [
+  ...generatedCommonMoveDefinitions,
+  ...legacyNoneCommonMoveDefinitions,
+  ...genericMoveDefinitions,
+  ...generatedUniqueMoveDefinitions,
+  ...phase3AEffectFixtureMoveDefinitions,
+  ...phase3BEffectFixtureMoveDefinitions,
+  ...phase3CEffectFixtureMoveDefinitions,
+] satisfies MoveDefinition[];
+
+export const sampleMoveDefinitions = applyMoveBalanceOverrides(
+  baseSampleMoveDefinitions,
+  moveBalanceOverrideDefinitions,
+) satisfies MoveDefinition[];
 
 export const sampleMoves = sampleMoveDefinitions;

@@ -65,7 +65,7 @@ export const calculateDistributedExperience = (baseExperience: number, rate: num
   assertNonNegativeFiniteExperience(baseExperience, "baseExperience");
   assertNonNegativeFiniteExperience(rate, "rate");
 
-  return Math.floor(Math.floor(baseExperience) * rate);
+  return Math.ceil(Math.floor(baseExperience) * rate);
 };
 
 const calculateFoodBattleReward = (

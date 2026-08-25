@@ -7,33 +7,36 @@ import {
   FOOD_TOWN_COLLIDERS,
   FOOD_TOWN_OUTER_RADIUS,
   FOOD_TOWN_PLAYER_RADIUS,
+  type FoodTownCollider,
   type FoodTownInteractionTarget,
 } from "@/features/food-town/logic/foodTownMovement";
 
 export type FoodTownPlayerMotion = WorldPlayerMotion;
 
 export const FoodTownPlayer = ({
-  facilities,
+  colliders = FOOD_TOWN_COLLIDERS,
+  interactionTargets,
   isInteractionLocked,
   initialPosition = [0, 0, 4.8],
   onInteract,
-  onNearestFacilityChange,
+  onNearestInteractionChange,
   playerPositionRef,
 }: {
-  facilities: readonly FoodTownInteractionTarget[];
+  colliders?: readonly FoodTownCollider[];
+  interactionTargets: readonly FoodTownInteractionTarget[];
   initialPosition?: readonly [number, number, number];
   isInteractionLocked: boolean;
-  onInteract: (facilityId: string) => void;
-  onNearestFacilityChange: (facilityId: string | null) => void;
+  onInteract: (targetId: string) => void;
+  onNearestInteractionChange: (targetId: string | null) => void;
   playerPositionRef: MutableRefObject<Vector3>;
 }) => (
   <WorldWalkingPlayer
-    colliders={FOOD_TOWN_COLLIDERS}
+    colliders={colliders}
     initialPosition={initialPosition}
-    interactionTargets={facilities}
+    interactionTargets={interactionTargets}
     isInteractionLocked={isInteractionLocked}
     onInteract={onInteract}
-    onNearestTargetChange={onNearestFacilityChange}
+    onNearestTargetChange={onNearestInteractionChange}
     outerRadius={FOOD_TOWN_OUTER_RADIUS}
     playerPositionRef={playerPositionRef}
     playerRadius={FOOD_TOWN_PLAYER_RADIUS}

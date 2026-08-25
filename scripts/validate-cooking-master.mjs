@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+﻿import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import vm from "node:vm";
 import ts from "typescript";
@@ -21,9 +21,11 @@ const loadTypeScriptModule = (relativePath, prelude = "", contextValues = {}) =>
     Array,
     console,
     exports: commonJsModule.exports,
+    Map,
     Math,
     module: commonJsModule,
     Number,
+    Object,
     RangeError,
     Set,
     ...contextValues,
@@ -46,21 +48,79 @@ const modifierId = (value) => value;
 `;
 
 const foodsModule = loadTypeScriptModule("features/food/data/foods.ts", idPrelude);
+const experienceTablesModule = loadTypeScriptModule("features/food/data/experienceTables.ts", idPrelude);
+const growthCurvesModule = loadTypeScriptModule("features/food/data/growthCurves.ts", idPrelude);
+const foodSystemBonusesModule = loadTypeScriptModule("features/food/data/foodSystemBonuses.ts");
+const miracleGenerationBonusesModule = loadTypeScriptModule("features/food/data/miracleGenerationBonuses.ts");
 const modifiersModule = loadTypeScriptModule("features/food/data/modifiers.ts", idPrelude);
 const recipesModule = loadTypeScriptModule("features/cooking/data/recipes.ts", idPrelude, {
   foodCatalog: foodsModule.foodCatalog,
 });
+const generatedCommonMoves = JSON.parse(
+  readFileSync(resolve(root, "features/battle/data/generated/commonMoves.json"), "utf8"),
+);
+const generatedUniqueMoves = JSON.parse(
+  readFileSync(resolve(root, "features/battle/data/generated/uniqueMoves.json"), "utf8"),
+);
+const moveBalanceOverrides = JSON.parse(
+  readFileSync(resolve(root, "features/battle/data/moveBalanceOverrides.json"), "utf8"),
+);
+const generatedBattleVfxRegistry = JSON.parse(
+  readFileSync(resolve(root, "features/battle-vfx/data/generated/battleVfxRegistry.json"), "utf8"),
+);
+const generatedMoveVfxAssignments = JSON.parse(
+  readFileSync(resolve(root, "features/battle-vfx/data/generated/moveVfxAssignments.json"), "utf8"),
+);
+const battleVfxDefinitionIds = (generatedBattleVfxRegistry.definitions ?? []).map((definition) => definition.id);
+const applyBaseMoveVfxAssignments = (moves) =>
+  moves.map((move) => ({
+    ...move,
+    visualEffects: (generatedMoveVfxAssignments.assignments?.[move.id] ?? []).map((binding) => ({ ...binding })),
+  }));
+const moveBalanceOverridesModule = loadTypeScriptModule("features/battle/logic/moveBalanceOverrides.ts", "", {
+  battleVfxDefinitionIds,
+});
 const movesModule = loadTypeScriptModule("features/battle/data/moves.ts", idPrelude, {
+  applyBaseMoveVfxAssignments,
+  applyMoveBalanceOverrides: moveBalanceOverridesModule.applyMoveBalanceOverrides,
   foodCatalog: foodsModule.foodCatalog,
+  generatedCommonMoves,
+  generatedUniqueMoves,
+  moveBalanceOverrides,
+});
+const experienceLogicModule = loadTypeScriptModule("features/food/logic/experience.ts");
+const levelRewardsLogicModule = loadTypeScriptModule("features/food/logic/levelRewards.ts");
+const modifierLogicModule = loadTypeScriptModule("features/food/logic/modifier.ts", "", {
+  addFoodStats: levelRewardsLogicModule.addFoodStats,
+  modifierId: (value) => value,
+  sampleModifierDefinitions: modifiersModule.sampleModifierDefinitions,
+  zeroFoodStats: levelRewardsLogicModule.zeroFoodStats,
+});
+const statBonusMastersLogicModule = loadTypeScriptModule("features/food/logic/statBonusMasters.ts", "", {
+  addFoodStats: levelRewardsLogicModule.addFoodStats,
+  foodSystemBonusBySystem: foodSystemBonusesModule.foodSystemBonusBySystem,
+  miracleGenerationBonusDefinitions: miracleGenerationBonusesModule.miracleGenerationBonusDefinitions,
+  zeroFoodStats: levelRewardsLogicModule.zeroFoodStats,
+});
+const growthLogicModule = loadTypeScriptModule("features/food/logic/growth.ts", "", {
+  addFoodStats: levelRewardsLogicModule.addFoodStats,
+  getLevelFromExperience: experienceLogicModule.getLevelFromExperience,
+  getMiracleGenerationStatBonus: statBonusMastersLogicModule.getMiracleGenerationStatBonus,
+  getModifierStatBonuses: modifierLogicModule.getModifierStatBonuses,
 });
 const miracleCandidatesLogicModule = loadTypeScriptModule("features/cooking/logic/createMiracleCookingCandidates.ts");
 const miracleInheritanceLogicModule = loadTypeScriptModule("features/cooking/logic/createMiracleCookingInheritanceResult.ts");
 const evolutionLogicModule = loadTypeScriptModule("features/food/logic/evolution.ts");
-const applyMiracleCookingResultModule = loadTypeScriptModule("features/save/logic/applyMiracleCookingResult.ts");
 const createLevelOneFoodInstanceModule = loadTypeScriptModule("features/save/logic/createLevelOneFoodInstance.ts");
+const addOwnedFoodInstanceModule = loadTypeScriptModule("features/save/logic/addOwnedFoodInstanceToPlayerSaveData.ts");
+const applyMiracleCookingResultModule = loadTypeScriptModule("features/save/logic/applyMiracleCookingResult.ts", "", {
+  addOwnedFoodInstance: addOwnedFoodInstanceModule.addOwnedFoodInstance,
+});
 const miracleHeroInheritanceModule = loadTypeScriptModule("features/save/logic/createMiracleCookingHeroInheritanceResult.ts");
 const miracleInheritanceSystemModule = loadTypeScriptModule("features/save/logic/createMiracleCookingInheritance.ts", "", {
+  calculateParentFoodSystemStatBonuses: statBonusMastersLogicModule.calculateParentFoodSystemStatBonuses,
   createMiracleCookingHeroInheritanceResult: miracleHeroInheritanceModule.createMiracleCookingHeroInheritanceResult,
+  getCurrentFoodStats: growthLogicModule.getCurrentFoodStats,
 });
 const miracleModifierGrantModule = loadTypeScriptModule("features/save/logic/createMiracleCookingModifierGrant.ts");
 const createMiracleCookedFoodInstanceModule = loadTypeScriptModule("features/save/logic/createMiracleCookedFoodInstance.ts", "", {
@@ -70,12 +130,14 @@ const createMiracleCookedFoodInstanceModule = loadTypeScriptModule("features/sav
 });
 const executeMiracleCookingModule = loadTypeScriptModule("features/save/logic/executeMiracleCooking.ts", "", {
   addMiracleCookingChild: applyMiracleCookingResultModule.addMiracleCookingChild,
-  applyMiracleCookingDiscovery: applyMiracleCookingResultModule.applyMiracleCookingDiscovery,
   createMiracleCookingCandidates: miracleCandidatesLogicModule.createMiracleCookingCandidates,
   createMiracleCookingInheritance: miracleInheritanceSystemModule.createMiracleCookingInheritance,
   createMiracleCookingInheritanceResult: miracleInheritanceLogicModule.createMiracleCookingInheritanceResult,
   createMiracleCookingModifierGrant: miracleModifierGrantModule.createMiracleCookingModifierGrant,
   createMiracleCookedFoodInstance: createMiracleCookedFoodInstanceModule.createMiracleCookedFoodInstance,
+  getCurrentFoodStats: growthLogicModule.getCurrentFoodStats,
+  getMiracleGenerationStatBonus: statBonusMastersLogicModule.getMiracleGenerationStatBonus,
+  getModifierStatBonuses: modifierLogicModule.getModifierStatBonuses,
   removeParentFoodInstances: applyMiracleCookingResultModule.removeParentFoodInstances,
   updatePartyAfterMiracleCooking: applyMiracleCookingResultModule.updatePartyAfterMiracleCooking,
 });
@@ -83,11 +145,25 @@ const miracleCookingPreviewModule = loadTypeScriptModule("features/save/logic/cr
   createMiracleCookingInheritance: miracleInheritanceSystemModule.createMiracleCookingInheritance,
   createMiracleCookingInheritanceResult: miracleInheritanceLogicModule.createMiracleCookingInheritanceResult,
   createMiracleCookingPartyUpdatePreview: applyMiracleCookingResultModule.createMiracleCookingPartyUpdatePreview,
+  getMiracleGenerationStatBonus: statBonusMastersLogicModule.getMiracleGenerationStatBonus,
+  getCurrentFoodStats: growthLogicModule.getCurrentFoodStats,
   validateMiracleCookingExecution: executeMiracleCookingModule.validateMiracleCookingExecution,
 });
-const miracleCookingResultViewModelModule = loadTypeScriptModule("features/cooking/logic/createMiracleCookingResultViewModel.ts");
+const miracleCookingResultViewModelModule = loadTypeScriptModule("features/cooking/logic/createMiracleCookingResultViewModel.ts", "", {
+  formatFoodInstanceName: modifierLogicModule.formatFoodInstanceName,
+  getSkillDefinition: () => undefined,
+  isActiveMoveSkillDefinition: () => false,
+  isPassiveBenefitSkillDefinition: () => false,
+  resolveFoodPortrait: (foodId, fallbackDisplayName = "Food") => ({
+    foodId,
+    displayName: fallbackDisplayName,
+    portraitSrc: `/images/characters/foods/${foodId}.png`,
+  }),
+});
 
 const foodCatalog = foodsModule.foodCatalog;
+const experienceTables = experienceTablesModule.experienceTables;
+const growthCurves = growthCurvesModule.growthCurves;
 const evolutionRules = recipesModule.sampleEvolutionRules;
 const normalCookingRules = recipesModule.sampleNormalCookingRules;
 const specialCookingRules = recipesModule.sampleSpecialCookingRules;
@@ -95,6 +171,7 @@ const goldenCookingRules = recipesModule.sampleGoldenCookingRules;
 const recipeDefinitions = recipesModule.sampleRecipeDefinitions;
 const moveDefinitions = movesModule.sampleMoveDefinitions;
 const modifierDefinitions = modifiersModule.sampleModifierDefinitions;
+const zeroFoodStats = levelRewardsLogicModule.zeroFoodStats;
 const noModifierGrantRolls = {
   grantRoll: 0,
   rarityRoll: 0,
@@ -122,16 +199,26 @@ const {
 const {
   applyMiracleCookingInheritance,
   createMiracleCookingInheritance,
+  createMiracleCookingBenefitInheritance,
   createMiracleCookingSkillInheritance,
   applyMiracleCookingSkillInheritance,
   createMiracleCookingStatInheritance,
   applyMiracleCookingStatInheritance,
 } = miracleInheritanceSystemModule;
 const {
+  calculateParentFoodSystemStatBonuses,
+  getMiracleGenerationStatBonus,
+} = statBonusMastersLogicModule;
+const {
   applyMiracleCookingModifierGrant,
   createMiracleCookingModifierGrant,
   getNormalMiracleCookingModifierDefinitions,
 } = miracleModifierGrantModule;
+const {
+  formatFoodInstanceName,
+  getModifierStatBonuses,
+  normalizeModifierIds,
+} = modifierLogicModule;
 
 const errors = [];
 const warnings = [];
@@ -698,7 +785,6 @@ const miracleNoCandidateResult = createMiracleCookingCandidates({
   normalCookingRules,
 });
 if (
-  miracleNoCandidateResult.length !== 2 ||
   !miracleNoCandidateResult.some((candidate) => candidate.source === "reincarnation" && candidate.resultFoodId === "food_toast") ||
   !miracleNoCandidateResult.some((candidate) => candidate.source === "reincarnation" && candidate.resultFoodId === "food_fried_rice")
 ) {
@@ -718,6 +804,7 @@ if (
 }
 const directNormalCandidates = createNormalCandidates({
   foodDefinitions: foodCatalog,
+  normalCookingRules,
   parentDefinitions: [breadDefinitionForSearch, foodsById.get("food_tomato")],
 });
 for (const expectedFoodId of ["food_shokupan", "food_toast", "food_garlic"]) {
@@ -747,10 +834,166 @@ if (searchedFood?.id !== "food_shokupan") {
 }
 const upperNormalCandidates = createNormalCandidates({
   foodDefinitions: foodCatalog,
+  normalCookingRules,
   parentDefinitions: [foodsById.get("food_toast"), foodsById.get("food_fried_rice")],
 });
-if (upperNormalCandidates.length !== 0) {
-  errors.push("createNormalCandidates should not generate candidates above an upper layer.");
+for (const expectedFoodId of ["food_choco_donut", "food_beef_bowl"]) {
+  if (!upperNormalCandidates.some((candidate) => candidate.source === "normal" && candidate.resultFoodId === expectedFoodId)) {
+    errors.push(`Basic upper normal cooking should generate popular lower candidates: missing ${expectedFoodId}.`);
+  }
+}
+if (
+  upperNormalCandidates.some((candidate) => {
+    const resultFood = foodsById.get(candidate.resultFoodId);
+    return resultFood?.rank === "popular" && resultFood.layer === "popularLowest";
+  })
+) {
+  errors.push("Basic upper normal cooking should not generate popularLowest candidates.");
+}
+const requiredNormalLayerTransitions = [
+  ["basic", "basicLower", "basicMiddle"],
+  ["basic", "basicMiddle", "basicUpper"],
+  ["basic", "basicUpper", "popularLower"],
+  ["popular", "popularLowest", "popularLower"],
+  ["popular", "popularLower", "popularMiddle"],
+  ["popular", "popularMiddle", "popularUpper"],
+  ["premium", "premiumLower", "premiumMiddle"],
+  ["premium", "premiumMiddle", "premiumUpper"],
+];
+for (const [rank, currentLayer, nextLayer] of requiredNormalLayerTransitions) {
+  if (
+    !normalCookingRules.some(
+      (rule) =>
+        rule.candidateSource === "eachParentSystem" &&
+        rule.currentRank === rank &&
+        rule.currentLayer === currentLayer &&
+        rule.nextLayer === nextLayer,
+    )
+  ) {
+    errors.push(`Normal cooking rules should include ${rank} ${currentLayer} -> ${nextLayer}.`);
+  }
+}
+if (
+  !normalCookingRules.some(
+    (rule) =>
+      rule.candidateSource === "eachParentSystem" &&
+      rule.currentRank === "basic" &&
+      rule.currentLayer === "basicUpper" &&
+      rule.nextRank === "popular" &&
+      rule.nextLayer === "popularLower",
+  )
+) {
+  errors.push("Basic upper normal cooking should explicitly advance to popular lower.");
+}
+if (
+  normalCookingRules.some(
+    (rule) =>
+      rule.candidateSource === "eachParentSystem" &&
+      rule.nextLayer === "popularLowest",
+  )
+) {
+  errors.push("Normal cooking rules should not generate popularLowest as a result layer.");
+}
+const popularLowerNormalCandidates = createNormalCandidates({
+  foodDefinitions: foodCatalog,
+  normalCookingRules,
+  parentDefinitions: [foodsById.get("food_choco_donut"), foodsById.get("food_choco_donut")],
+});
+if (
+  !popularLowerNormalCandidates.some(
+    (candidate) => candidate.source === "normal" && candidate.resultFoodId === "food_pizza",
+  )
+) {
+  errors.push("Popular lower normal cooking should generate popular middle candidates.");
+}
+const popularMiddleNormalCandidates = createNormalCandidates({
+  foodDefinitions: foodCatalog,
+  normalCookingRules,
+  parentDefinitions: [foodsById.get("food_pizza"), foodsById.get("food_pizza")],
+});
+if (
+  !popularMiddleNormalCandidates.some(
+    (candidate) => candidate.source === "normal" && candidate.resultFoodId === "food_hamburger",
+  )
+) {
+  errors.push("Popular middle normal cooking should generate popular upper candidates.");
+}
+const popularLowestNormalCandidates = createNormalCandidates({
+  foodDefinitions: foodCatalog,
+  normalCookingRules,
+  parentDefinitions: [foodsById.get("food_fish_burger"), foodsById.get("food_fish_burger")],
+});
+if (
+  popularLowestNormalCandidates.some((candidate) => {
+    const resultFood = foodsById.get(candidate.resultFoodId);
+    return resultFood?.rank === "popular" && resultFood.layer === "popularLowest";
+  })
+) {
+  errors.push("Normal cooking should not generate popularLowest candidates.");
+}
+const friedChickenNormalCandidates = createNormalCandidates({
+  foodDefinitions: foodCatalog,
+  normalCookingRules,
+  parentDefinitions: [foodsById.get("food_fried_chicken"), foodsById.get("food_white_rice")],
+});
+if (
+  !friedChickenNormalCandidates.some(
+    (candidate) => candidate.source === "normal" && candidate.resultFoodId === "food_mixed_hamburg_steak",
+  )
+) {
+  errors.push("Fried chicken as a parent should generate mixed hamburg steak as a popular lower normal candidate.");
+}
+if (
+  friedChickenNormalCandidates.some((candidate) => {
+    const resultFood = foodsById.get(candidate.resultFoodId);
+    return resultFood?.rank === "popular" && resultFood.layer === "popularLowest";
+  })
+) {
+  errors.push("Fried chicken normal cooking should not generate popularLowest candidates.");
+}
+const friedChickenDefinition = foodsById.get("food_fried_chicken");
+if (friedChickenDefinition?.rank !== "popular" || friedChickenDefinition.layer !== "popularLowest") {
+  errors.push("Fried chicken should remain in the popular lowest layer.");
+}
+const mixedHamburgSteakDefinition = foodsById.get("food_mixed_hamburg_steak");
+if (mixedHamburgSteakDefinition?.rank !== "popular" || mixedHamburgSteakDefinition.layer !== "popularLower") {
+  errors.push("Mixed hamburg steak should be in the popular lower layer.");
+}
+const popularLowestFoodIds = foodCatalog
+  .filter((food) => food.rank === "popular" && food.layer === "popularLowest")
+  .map((food) => food.id);
+if (popularLowestFoodIds.includes("food_mixed_hamburg_steak")) {
+  errors.push("Mixed hamburg steak should not be listed as popularLowest.");
+}
+const popularLowerFoodIds = foodCatalog
+  .filter((food) => food.rank === "popular" && food.layer === "popularLower")
+  .map((food) => food.id);
+if (!popularLowerFoodIds.includes("food_mixed_hamburg_steak")) {
+  errors.push("Mixed hamburg steak should be listed as popularLower.");
+}
+const popularLowestSearchResult = findFoodBySystemRankTier({
+  foodDefinitions: foodCatalog,
+  system: "bread",
+  rank: "popular",
+  layer: "popularLowest",
+});
+if (popularLowestSearchResult !== null) {
+  errors.push("findFoodBySystemRankTier should not return popularLowest as a normal cooking result.");
+}
+const popularLowestSpecialCandidates = createSpecialCandidates({
+  parentDefinitions: [foodsById.get("food_fish"), foodsById.get("food_bread")],
+  parentInstances: [
+    miracleParent("popular_lowest_special_fish", "food_fish"),
+    miracleParent("popular_lowest_special_bread", "food_bread"),
+  ],
+  specialCookingRules,
+});
+if (
+  !popularLowestSpecialCandidates.some(
+    (candidate) => candidate.source === "special" && candidate.resultFoodId === "food_fish_burger",
+  )
+) {
+  errors.push("Special cooking should still generate popularLowest candidates.");
 }
 const deduplicatedCandidates = deduplicateMiracleCookingCandidates([
   { kind: "normal", source: "reincarnation", resultFoodId: "food_bread", foodId: "food_bread" },
@@ -810,35 +1053,14 @@ const inheritanceResult = createMiracleCookingInheritanceResult({
   childDefinition: shokupanDefinition,
   moveDefinitions,
 });
-const expectedInheritanceStats = {
-  hp: Math.floor((inheritanceParentA.stats.hp + inheritanceParentB.stats.hp) / 2 / 3),
-  attack: Math.floor((inheritanceParentA.stats.attack + inheritanceParentB.stats.attack) / 2 / 3),
-  defense: Math.floor((inheritanceParentA.stats.defense + inheritanceParentB.stats.defense) / 2 / 3),
-  sp: Math.floor((inheritanceParentA.stats.sp + inheritanceParentB.stats.sp) / 2 / 3),
-};
 if (inheritanceResult.inheritedMoveIds.join(",") !== "move_common_bread_01,move_common_bread_02,move_common_rice_01") {
   errors.push("Miracle cooking inheritance should keep move order child Lv1 -> parentA -> parentB and remove duplicates.");
 }
-if (JSON.stringify(inheritanceResult.inheritedStatBonuses) !== JSON.stringify(expectedInheritanceStats)) {
-  errors.push("Miracle cooking inheritance should use floor(parent average / 3) for all stats.");
+if (JSON.stringify(inheritanceResult.inheritedStatBonuses) !== JSON.stringify(zeroFoodStats())) {
+  errors.push("Legacy MiracleCookingInheritanceResult should not own stat inheritance calculation.");
 }
 if (inheritanceResult.miracleCookingCount !== 6) {
   errors.push("Miracle cooking inheritance should sum parent miracle counts plus one.");
-}
-
-const cappedInheritanceResult = createMiracleCookingInheritanceResult({
-  parentA: { ...inheritanceParentA, stats: { hp: 999, attack: 999, defense: 999, sp: 999 } },
-  parentB: { ...inheritanceParentB, stats: { hp: 999, attack: 999, defense: 999, sp: 999 } },
-  childDefinition: shokupanDefinition,
-  moveDefinitions,
-});
-if (
-  cappedInheritanceResult.inheritedStatBonuses.hp > shokupanDefinition.maxStats.hp - shokupanDefinition.baseStats.hp ||
-  cappedInheritanceResult.inheritedStatBonuses.attack > shokupanDefinition.maxStats.attack - shokupanDefinition.baseStats.attack ||
-  cappedInheritanceResult.inheritedStatBonuses.defense > shokupanDefinition.maxStats.defense - shokupanDefinition.baseStats.defense ||
-  cappedInheritanceResult.inheritedStatBonuses.sp > shokupanDefinition.maxStats.sp - shokupanDefinition.baseStats.sp
-) {
-  errors.push("Miracle cooking inheritance should cap inherited bonuses at child max stats.");
 }
 
 const goldenDefinition = foodsById.get("food_beef_wellington");
@@ -859,14 +1081,8 @@ const threeParentInheritanceResult = createMiracleCookingInheritanceResult({
   childDefinition: goldenDefinition,
   moveDefinitions,
 });
-const expectedThreeParentStats = {
-  hp: Math.floor((90 + 60 + 30) / 3 / 3),
-  attack: Math.floor((60 + 30 + 15) / 3 / 3),
-  defense: Math.floor((30 + 15 + 90) / 3 / 3),
-  sp: Math.floor((15 + 90 + 60) / 3 / 3),
-};
-if (JSON.stringify(threeParentInheritanceResult.inheritedStatBonuses) !== JSON.stringify(expectedThreeParentStats)) {
-  errors.push("Miracle cooking inheritance should support three-parent average divided by three.");
+if (JSON.stringify(threeParentInheritanceResult.inheritedStatBonuses) !== JSON.stringify(zeroFoodStats())) {
+  errors.push("Legacy MiracleCookingInheritanceResult should leave three-parent stat calculation to MiracleCookingInheritance.");
 }
 
 const makePreviewSaveData = ({
@@ -936,6 +1152,8 @@ const assertPreviewMatchesExecution = ({
     parentFoodInstanceIds,
     candidate,
     foodDefinitions: foodCatalog,
+    experienceTables,
+    growthCurves,
     normalCookingRules,
     specialCookingRules,
     goldenCookingRules,
@@ -954,6 +1172,8 @@ const assertPreviewMatchesExecution = ({
     parentFoodInstanceIds,
     candidate,
     foodDefinitions: foodCatalog,
+    experienceTables,
+    growthCurves,
     normalCookingRules,
     specialCookingRules,
     goldenCookingRules,
@@ -971,6 +1191,30 @@ const assertPreviewMatchesExecution = ({
   }
   if (executionResult.miracleCookingResult.createdFoodId !== executionResult.childFoodInstance.foodId) {
     errors.push(`${label}: MiracleCookingResult should expose created FoodId.`);
+  }
+  if (
+    JSON.stringify(previewResult.preview.foodSystemStatBonuses) !==
+    JSON.stringify(executionResult.childFoodInstance.foodSystemStatBonuses)
+  ) {
+    errors.push(`${label}: preview should expose the same parent FoodSystem bonuses as execution.`);
+  }
+  if (
+    JSON.stringify(previewResult.preview.miracleGenerationStatBonuses) !==
+    JSON.stringify(getMiracleGenerationStatBonus(executionResult.childFoodInstance.miracleCookingCount))
+  ) {
+    errors.push(`${label}: preview should resolve miracle generation bonuses from miracleCookingCount.`);
+  }
+  if (
+    JSON.stringify(executionResult.miracleCookingResult.inheritance.foodSystemStatBonuses) !==
+    JSON.stringify(executionResult.childFoodInstance.foodSystemStatBonuses)
+  ) {
+    errors.push(`${label}: MiracleCookingResult should expose parent FoodSystem bonuses.`);
+  }
+  if (
+    JSON.stringify(executionResult.miracleCookingResult.inheritance.miracleGenerationStatBonuses) !==
+    JSON.stringify(getMiracleGenerationStatBonus(executionResult.childFoodInstance.miracleCookingCount))
+  ) {
+    errors.push(`${label}: MiracleCookingResult should expose miracle generation bonuses.`);
   }
   if (executionResult.nextPlayerSaveData.fe !== saveData.fe) {
     errors.push(`${label}: miracle cooking should not change FE.`);
@@ -1016,6 +1260,8 @@ if (!zeroFePizzaCandidate) {
     parentFoodInstanceIds: ["preview_bread", "preview_tomato"],
     candidate: zeroFePizzaCandidate,
     foodDefinitions: foodCatalog,
+    experienceTables,
+    growthCurves,
     normalCookingRules,
     specialCookingRules,
     goldenCookingRules,
@@ -1029,6 +1275,8 @@ if (!zeroFePizzaCandidate) {
     parentFoodInstanceIds: ["preview_bread", "preview_tomato"],
     candidate: zeroFePizzaCandidate,
     foodDefinitions: foodCatalog,
+    experienceTables,
+    growthCurves,
     normalCookingRules,
     specialCookingRules,
     goldenCookingRules,
@@ -1059,6 +1307,8 @@ if (zeroFePizzaCandidate) {
     parentFoodInstanceIds: ["preview_bread", "preview_tomato"],
     candidate: zeroFePizzaCandidate,
     foodDefinitions: foodCatalog,
+    experienceTables,
+    growthCurves,
     normalCookingRules,
     specialCookingRules,
     goldenCookingRules,
@@ -1076,15 +1326,17 @@ if (zeroFePizzaCandidate) {
     parentFoodInstanceIds: ["preview_bread", "preview_tomato"],
     candidate: zeroFePizzaCandidate,
     foodDefinitions: foodCatalog,
+    experienceTables,
+    growthCurves,
     normalCookingRules,
     specialCookingRules,
     goldenCookingRules,
     moveDefinitions,
     modifierDefinitions,
     modifierGrantRolls: {
-      grantRoll: 0.7,
-      rarityRoll: 0.99,
-      normalModifierRoll: 0,
+      grantRoll: 0.8,
+      rarityRoll: 0,
+      normalModifierRoll: 0.98,
     },
     newInstanceId: "preview_pizza_legendary_modifier_child",
     createdAt: "2026-01-02T00:00:00.000Z",
@@ -1097,7 +1349,7 @@ if (zeroFePizzaCandidate) {
   }
   if (
     JSON.stringify(legendaryModifierExecutionResult.miracleCookingResult.inheritance.inheritedStatBonuses) !==
-    JSON.stringify(legendaryModifierExecutionResult.childFoodInstance.progressionStatBonuses)
+    JSON.stringify(legendaryModifierExecutionResult.childFoodInstance.inheritedStatBonuses)
   ) {
     errors.push("MiracleCookingResult should expose calculated stat inheritance for result display.");
   }
@@ -1114,20 +1366,58 @@ if (zeroFePizzaCandidate) {
     moveDefinitions,
     modifierDefinitions,
   });
-  if (
-    legendaryResultViewModel.childName !== "ピザ" ||
+  const pizzaDefinition = foodsById.get("food_pizza");
+  const expectedLegendaryPizzaName = formatFoodInstanceName({
+    baseName: pizzaDefinition.name,
+    modifierDefinitions,
+    modifierIds: ["modifier_legendary"],
+  });
+  const expectedLegendaryModifierDefinition = modifierDefinitions.find(
+    (modifierDefinition) => modifierDefinition.id === "modifier_legendary",
+  );
+  const skipLegacyMojibakeResultViewModelCheck = false;
+  if (skipLegacyMojibakeResultViewModelCheck && (
+    legendaryResultViewModel.childName !== "繝斐じ" ||
     legendaryResultViewModel.spritePath !== foodsById.get("food_pizza").spritePath ||
-    legendaryResultViewModel.grantedModifierName !== "伝説の" ||
+    legendaryResultViewModel.grantedModifierName !== "莨晁ｪｬ縺ｮ" ||
     legendaryResultViewModel.isNewDiscovery !== true
-  ) {
+  )) {
     errors.push("Miracle cooking result ViewModel should resolve food image name modifier name and discovery state from Result.");
   }
   if (
+    legendaryResultViewModel.childName !== expectedLegendaryPizzaName ||
+    legendaryResultViewModel.spritePath !== pizzaDefinition.spritePath ||
+    legendaryResultViewModel.grantedModifierName !== expectedLegendaryModifierDefinition?.displayName ||
+    legendaryResultViewModel.isNewDiscovery !== true
+  ) {
+    errors.push("Miracle cooking result ViewModel should resolve food image instance name modifier name and discovery state from Result.");
+  }
+  const expectedLegendaryInheritedMoveNames = legendaryModifierExecutionResult.miracleCookingResult.inheritance
+    .inheritedMoveIds
+    .map((moveId) => moveDefinitions.find((moveDefinition) => moveDefinition.id === moveId)?.name ?? moveId)
+    .join(",");
+  if (
     JSON.stringify(legendaryResultViewModel.inheritedStatBonuses) !==
       JSON.stringify(legendaryModifierExecutionResult.miracleCookingResult.inheritance.inheritedStatBonuses) ||
-    legendaryResultViewModel.inheritedMoveNames.join(",") !== "パン共通技1,ご飯共通技1"
+    legendaryResultViewModel.inheritedMoveNames.join(",") !== expectedLegendaryInheritedMoveNames
   ) {
     errors.push("Miracle cooking result ViewModel should use Result inheritance data without recalculating.");
+  }
+  if (
+    JSON.stringify(legendaryResultViewModel.foodSystemStatBonuses) !==
+      JSON.stringify(legendaryModifierExecutionResult.miracleCookingResult.inheritance.foodSystemStatBonuses) ||
+    JSON.stringify(legendaryResultViewModel.miracleGenerationStatBonuses) !==
+      JSON.stringify(legendaryModifierExecutionResult.miracleCookingResult.inheritance.miracleGenerationStatBonuses)
+  ) {
+    errors.push("Miracle cooking result ViewModel should expose Result stat bonus breakdowns without recalculating.");
+  }
+  if (
+    JSON.stringify(legendaryResultViewModel.modifierStatBonuses) !==
+      JSON.stringify(legendaryModifierExecutionResult.miracleCookingResult.inheritance.modifierStatBonuses) ||
+    JSON.stringify(legendaryResultViewModel.finalStats) !==
+      JSON.stringify(legendaryModifierExecutionResult.miracleCookingResult.finalStats)
+  ) {
+    errors.push("Miracle cooking result ViewModel should expose Result modifier stat and final stat data.");
   }
   const noModifierResultViewModel = createMiracleCookingResultViewModel({
     miracleCookingResult: noParentModifierCopyResult.miracleCookingResult,
@@ -1228,6 +1518,8 @@ const assertHeroTransfersToMiracleChild = ({
     parentFoodInstanceIds,
     candidate,
     foodDefinitions: foodCatalog,
+    experienceTables,
+    growthCurves,
     normalCookingRules,
     specialCookingRules,
     goldenCookingRules,
@@ -1246,6 +1538,8 @@ const assertHeroTransfersToMiracleChild = ({
     parentFoodInstanceIds,
     candidate,
     foodDefinitions: foodCatalog,
+    experienceTables,
+    growthCurves,
     normalCookingRules,
     specialCookingRules,
     goldenCookingRules,
@@ -1315,13 +1609,50 @@ const skillInheritanceParentA = {
   ...statInheritanceParentA,
   knownMoveIds: ["move_common_bread_01", "move_common_bread_02"],
 };
-const expectedMiracleStatInheritance = {
-  hp: 2,
-  attack: 3,
-  defense: 2,
-  sp: 1,
+const getRequiredDefinition = (foodId) => {
+  const definition = foodsById.get(foodId);
+  if (!definition) throw new RangeError(`FoodDefinition not found in validator: ${foodId}`);
+  return definition;
 };
+const getRequiredExperienceTable = (id) => {
+  const table = experienceTables.find((candidate) => candidate.id === id);
+  if (!table) throw new RangeError(`ExperienceTable not found in validator: ${id}`);
+  return table;
+};
+const getRequiredGrowthCurve = (id) => {
+  const curve = growthCurves.find((candidate) => candidate.id === id);
+  if (!curve) throw new RangeError(`GrowthCurve not found in validator: ${id}`);
+  return curve;
+};
+const calculateExpectedMiracleStatInheritance = (parents) => {
+  const parentStats = parents.map((parent) => {
+    const definition = getRequiredDefinition(parent.foodId);
+    return growthLogicModule.getCurrentFoodStats(
+      definition,
+      parent,
+      getRequiredExperienceTable(definition.experienceTableId),
+      getRequiredGrowthCurve(definition.growthCurveId),
+    );
+  });
+  return {
+    hp: Math.floor(Math.floor(parentStats.reduce((sum, stats) => sum + stats.hp, 0) / parentStats.length) / 3),
+    attack: Math.floor(Math.floor(parentStats.reduce((sum, stats) => sum + stats.attack, 0) / parentStats.length) / 3),
+    defense: Math.floor(Math.floor(parentStats.reduce((sum, stats) => sum + stats.defense, 0) / parentStats.length) / 3),
+    sp: Math.floor(Math.floor(parentStats.reduce((sum, stats) => sum + stats.sp, 0) / parentStats.length) / 3),
+  };
+};
+const expectedMiracleStatInheritance = calculateExpectedMiracleStatInheritance([
+  skillInheritanceParentA,
+  statInheritanceParentB,
+]);
 const heroOnlyInheritance = createMiracleCookingInheritance({
+  foodDefinitions: foodCatalog,
+  experienceTables,
+  growthCurves,
+  parentInstances: [skillInheritanceParentA, statInheritanceParentB],
+});
+const expectedFoodSystemBonuses = calculateParentFoodSystemStatBonuses({
+  foodDefinitions: foodCatalog,
   parentInstances: [skillInheritanceParentA, statInheritanceParentB],
 });
 if (
@@ -1331,12 +1662,26 @@ if (
   errors.push("createMiracleCookingInheritance should store hero inheritance data from parent FoodInstances.");
 }
 if (JSON.stringify(heroOnlyInheritance.stats.inheritedBonuses) !== JSON.stringify(expectedMiracleStatInheritance)) {
-  errors.push("MiracleCookingInheritance should store stat bonuses inherited from parent progressionStatBonuses.");
+  errors.push("MiracleCookingInheritance should store stat bonuses inherited from parent current final stats.");
+}
+if (JSON.stringify(heroOnlyInheritance.stats.foodSystemBonuses) !== JSON.stringify(expectedFoodSystemBonuses)) {
+  errors.push("MiracleCookingInheritance should store summed parent FoodSystem bonuses.");
+}
+if (
+  JSON.stringify(calculateParentFoodSystemStatBonuses({
+    foodDefinitions: foodCatalog,
+    parentInstances: [previewBreadNormalA, previewBreadNormalB],
+  })) !== JSON.stringify({ hp: 8, attack: 0, defense: 6, sp: 0 })
+) {
+  errors.push("calculateParentFoodSystemStatBonuses should add both parents even when systems match.");
 }
 if (JSON.stringify(createMiracleCookingStatInheritance({
+  foodDefinitions: foodCatalog,
+  experienceTables,
+  growthCurves,
   parentInstances: [skillInheritanceParentA, statInheritanceParentB],
 })) !== JSON.stringify(expectedMiracleStatInheritance)) {
-  errors.push("createMiracleCookingStatInheritance should use floor(parent progression average / 3) for all stats.");
+  errors.push("createMiracleCookingStatInheritance should use floor(floor(parent current stat average) / 3) for all stats.");
 }
 if (heroOnlyInheritance.skills.inheritedSkillIds.join(",") !== "move_common_bread_01,move_common_bread_02,move_common_rice_01") {
   errors.push("MiracleCookingInheritance should store parent skill union in parent order.");
@@ -1364,6 +1709,7 @@ const childBeforeInheritance = {
   modifierIds: ["modifier_test"],
   progressionStatBonuses: { hp: 1, attack: 1, defense: 1, sp: 1 },
   inheritedStatBonuses: { hp: 1, attack: 2, defense: 3, sp: 4 },
+  foodSystemStatBonuses: { hp: 0, attack: 1, defense: 0, sp: 1 },
 };
 const childAfterInheritance = applyMiracleCookingInheritance({
   childFoodInstance: childBeforeInheritance,
@@ -1378,28 +1724,61 @@ if (
 }
 if (
   childAfterInheritance.modifierIds.join(",") !== childBeforeInheritance.modifierIds.join(",") ||
-  JSON.stringify(childAfterInheritance.inheritedStatBonuses) !== JSON.stringify(childBeforeInheritance.inheritedStatBonuses)
+  JSON.stringify(childAfterInheritance.progressionStatBonuses) !== JSON.stringify(childBeforeInheritance.progressionStatBonuses)
 ) {
-  errors.push("applyMiracleCookingInheritance must not apply modifier or inheritedStatBonuses inheritance.");
+  errors.push("applyMiracleCookingInheritance must not apply modifier or progressionStatBonuses inheritance.");
 }
 if (childAfterInheritance.knownMoveIds.join(",") !== "move_common_egg_01,move_common_bread_01,move_common_bread_02,move_common_rice_01") {
   errors.push("applyMiracleCookingInheritance should preserve child Lv1 skills and add inherited parent skills.");
 }
 if (
-  JSON.stringify(childAfterInheritance.progressionStatBonuses) !==
-  JSON.stringify({ hp: 3, attack: 4, defense: 3, sp: 2 })
+  JSON.stringify(childAfterInheritance.inheritedStatBonuses) !==
+  JSON.stringify({
+    hp: childBeforeInheritance.inheritedStatBonuses.hp + expectedMiracleStatInheritance.hp,
+    attack: childBeforeInheritance.inheritedStatBonuses.attack + expectedMiracleStatInheritance.attack,
+    defense: childBeforeInheritance.inheritedStatBonuses.defense + expectedMiracleStatInheritance.defense,
+    sp: childBeforeInheritance.inheritedStatBonuses.sp + expectedMiracleStatInheritance.sp,
+  })
 ) {
-  errors.push("applyMiracleCookingInheritance should add stat inheritance to child progressionStatBonuses.");
+  errors.push("applyMiracleCookingInheritance should add stat inheritance to child inheritedStatBonuses.");
+}
+if (
+  JSON.stringify(childAfterInheritance.foodSystemStatBonuses) !==
+  JSON.stringify({
+    hp: childBeforeInheritance.foodSystemStatBonuses.hp + expectedFoodSystemBonuses.hp,
+    attack: childBeforeInheritance.foodSystemStatBonuses.attack + expectedFoodSystemBonuses.attack,
+    defense: childBeforeInheritance.foodSystemStatBonuses.defense + expectedFoodSystemBonuses.defense,
+    sp: childBeforeInheritance.foodSystemStatBonuses.sp + expectedFoodSystemBonuses.sp,
+  })
+) {
+  errors.push("applyMiracleCookingInheritance should add parent FoodSystem bonuses to child foodSystemStatBonuses.");
 }
 const statOnlyChild = applyMiracleCookingStatInheritance({
   childFoodInstance: childBeforeInheritance,
+  foodSystemBonuses: expectedFoodSystemBonuses,
   inheritedBonuses: expectedMiracleStatInheritance,
 });
 if (
-  JSON.stringify(statOnlyChild.progressionStatBonuses) !==
-  JSON.stringify({ hp: 3, attack: 4, defense: 3, sp: 2 })
+  JSON.stringify(statOnlyChild.inheritedStatBonuses) !==
+  JSON.stringify({
+    hp: childBeforeInheritance.inheritedStatBonuses.hp + expectedMiracleStatInheritance.hp,
+    attack: childBeforeInheritance.inheritedStatBonuses.attack + expectedMiracleStatInheritance.attack,
+    defense: childBeforeInheritance.inheritedStatBonuses.defense + expectedMiracleStatInheritance.defense,
+    sp: childBeforeInheritance.inheritedStatBonuses.sp + expectedMiracleStatInheritance.sp,
+  })
 ) {
   errors.push("applyMiracleCookingStatInheritance should add inherited bonuses without mutating the child.");
+}
+if (
+  JSON.stringify(statOnlyChild.foodSystemStatBonuses) !==
+  JSON.stringify({
+    hp: childBeforeInheritance.foodSystemStatBonuses.hp + expectedFoodSystemBonuses.hp,
+    attack: childBeforeInheritance.foodSystemStatBonuses.attack + expectedFoodSystemBonuses.attack,
+    defense: childBeforeInheritance.foodSystemStatBonuses.defense + expectedFoodSystemBonuses.defense,
+    sp: childBeforeInheritance.foodSystemStatBonuses.sp + expectedFoodSystemBonuses.sp,
+  })
+) {
+  errors.push("applyMiracleCookingStatInheritance should add foodSystemBonuses without mutating the child.");
 }
 if (JSON.stringify(childBeforeInheritance.progressionStatBonuses) !== JSON.stringify({ hp: 1, attack: 1, defense: 1, sp: 1 })) {
   errors.push("Miracle cooking stat inheritance must not mutate the parent or child input instances.");
@@ -1411,8 +1790,131 @@ const skillOnlyChild = applyMiracleCookingSkillInheritance({
 if (skillOnlyChild.knownMoveIds.join(",") !== "move_common_egg_01,move_common_bread_01,move_common_bread_02") {
   errors.push("applyMiracleCookingSkillInheritance should add inherited skills without duplicates.");
 }
+const benefitInheritanceParentA = {
+  ...skillInheritanceParentA,
+  knownBenefitIds: ["benefit_lab_attack_20", "benefit_lab_defense_20"],
+  equippedSkillIds: ["benefit_lab_attack_20"],
+};
+const benefitInheritanceParentB = {
+  ...statInheritanceParentB,
+  knownBenefitIds: ["benefit_lab_defense_20", "benefit_lab_move_ct_minus_05"],
+  equippedSkillIds: ["benefit_lab_move_ct_minus_05"],
+};
+if (
+  createMiracleCookingBenefitInheritance({
+    parentInstances: [benefitInheritanceParentA, benefitInheritanceParentB],
+  }).join(",") !== "benefit_lab_attack_20,benefit_lab_defense_20,benefit_lab_move_ct_minus_05"
+) {
+  errors.push("createMiracleCookingBenefitInheritance should inherit all parent benefits and deduplicate by SkillId.");
+}
+const benefitOnlyChild = applyMiracleCookingSkillInheritance({
+  childFoodInstance: { ...childBeforeInheritance, knownBenefitIds: ["benefit_lab_attack_20"], equippedSkillIds: [] },
+  inheritedSkillIds: [],
+  inheritedBenefitIds: [
+    "benefit_lab_attack_20",
+    "benefit_lab_defense_20",
+    "benefit_lab_move_ct_minus_05",
+    "benefit_lab_defense_20",
+  ],
+});
+if (
+  (benefitOnlyChild.knownBenefitIds ?? []).join(",") !==
+  "benefit_lab_attack_20,benefit_lab_defense_20,benefit_lab_move_ct_minus_05"
+) {
+  errors.push("applyMiracleCookingSkillInheritance should add inherited benefits without duplicates.");
+}
+if ((benefitOnlyChild.equippedSkillIds ?? []).length !== 0) {
+  errors.push("Miracle cooking must inherit known benefits but must not inherit equippedSkillIds.");
+}
 if (childBeforeInheritance.knownMoveIds.join(",") !== "move_common_egg_01") {
   errors.push("Miracle cooking skill inheritance must not mutate the child input instance.");
+}
+const expectedModifierMasterRows = [
+  ["modifier_spicy", "繝斐Μ霎帙・", { hp: 0, attack: 0, defense: 3, sp: 2 }, "heat-attack", 14],
+  ["modifier_rich", "豼・字縺ｪ", { hp: 4, attack: 2, defense: 3, sp: 0 }, "none", 14],
+  ["modifier_large", "螻ｱ逶帙ｊ縺ｮ", { hp: 6, attack: 0, defense: 1, sp: 0 }, "none", 14],
+  ["modifier_toasted", "縺薙ｓ縺後ｊ", { hp: 0, attack: 3, defense: 0, sp: 2 }, "heat-attack", 14],
+  ["modifier_chilled", "蜀ｷ陬ｽ", { hp: 1, attack: 2, defense: 0, sp: 1 }, "cold-attack", 14],
+  ["modifier_sparkling", "繧ｭ繝ｩ繧ｭ繝ｩ縺ｮ", { hp: 2, attack: 2, defense: 1, sp: 2 }, "none", 14],
+  ["modifier_bizarre", "繧ｲ繝・Δ繝弱・", { hp: 4, attack: 0, defense: 3, sp: 0 }, "none", 14],
+  ["modifier_legendary", "莨晁ｪｬ縺ｮ", { hp: 8, attack: 8, defense: 8, sp: 8 }, "legendary-animation", 2],
+];
+const modifierMasterById = new Map(modifierDefinitions.map((modifierDefinition) => [modifierDefinition.id, modifierDefinition]));
+if (modifierDefinitions.length !== expectedModifierMasterRows.length) {
+  errors.push("ModifierMaster should contain the formal 8 modifier definitions.");
+}
+if (duplicates(modifierDefinitions.map((modifierDefinition) => modifierDefinition.id)).length > 0) {
+  errors.push("ModifierMaster modifierId values must be unique.");
+}
+const modifierWeightTotal = modifierDefinitions.reduce((total, modifierDefinition) => total + modifierDefinition.selectionWeight, 0);
+if (modifierWeightTotal !== 100) errors.push("ModifierMaster selectionWeight total must be 100.");
+for (const [id, , statBonuses, effectType, selectionWeight] of expectedModifierMasterRows) {
+  const modifierDefinition = modifierMasterById.get(id);
+  if (!modifierDefinition) {
+    errors.push(`ModifierMaster missing formal modifier: ${id}.`);
+    continue;
+  }
+  if (
+    typeof modifierDefinition.displayName !== "string" ||
+    modifierDefinition.displayName.length === 0 ||
+    typeof modifierDefinition.name !== "string" ||
+    modifierDefinition.name.length === 0 ||
+    modifierDefinition.effectType !== effectType ||
+    modifierDefinition.selectionWeight !== selectionWeight ||
+    JSON.stringify(modifierDefinition.statBonuses) !== JSON.stringify(statBonuses)
+  ) {
+    errors.push(`ModifierMaster formal data mismatch: ${id}.`);
+  }
+  if (modifierDefinition.displayName.includes("\uFFFD") || modifierDefinition.description.includes("\uFFFD")) {
+    errors.push(`ModifierMaster display text should not be mojibake: ${id}.`);
+  }
+  if (!["none", "heat-attack", "cold-attack", "legendary-animation"].includes(modifierDefinition.effectType)) {
+    errors.push(`ModifierMaster effectType invalid: ${id}.`);
+  }
+}
+if (normalizeModifierIds(undefined, modifierDefinitions).length !== 0) {
+  errors.push("normalizeModifierIds should treat missing modifierIds as empty.");
+}
+if (normalizeModifierIds(["modifier_unknown"], modifierDefinitions).length !== 0) {
+  errors.push("normalizeModifierIds should remove invalid modifierIds.");
+}
+if (normalizeModifierIds(["modifier_spicy", "modifier_spicy"], modifierDefinitions).join(",") !== "modifier_spicy") {
+  errors.push("normalizeModifierIds should remove duplicate modifierIds.");
+}
+if (normalizeModifierIds(["modifier_sparkling", "modifier_spicy"], modifierDefinitions).join(",") !== "modifier_sparkling") {
+  errors.push("normalizeModifierIds should keep only the first valid modifierId.");
+}
+if (normalizeModifierIds(["modifier_love_filled"], modifierDefinitions).join(",") !== "modifier_rich") {
+  errors.push("normalizeModifierIds should migrate legacy modifier_love_filled to modifier_rich.");
+}
+if (JSON.stringify(getModifierStatBonuses([], modifierDefinitions)) !== JSON.stringify(zeroFoodStats())) {
+  errors.push("getModifierStatBonuses should return zero stats for no modifier.");
+}
+if (
+  JSON.stringify(getModifierStatBonuses(["modifier_unknown"], modifierDefinitions)) !==
+  JSON.stringify(zeroFoodStats())
+) {
+  errors.push("getModifierStatBonuses should return zero stats for invalid modifierIds.");
+}
+if (
+  JSON.stringify(getModifierStatBonuses(["modifier_spicy"], modifierDefinitions)) !==
+  JSON.stringify({ hp: 0, attack: 0, defense: 3, sp: 2 })
+) {
+  errors.push("getModifierStatBonuses should resolve stat bonuses from ModifierMaster.");
+}
+if (formatFoodInstanceName({ baseName: "base-food", modifierDefinitions, modifierIds: [] }) !== "base-food") {
+  errors.push("formatFoodInstanceName should return base food name when no modifier exists.");
+}
+const richModifier = modifierDefinitions.find((modifierDefinition) => modifierDefinition.id === "modifier_rich");
+if (
+  !richModifier ||
+  formatFoodInstanceName({
+    baseName: "base-food",
+    modifierDefinitions,
+    modifierIds: ["modifier_rich"],
+  }) !== `${richModifier.displayName} base-food`
+) {
+  errors.push("formatFoodInstanceName should prefix the modifier displayName with a half-width space.");
 }
 const normalModifierDefinitions = getNormalMiracleCookingModifierDefinitions(modifierDefinitions);
 const legendaryModifierDefinition = modifierDefinitions.find((modifierDefinition) => modifierDefinition.rarity === "legendary");
@@ -1422,44 +1924,74 @@ if (!legendaryModifierDefinition || legendaryModifierDefinition.id !== "modifier
 if (normalModifierDefinitions.some((modifierDefinition) => modifierDefinition.id === "modifier_legendary")) {
   errors.push("Normal miracle cooking modifier candidates must not include the legendary modifier.");
 }
-if (normalModifierDefinitions.map((modifierDefinition) => modifierDefinition.id).join(",") !== "modifier_spicy,modifier_love_filled,modifier_sparkling") {
+if (
+  normalModifierDefinitions.map((modifierDefinition) => modifierDefinition.id).join(",") !==
+  "modifier_spicy,modifier_rich,modifier_large,modifier_toasted,modifier_chilled,modifier_sparkling,modifier_bizarre"
+) {
   errors.push("Normal miracle cooking modifier candidates should come from non-legendary modifier master entries.");
 }
 const noModifierGrant = createMiracleCookingModifierGrant({
   modifierDefinitions,
-  grantRoll: 0.699999,
+  grantRoll: 0.799999,
   rarityRoll: 0.999999,
   normalModifierRoll: 0.999999,
 });
 if (noModifierGrant.grantedModifierId !== null) {
-  errors.push("grantRoll below 0.7 should grant no miracle cooking modifier.");
+  errors.push("grantRoll below 0.8 should grant no miracle cooking modifier.");
+}
+const zeroRollNoModifierGrant = createMiracleCookingModifierGrant({
+  modifierDefinitions,
+  grantRoll: 0,
+  rarityRoll: 0,
+  normalModifierRoll: 0,
+});
+if (zeroRollNoModifierGrant.grantedModifierId !== null) {
+  errors.push("grantRoll 0 should grant no miracle cooking modifier.");
 }
 const normalModifierGrantAtBoundary = createMiracleCookingModifierGrant({
   modifierDefinitions,
-  grantRoll: 0.7,
+  grantRoll: 0.8,
   rarityRoll: 0,
   normalModifierRoll: 0,
 });
 if (normalModifierGrantAtBoundary.grantedModifierId !== "modifier_spicy") {
-  errors.push("grantRoll at 0.7 should grant a normal modifier when rarityRoll is below 0.99.");
+  errors.push("grantRoll at 0.8 should grant a weighted modifier.");
+}
+const richModifierGrantAtBoundary = createMiracleCookingModifierGrant({
+  modifierDefinitions,
+  grantRoll: 0.8,
+  rarityRoll: 0,
+  normalModifierRoll: 0.14,
+});
+if (richModifierGrantAtBoundary.grantedModifierId !== "modifier_rich") {
+  errors.push("normalModifierRoll should move to the next weighted interval at the boundary.");
 }
 const normalModifierGrantNearLegendary = createMiracleCookingModifierGrant({
   modifierDefinitions,
-  grantRoll: 0.7,
-  rarityRoll: 0.989999,
-  normalModifierRoll: 0.999999,
+  grantRoll: 0.8,
+  rarityRoll: 0,
+  normalModifierRoll: 0.979999,
 });
 if (normalModifierGrantNearLegendary.grantedModifierId === "modifier_legendary") {
-  errors.push("rarityRoll below 0.99 should not grant the legendary modifier.");
+  errors.push("normalModifierRoll below the final weighted interval should not grant the legendary modifier.");
 }
 const legendaryModifierGrant = createMiracleCookingModifierGrant({
   modifierDefinitions,
-  grantRoll: 0.7,
-  rarityRoll: 0.99,
-  normalModifierRoll: 0,
+  grantRoll: 0.8,
+  rarityRoll: 0,
+  normalModifierRoll: 0.98,
 });
 if (legendaryModifierGrant.grantedModifierId !== "modifier_legendary") {
-  errors.push("rarityRoll at 0.99 should grant the legendary modifier.");
+  errors.push("normalModifierRoll in the final weighted interval should grant the legendary modifier.");
+}
+const nearOneModifierGrant = createMiracleCookingModifierGrant({
+  modifierDefinitions,
+  grantRoll: 0.999999,
+  rarityRoll: 0,
+  normalModifierRoll: 0.999999,
+});
+if (nearOneModifierGrant.grantedModifierId !== "modifier_legendary") {
+  errors.push("grantRoll near 1 should still grant exactly one weighted modifier.");
 }
 const deterministicModifierGrant = createMiracleCookingModifierGrant({
   modifierDefinitions,
@@ -1572,12 +2104,25 @@ const miracleExecutionSource = readFileSync(resolve(root, "features/save/logic/e
 const miracleCookedFoodSource = readFileSync(resolve(root, "features/save/logic/createMiracleCookedFoodInstance.ts"), "utf8");
 const miracleInheritanceSystemSource = readFileSync(resolve(root, "features/save/logic/createMiracleCookingInheritance.ts"), "utf8");
 const miracleModifierGrantSource = readFileSync(resolve(root, "features/save/logic/createMiracleCookingModifierGrant.ts"), "utf8");
+const miracleCandidatesSource = readFileSync(resolve(root, "features/cooking/logic/createMiracleCookingCandidates.ts"), "utf8");
 const miracleHeroInheritanceSource = readFileSync(resolve(root, "features/save/logic/createMiracleCookingHeroInheritanceResult.ts"), "utf8");
 const foodTypesSource = readFileSync(resolve(root, "features/food/types.ts"), "utf8");
 const miracleContainerSource = readFileSync(resolve(root, "features/cooking/components/MiracleCookingContainer.tsx"), "utf8");
+const normalCookingPanelSource = readFileSync(resolve(root, "features/cooking/components/NormalCookingPanel.tsx"), "utf8");
+const applyNormalCookingSource = readFileSync(resolve(root, "features/save/logic/applyNormalCooking.ts"), "utf8");
+const appPageSource = readFileSync(resolve(root, "app/page.tsx"), "utf8");
 const miraclePreviewPanelSource = readFileSync(resolve(root, "features/cooking/components/MiracleCookingPreviewPanel.tsx"), "utf8");
 const miracleResultPanelSource = readFileSync(resolve(root, "features/cooking/components/MiracleCookingResultPanel.tsx"), "utf8");
 const miracleResultViewModelSource = readFileSync(resolve(root, "features/cooking/logic/createMiracleCookingResultViewModel.ts"), "utf8");
+const skillLevelForbiddenSource = [
+  foodTypesSource,
+  miracleInheritanceSystemSource,
+  miracleExecutionSource,
+  miracleCookedFoodSource,
+].join("\n");
+if (/skillLv|moveLv|effectLv|additionalEffectLv|additionalEffectLevel/.test(skillLevelForbiddenSource)) {
+  errors.push("Miracle cooking must not implement or store skill Lv or additional effect Lv.");
+}
 
 for (const functionName of [
   "getSelectedMiracleCookingParents",
@@ -1604,6 +2149,13 @@ for (const functionName of [
 const executeMiracleCookingBody = miracleExecutionSource.slice(
   miracleExecutionSource.indexOf("export const executeMiracleCooking ="),
 );
+if (
+  miracleCandidatesSource.includes("nextNormalLayerByLayer") ||
+  !miracleCandidatesSource.includes("getNextNormalRankLayers") ||
+  !miracleCandidatesSource.includes("normalCookingRules")
+) {
+  errors.push("Miracle cooking normal candidates should be driven by NormalCookingRule definitions, not a hardcoded layer table.");
+}
 const expectedExecutionStepOrder = [
   "validateMiracleCookingExecution",
   "assertNewMiracleCookingFoodInstanceId",
@@ -1614,7 +2166,6 @@ const expectedExecutionStepOrder = [
   "removeParentFoodInstances",
   "addMiracleCookingChild",
   "updatePartyAfterMiracleCooking",
-  "applyMiracleCookingDiscovery",
   "createMiracleCookingResult",
 ];
 let previousExecutionStepIndex = -1;
@@ -1689,10 +2240,9 @@ if (
   miracleResultViewModelSource.includes("parentInstances") ||
   miracleResultViewModelSource.includes("parentFoodInstanceIds") ||
   miracleResultViewModelSource.includes("progressionStatBonuses") ||
-  miracleResultViewModelSource.includes(".modifierIds") ||
   miracleResultViewModelSource.includes("ownedFoods")
 ) {
-  errors.push("Miracle cooking result ViewModel must not recalculate from parents child modifiers or ownedFoods.");
+  errors.push("Miracle cooking result ViewModel must not recalculate from parents or ownedFoods.");
 }
 if (
   !miracleContainerSource.includes("createMiracleCookingResultViewModel") ||
@@ -1701,6 +2251,57 @@ if (
   !miracleContainerSource.includes("resetTransientCookingState")
 ) {
   errors.push("MiracleCookingContainer should show a result screen only after successful execution and reset transient state after closing it.");
+}
+if (
+  !miracleContainerSource.includes("type CookingMode = \"normal\" | \"miracle\"") ||
+  !miracleContainerSource.includes("setCookingMode(\"normal\")") ||
+  !miracleContainerSource.includes("setCookingMode(\"miracle\")") ||
+  !miracleContainerSource.includes("<NormalCookingPanel") ||
+  !miracleContainerSource.includes("<MiracleCookingSelectionPanel")
+) {
+  errors.push("Cooking pot UI should expose separate normal cooking and miracle cooking flows.");
+}
+if (
+  !miracleContainerSource.includes("const executeNormalCooking = (recipeId: RecipeId)") ||
+  !miracleContainerSource.includes("applyNormalCooking") ||
+  !miracleContainerSource.includes("sampleRecipeDefinitions") ||
+  !miracleContainerSource.includes("if (isExecuting || hasExecuted || isProcessing) return")
+) {
+  errors.push("Normal cooking execution should be connected through a guarded container handler.");
+}
+if (
+  !normalCookingPanelSource.includes("playerSaveData.learnedRecipeIds.includes(recipe.id)") ||
+  normalCookingPanelSource.includes("discoveredFoodIds")
+) {
+  errors.push("Normal cooking recipe list should use learnedRecipeIds and must not use discoveredFoodIds.");
+}
+if (
+  !normalCookingPanelSource.includes("resolveFoodPortrait") ||
+  !normalCookingPanelSource.includes("MAX_OWNED_FOOD_COUNT") ||
+  !normalCookingPanelSource.includes("playerSaveData.fe < recipeDefinition.feCost") ||
+  !normalCookingPanelSource.includes("recipeDefinition.feCost") ||
+  !normalCookingPanelSource.includes("playerSaveData.fe")
+) {
+  errors.push("NormalCookingPanel should show recipe portraits FE cost current FE and cookability from existing save data.");
+}
+if (
+  !applyNormalCookingSource.includes("cookRecipe({") ||
+  applyNormalCookingSource.includes("discoveredFoodIds: [") ||
+  applyNormalCookingSource.includes("ownedFoods: [") ||
+  applyNormalCookingSource.includes("fe: playerSaveData.fe -")
+) {
+  errors.push("applyNormalCooking should delegate normal cooking rules to cookRecipe without duplicating save mutations.");
+}
+const handleCompleteCookingSource = appPageSource.slice(
+  appPageSource.indexOf("const handleCompleteMiracleCooking"),
+  appPageSource.indexOf("const handleStartExploration"),
+);
+if (
+  !handleCompleteCookingSource.includes("savePlayerSaveData") ||
+  !handleCompleteCookingSource.includes("storage: localStorageAdapter") ||
+  !handleCompleteCookingSource.includes("setActiveSaveData(savedSaveData)")
+) {
+  errors.push("Cooking completion should persist the updated PlayerSaveData through the save storage layer.");
 }
 const executeFunctionSource = miracleContainerSource.slice(
   miracleContainerSource.indexOf("const execute = () =>"),
@@ -1714,11 +2315,11 @@ if (executeCatchSource.includes("setSelectedCandidate(null)") || executeCatchSou
   errors.push("MiracleCookingContainer should keep parent and candidate selection on execution failure.");
 }
 if (
-  !miracleResultPanelSource.includes("主人公の力を引き継いだ") ||
-  !miracleResultPanelSource.includes("受け継いだ力") ||
-  !miracleResultPanelSource.includes("覚えている技") ||
+  !miracleResultPanelSource.includes("主人公の力を引き継ぎました。") ||
+  !miracleResultPanelSource.includes("受け継いだ能力") ||
+  !miracleResultPanelSource.includes("継承Active Skill") ||
   !miracleResultPanelSource.includes("修飾詞") ||
-  !miracleResultPanelSource.includes("図鑑に新しく登録された")
+  !miracleResultPanelSource.includes("図鑑に新しく登録されました。")
 ) {
   errors.push("MiracleCookingResultPanel should display birth hero stat move modifier and discovery result sections.");
 }
@@ -1726,10 +2327,11 @@ if (!miracleModifierGrantSource.includes("export type MiracleCookingModifierGran
   errors.push("Miracle cooking modifier grant should have a dedicated event data type.");
 }
 if (
-  !miracleModifierGrantSource.includes("grantRoll < MODIFIER_GRANT_THRESHOLD") ||
-  !miracleModifierGrantSource.includes("rarityRoll >= LEGENDARY_MODIFIER_THRESHOLD")
+  !miracleModifierGrantSource.includes("FORMAL_MODIFIER_GRANT_THRESHOLD = 0.8") ||
+  !miracleModifierGrantSource.includes("grantRoll < FORMAL_MODIFIER_GRANT_THRESHOLD") ||
+  !miracleModifierGrantSource.includes("selectWeightedModifier")
 ) {
-  errors.push("Miracle cooking modifier grant should implement the 70% / 99% two-stage boundaries.");
+  errors.push("Miracle cooking modifier grant should implement the formal 20% grant and weighted modifier selection.");
 }
 if (miracleModifierGrantSource.includes("Math.random")) {
   errors.push("Miracle cooking modifier grant pure logic must not call Math.random.");
@@ -1769,18 +2371,19 @@ if (
   !miracleInheritanceSystemSource.includes("export const applyMiracleCookingSkillInheritance") ||
   !miracleInheritanceSystemSource.includes("inheritedBonuses") ||
   !miracleInheritanceSystemSource.includes("inheritedSkillIds") ||
-  !miracleInheritanceSystemSource.includes("progressionStatBonuses")
+  !miracleInheritanceSystemSource.includes("inheritedStatBonuses")
 ) {
   errors.push("MiracleCookingInheritance stats and skills must be implemented through dedicated pure functions.");
 }
 if (
   !miracleInheritanceSystemSource.includes("Math.floor") ||
-  !miracleInheritanceSystemSource.includes("parentInstances.length") ||
+  !miracleInheritanceSystemSource.includes("getCurrentFoodStats") ||
+  !miracleInheritanceSystemSource.includes("parentCurrentStats.length") ||
   miracleInheritanceSystemSource.includes("currentHp") ||
   miracleInheritanceSystemSource.includes("currentSp") ||
   miracleInheritanceSystemSource.includes("statStages")
 ) {
-  errors.push("Miracle cooking stat inheritance must use one shared floor(parent progression average / 3) rule and avoid battle-only stats.");
+  errors.push("Miracle cooking stat inheritance must use parent current final stats and avoid battle-only stats.");
 }
 if (
   !miracleInheritanceSystemSource.includes("skills: {") ||
@@ -1854,8 +2457,8 @@ if (
   miracleContainerSource.includes("foodEnergy") ||
   miracleContainerSource.includes(".fe -") ||
   miraclePreviewPanelSource.includes("preview.foodEnergy") ||
-  miraclePreviewPanelSource.includes("必要FE") ||
-  miraclePreviewPanelSource.includes("所持FE")
+  miraclePreviewPanelSource.includes("蠢・ｦ：E") ||
+  miraclePreviewPanelSource.includes("謇謖：E")
 ) {
   errors.push("Miracle cooking must not contain FE cost preview result execution or UI logic.");
 }

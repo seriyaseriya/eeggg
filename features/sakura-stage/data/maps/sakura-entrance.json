@@ -1,0 +1,128 @@
+{
+  "mapId": "sakura-entrance",
+  "background": {
+    "src": "/images/maps/sakura-town/sakura-entrance/background.png",
+    "width": 1774,
+    "height": 887
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/sakura-town/sakura-entrance/walkmask.png",
+    "width": 1774,
+    "height": 887
+  },
+  "foreground": null,
+  "dialogueOverrides": {
+    "sakura-entrance-guide-onigiri": {
+      "speakerName": "うどん",
+      "lines": [
+        "ようこそ！",
+        "この町では料理同士が",
+        "腕を磨くために",
+        "手合わせをしているんだ！",
+        "焦らず、",
+        "町を歩いてみてね！"
+      ]
+    }
+  },
+  "playerSpawn": {
+    "x": 770.5542462081589,
+    "y": 622.8925364248267,
+    "facing": "right"
+  },
+  "playerScale": 1,
+  "playerPerspective": {
+    "enabled": true,
+    "farY": 0,
+    "nearY": 887,
+    "farScale": 0.65,
+    "nearScale": 1
+  },
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "sakura-entrance-player-spawn",
+      "position": {
+        "x": 225.45115233309076,
+        "y": 834.9731540680247
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-residential-area",
+      "position": {
+        "x": 770.5542462081589,
+        "y": 622.8925364248267
+      },
+      "facing": "left"
+    },
+    {
+      "id": "from-recipe-map",
+      "position": {
+        "x": 208.9278352500124,
+        "y": 800.4243637025154
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "guide-onigiri",
+      "foodId": "food_udon",
+      "position": {
+        "x": 271.8103516820124,
+        "y": 751.3905521296741
+      },
+      "displayName": "案内役",
+      "dialogueId": "sakura-entrance-guide-onigiri",
+      "interactionRadius": 96
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "to-residential-area",
+      "label": "Residential Area",
+      "bounds": {
+        "x": 664.0819329913425,
+        "y": 499.8399992131557,
+        "width": 198.1360137554367,
+        "height": 83.18429687112382
+      },
+      "destinationMapId": "sakura-residential-area",
+      "destinationSpawnId": "default",
+      "confirmMessage": "Move to the residential area?"
+    },
+    {
+      "id": "to-recipe-map",
+      "label": "Recipe Map",
+      "bounds": {
+        "x": 0,
+        "y": 737,
+        "width": 170,
+        "height": 150
+      },
+      "destinationMapId": "recipe-map",
+      "destinationSpawnId": "sakura-town",
+      "confirmMessage": "Return to the recipe map?",
+      "confirmBeforeMove": true
+    }
+  ],
+  "eventPoints": [
+    {
+      "id": "entrance-arrival-guide-event",
+      "label": "Arrival Guide Event",
+      "eventId": "sakura-town-arrival-guide",
+      "activation": "auto",
+      "bounds": {
+        "x": 247.68035457356905,
+        "y": 551.2899170466949,
+        "width": 320,
+        "height": 187
+      }
+    }
+  ],
+  "safeAreas": []
+}

@@ -1,0 +1,89 @@
+{
+  "mapId": "inn",
+  "background": {
+    "src": "/images/maps/food-town/inn/background.png",
+    "width": 1672,
+    "height": 941
+  },
+  "walkMask": {
+    "type": "image",
+    "src": "/images/maps/food-town/inn/walkmask.png",
+    "width": 1672,
+    "height": 941
+  },
+  "foreground": null,
+  "playerSpawn": {
+    "x": 811.9322243951245,
+    "y": 516.2438165135528,
+    "facing": "right"
+  },
+  "playerScale": 1,
+  "playerPerspective": {
+    "enabled": false,
+    "farY": 0,
+    "nearY": 941,
+    "farScale": 0.72,
+    "nearScale": 1
+  },
+  "playerMoveSpeedMultiplier": 1,
+  "verticalSpeedMultiplier": 0.5,
+  "playerRadius": 28,
+  "playerSpeedPixelsPerSecond": 260,
+  "spawnPoints": [
+    {
+      "id": "default",
+      "position": {
+        "x": 811.9322243951245,
+        "y": 516.2438165135528
+      },
+      "facing": "right"
+    },
+    {
+      "id": "from-food-town-outdoor",
+      "position": {
+        "x": 813.3479568400946,
+        "y": 521.9068003001637
+      },
+      "facing": "right"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "food-town-innkeeper",
+      "foodId": "food_egg_sandwich",
+      "position": {
+        "x": 1118.9213684737128,
+        "y": 472.02945640804074
+      },
+      "displayName": "宿屋の受付",
+      "displayScale": 1,
+      "dialogueId": "inn-greeting",
+      "interactionRadius": 90
+    },
+    {
+      "id": "npc-01",
+      "foodId": "food_bread",
+      "position": {
+        "x": 1495.0365767691467,
+        "y": 677.8942718755685
+      }
+    }
+  ],
+  "enemies": [],
+  "exits": [
+    {
+      "id": "interior-exit",
+      "label": "外へ出る",
+      "bounds": {
+        "x": 530.5458249954521,
+        "y": 595.1032574586137,
+        "width": 585.0684077678733,
+        "height": 300.81694333272696
+      },
+      "destinationMapId": "food-town-outdoor",
+      "destinationSpawnId": "from-inn"
+    }
+  ],
+  "eventPoints": [],
+  "safeAreas": []
+}

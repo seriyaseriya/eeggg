@@ -17,13 +17,14 @@ export type NormalAttackResult = {
   attackerId: FoodInstanceId;
   defenderId: FoodInstanceId;
   hit: boolean;
+  evaded: boolean;
   damage: number;
   previousHp: number;
   nextHp: number;
   becomesResting: boolean;
 };
 
-const NORMAL_ATTACK_EVASION_CHANCE = 0.5;
+export const BATTLE_EVASION_CHANCE = 0.5;
 const DAMAGE_RANDOM_WIDTH_RATIO = 1 / 16;
 const GUARD_DAMAGE_MULTIPLIER = 0.5;
 const MINIMUM_HIT_DAMAGE = 1;
@@ -88,6 +89,11 @@ export const calculateBattleDamage = (
   damageRoll: number,
   damageMultiplier = 1,
   typeEffectiveness = 1,
+  options: {
+    defenseIgnoreRatio?: number;
+    ignorePositiveDefenseStages?: number;
+    ignoreAllPositiveDefenseStages?: boolean;
+  } = {},
 ) => {
   assertRoll(damageRoll, "damageRoll");
 
@@ -99,8 +105,27 @@ export const calculateBattleDamage = (
     throw new RangeError("typeEffectiveness must be 0.5, 1, or 2.");
   }
 
+  const defenseIgnoreRatio = options.defenseIgnoreRatio ?? 0;
+  if (!Number.isFinite(defenseIgnoreRatio) || defenseIgnoreRatio < 0 || defenseIgnoreRatio > 1) {
+    throw new RangeError("defenseIgnoreRatio must be between 0 and 1.");
+  }
+  const ignorePositiveDefenseStages = options.ignorePositiveDefenseStages ?? 0;
+  if (!Number.isInteger(ignorePositiveDefenseStages) || ignorePositiveDefenseStages < 0) {
+    throw new RangeError("ignorePositiveDefenseStages must be a non-negative integer.");
+  }
+
   const attack = attacker.attack * getBattleStatStageMultiplier(attacker.statStages.attack.stage);
-  const defense = defender.defense * getBattleStatStageMultiplier(defender.statStages.defense.stage);
+  const defenderDefenseStage = defender.statStages.defense.stage;
+  const effectiveDefenseStage =
+    defenderDefenseStage > 0
+      ? options.ignoreAllPositiveDefenseStages === true
+        ? 0
+        : Math.max(0, defenderDefenseStage - ignorePositiveDefenseStages)
+      : defenderDefenseStage;
+  const defense =
+    defender.defense *
+    getBattleStatStageMultiplier(effectiveDefenseStage as BattleStatStage) *
+    (1 - defenseIgnoreRatio);
   const baseDamage = (attack / 2 - defense / 4) * damageMultiplier * typeEffectiveness;
   const randomWidth = Math.max(0, baseDamage) * DAMAGE_RANDOM_WIDTH_RATIO;
   const randomizedDamage = baseDamage + (damageRoll * 2 - 1) * randomWidth;
@@ -130,7 +155,8 @@ export const calculateNormalAttack = ({
     throw new RangeError("Normal attack defender must be on the opposing side.");
   }
 
-  const hit = !defender.evasionUp.isActive || hitRoll >= NORMAL_ATTACK_EVASION_CHANCE;
+  const evaded = defender.evasionUp.isActive && hitRoll < BATTLE_EVASION_CHANCE;
+  const hit = !evaded;
   const previousHp = defender.currentHp;
   const damage = hit
     ? calculateBattleDamage(
@@ -147,6 +173,7 @@ export const calculateNormalAttack = ({
     attackerId: attacker.instanceId,
     defenderId: defender.instanceId,
     hit,
+    evaded,
     damage,
     previousHp,
     nextHp,

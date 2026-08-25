@@ -5,6 +5,7 @@ import type {
   MoveDefinition,
 } from "@/features/battle/types";
 import { getMoveEffectCategory } from "@/features/battle/logic/getMoveEffectCategory";
+import { canUseMove } from "@/features/battle/logic/moveRuntime";
 import type { MoveId } from "@/features/game/types/ids";
 
 export type CreateEnemyBattleActionsInput = {
@@ -70,7 +71,7 @@ const getUsableDamageMoves = (
         throw new RangeError("MoveDefinition.spCost must be a non-negative integer.");
       }
 
-      return actor.currentSp >= move.spCost;
+      return canUseMove(actor, move);
     });
 
 export const createEnemyBattleActions = ({

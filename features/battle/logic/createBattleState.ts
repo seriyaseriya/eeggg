@@ -13,10 +13,13 @@ import type {
   FoodDefinition,
   FoodInstance,
   GrowthCurveDefinition,
+  ModifierDefinition,
 } from "@/features/food/types";
 import type { FoodId, FoodInstanceId, MoveId } from "@/features/game/types/ids";
 import { getLevelFromExperience } from "@/features/food/logic/experience";
 import { getCurrentFoodStats } from "@/features/food/logic/growth";
+import { sampleModifierDefinitions } from "@/features/food/data/modifiers";
+import { formatFoodInstanceName } from "@/features/food/logic/modifier";
 
 export type BattleFoodDefinitionInput = Pick<
   FoodDefinition,
@@ -33,6 +36,7 @@ export type CreateBattleStateInput = {
   enemyParty: readonly BattleEnemyInput[];
   foodDefinitions: readonly BattleFoodDefinitionInput[];
   moveDefinitions: readonly MoveDefinition[];
+  modifierDefinitions?: readonly ModifierDefinition[];
   experienceTables: readonly ExperienceTableDefinition[];
   growthCurves: readonly GrowthCurveDefinition[];
 };
@@ -41,7 +45,11 @@ type CombatantSource = {
   instanceId: FoodInstanceId;
   foodId: FoodId;
   experience: number;
+  progressionStatBonuses?: FoodInstance["progressionStatBonuses"];
   inheritedStatBonuses: FoodInstance["inheritedStatBonuses"];
+  foodSystemStatBonuses?: FoodInstance["foodSystemStatBonuses"];
+  miracleCookingCount?: FoodInstance["miracleCookingCount"];
+  modifierIds?: FoodInstance["modifierIds"];
   knownMoveIds: MoveId[];
 };
 
@@ -150,6 +158,7 @@ const createCombatantState = ({
   partyIndex,
   foodDefinitionsById,
   moveDefinitionsById,
+  modifierDefinitions,
   experienceTablesById,
   growthCurvesById,
 }: {
@@ -158,6 +167,7 @@ const createCombatantState = ({
   partyIndex: BattlePartyIndex;
   foodDefinitionsById: ReadonlyMap<FoodId, BattleFoodDefinitionInput>;
   moveDefinitionsById: ReadonlyMap<MoveId, MoveDefinition>;
+  modifierDefinitions: readonly ModifierDefinition[];
   experienceTablesById: ReadonlyMap<ExperienceTableDefinition["id"], ExperienceTableDefinition>;
   growthCurvesById: ReadonlyMap<GrowthCurveDefinition["id"], GrowthCurveDefinition>;
 }): BattleCombatantState => {
@@ -184,7 +194,11 @@ const createCombatantState = ({
     attributes: copyFoodAttributes(foodDefinition.attributes, foodDefinition.id),
     side,
     partyIndex,
-    name: foodDefinition.name,
+    name: formatFoodInstanceName({
+      baseName: foodDefinition.name,
+      modifierDefinitions,
+      modifierIds: source.modifierIds,
+    }),
     spritePath: foodDefinition.spritePath,
     level: getLevelFromExperience(source, experienceTable),
     maxHp: currentStats.hp,
@@ -215,6 +229,8 @@ const createCombatantState = ({
       isActive: false,
       remainingTurns: 0,
     },
+    statuses: [],
+    moveRuntime: {},
   };
 };
 
@@ -226,6 +242,7 @@ export const createBattleState = ({
   enemyParty,
   foodDefinitions,
   moveDefinitions,
+  modifierDefinitions = sampleModifierDefinitions,
   experienceTables,
   growthCurves,
 }: CreateBattleStateInput): BattleState => {
@@ -262,6 +279,7 @@ export const createBattleState = ({
         partyIndex: toPartyIndex(index),
         foodDefinitionsById,
         moveDefinitionsById,
+        modifierDefinitions,
         experienceTablesById,
         growthCurvesById,
       }),
@@ -273,6 +291,7 @@ export const createBattleState = ({
         partyIndex: toPartyIndex(index),
         foodDefinitionsById,
         moveDefinitionsById,
+        modifierDefinitions,
         experienceTablesById,
         growthCurvesById,
       }),

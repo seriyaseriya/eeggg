@@ -33,10 +33,12 @@ const getMoveTargets = (
   target: MoveTarget,
 ): BattleSelectableTargetsResult => {
   switch (target) {
+    case "selectedEnemy":
     case "singleEnemy":
       return targetResult(getEnemies(viewModel, actor).filter(isActiveCombatant), "single", true);
     case "allEnemies":
       return targetResult(getEnemies(viewModel, actor).filter(isActiveCombatant), "all", false);
+    case "selectedAlly":
     case "singleAlly":
       return targetResult(getAllies(viewModel, actor).filter(isActiveCombatant), "single", true);
     case "allAllies":

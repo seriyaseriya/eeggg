@@ -2,6 +2,7 @@
 
 export const menuTabDefinitions = [
   { id: "formation", label: "編成", accentClassName: "bg-[#d65a48]" },
+  { id: "skills", label: "スキル装備", accentClassName: "bg-[#4f8d55]" },
   { id: "foods", label: "フード一覧", accentClassName: "bg-[#d99a42]" },
   { id: "encyclopedia", label: "図鑑", accentClassName: "bg-[#5d78b7]" },
   { id: "adventure-log", label: "冒険日記", accentClassName: "bg-[#4d9a72]" },

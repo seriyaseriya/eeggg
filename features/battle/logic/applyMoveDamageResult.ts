@@ -50,6 +50,9 @@ const assertResultIntegrity = (defender: BattleCombatantState, result: MoveDamag
 
   for (const [label, value] of [
     ["damage", result.damage],
+    ["rawDamage", result.rawDamage],
+    ["barrierAbsorbedDamage", result.barrierAbsorbedDamage],
+    ["damageReductionAmount", result.damageReductionAmount],
     ["previousHp", result.previousHp],
     ["nextHp", result.nextHp],
   ] as const) {
@@ -76,6 +79,7 @@ const assertResultIntegrity = (defender: BattleCombatantState, result: MoveDamag
 
   if (!result.hit) {
     if (result.damage !== 0) throw new RangeError("Missed damage moves must deal 0 damage.");
+    if (result.rawDamage !== 0) throw new RangeError("Missed damage moves must deal 0 raw damage.");
     if (result.nextHp !== result.previousHp) {
       throw new RangeError("Missed damage moves must not change HP.");
     }
@@ -85,8 +89,12 @@ const assertResultIntegrity = (defender: BattleCombatantState, result: MoveDamag
     return;
   }
 
-  if (result.damage <= 0) {
-    throw new RangeError("Hit damage moves must deal positive damage.");
+  if (result.rawDamage <= 0) {
+    throw new RangeError("Hit damage moves must deal positive raw damage.");
+  }
+
+  if (result.damage + result.barrierAbsorbedDamage + result.damageReductionAmount !== result.rawDamage) {
+    throw new RangeError("MoveDamageResult mitigation must match raw damage.");
   }
 
   if (result.nextHp !== Math.max(0, result.previousHp - result.damage)) {
@@ -104,6 +112,7 @@ const updateCombatantWithMoveDamageResult = (
 ): BattleCombatantState => ({
   ...combatant,
   currentHp: result.nextHp,
+  statuses: result.nextDefenderStatuses ?? combatant.statuses,
   rest: result.becomesResting
     ? {
         isResting: true,

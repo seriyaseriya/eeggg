@@ -1,6 +1,7 @@
 import type { RecipeDefinition } from "@/features/cooking/types";
 import type { FoodDefinition } from "@/features/food/types";
 import type { FoodInstanceId, RecipeId } from "@/features/game/types/ids";
+import { addOwnedFoodInstanceToPlayerSaveData } from "@/features/save/logic/addOwnedFoodInstanceToPlayerSaveData";
 import { createLevelOneFoodInstance } from "@/features/save/logic/createLevelOneFoodInstance";
 import type { PlayerSaveData } from "@/features/save/types";
 
@@ -72,11 +73,13 @@ export const cookFoodFromRecipe = ({
     instanceId: newFoodInstanceId,
   });
 
-  return {
-    ...saveData,
-    fe: saveData.fe - recipeDefinition.feCost,
-    ownedFoods: [...saveData.ownedFoods, cookedFoodInstance],
-  };
+  return addOwnedFoodInstanceToPlayerSaveData({
+    saveData: {
+      ...saveData,
+      fe: saveData.fe - recipeDefinition.feCost,
+    },
+    foodInstance: cookedFoodInstance,
+  });
 };
 
 export const cookRecipe = cookFoodFromRecipe;
